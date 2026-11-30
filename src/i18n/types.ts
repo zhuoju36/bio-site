@@ -14,6 +14,33 @@ export interface CapabilityRow {
   details: string
 }
 
+export interface SuitePluginItem {
+  id: string
+  label: string
+}
+
+export interface SuiteItem {
+  id: 'cad-only' | 'modeling' | 'arch-scheme' | 'struct'
+  profileId: string
+  bundleSource: string
+  badge: string
+  badgeTone: 'ok' | 'accent' | 'warn'
+  name: string
+  tagline: string
+  audience: string
+  highlights: string[]
+  plugins: SuitePluginItem[]
+  launchCmd: string
+  note: string
+  guideLink: string
+  guideText: string
+  screenshot?: {
+    src: string
+    alt: string
+    caption: string
+  }
+}
+
 export interface Messages {
   meta: {
     siteTitle: string
@@ -21,6 +48,7 @@ export interface Messages {
     defaultDescription: string
   }
   nav: {
+    suites: string
     guide: string
     developers: string
     roadmap: string
@@ -66,6 +94,11 @@ export interface Messages {
     pillarsTitle: string
     pillarsSubtitle: string
     pillars: FeatureCard[]
+    suitesEyebrow: string
+    suitesTitle: string
+    suitesSubtitle: string
+    suitesMoreLink: string
+    suitesCardAction: string
     tracksEyebrow: string
     tracksTitle: string
     userTrack: {
@@ -104,6 +137,17 @@ export interface Messages {
     missingTranslationLink: string
     copyCode: string
     copiedCode: string
+  }
+  suites: {
+    eyebrow: string
+    title: string
+    subtitle: string
+    pluginsLabel: string
+    launchLabel: string
+    bundleLabel: string
+    noteLabel: string
+    architectureLabel: string
+    items: SuiteItem[]
   }
   roadmap: {
     eyebrow: string

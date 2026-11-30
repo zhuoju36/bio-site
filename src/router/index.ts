@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory, type RouteLocationNormalized } from 'vue-router'
 import { detectPreferredLocale, isLocale, type Locale } from '@/i18n'
 import HomeView from '@/views/HomeView.vue'
+import SuitesView from '@/views/SuitesView.vue'
 import DocPageView from '@/views/DocPageView.vue'
 import RoadmapView from '@/views/RoadmapView.vue'
 import LegalView from '@/views/LegalView.vue'
@@ -29,6 +30,12 @@ const router = createRouter({
       path: '/:lang(en|zh)',
       name: 'home',
       component: HomeView,
+      props: (route) => ({ locale: extractLocale(route) }),
+    },
+    {
+      path: '/:lang(en|zh)/suites',
+      name: 'suites',
+      component: SuitesView,
       props: (route) => ({ locale: extractLocale(route) }),
     },
     {

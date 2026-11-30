@@ -17,6 +17,7 @@ const otherLocale = computed<Locale>(() => (props.locale === 'zh' ? 'en' : 'zh')
 const switchHref = computed(() => switchLocalePath(route.fullPath, otherLocale.value))
 
 const navItems = computed(() => [
+  { to: `/${props.locale}/suites`, label: msg.value.nav.suites, match: '/suites' },
   { to: `/${props.locale}/guide/getting-started`, label: msg.value.nav.guide, match: '/guide' },
   {
     to: `/${props.locale}/developers/architecture`,

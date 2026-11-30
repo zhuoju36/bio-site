@@ -30,6 +30,7 @@ const msg = computed(() => getMessages(props.locale))
 
       <div class="footer-col">
         <div class="col-head">{{ msg.footer.colResources }}</div>
+        <RouterLink :to="`/${locale}/suites`">{{ msg.nav.suites }}</RouterLink>
         <RouterLink :to="`/${locale}/roadmap`">{{ msg.nav.roadmap }}</RouterLink>
         <a href="https://github.com/zhuoju36/bio" target="_blank" rel="noreferrer">GitHub</a>
         <a href="https://github.com/zhuoju36/bio/issues" target="_blank" rel="noreferrer">Issues</a>

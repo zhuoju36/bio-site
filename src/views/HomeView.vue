@@ -4,8 +4,12 @@ import { RouterLink } from 'vue-router'
 import {
   ArrowRight,
   BookOpen,
+  Box,
+  Building2,
   Code2,
+  Compass,
   Cpu,
+  DraftingCompass,
   Github,
   Layers,
   ShieldCheck,
@@ -75,6 +79,13 @@ function pillarIcon(id: string) {
   if (id === 'human') return Cpu
   if (id === 'federated') return Layers
   return ShieldCheck
+}
+
+function suiteIcon(id: string) {
+  if (id === 'cad-only') return DraftingCompass
+  if (id === 'modeling') return Box
+  if (id === 'arch-scheme') return Building2
+  return Compass
 }
 </script>
 
@@ -179,8 +190,74 @@ function pillarIcon(id: string) {
       </div>
     </section>
 
-    <!-- Dual-Track Entry (End Users vs Developers) -->
+    <!-- Four Official Suites (2x2) -->
     <section class="page-section section-alt">
+      <div class="bio-container">
+        <div class="status-head">
+          <div>
+            <div class="section-eyebrow">{{ msg.home.suitesEyebrow }}</div>
+            <h2 class="section-title">{{ msg.home.suitesTitle }}</h2>
+            <p class="section-subtitle">{{ msg.home.suitesSubtitle }}</p>
+          </div>
+          <RouterLink :to="`/${locale}/suites`" class="bio-btn">
+            {{ msg.home.suitesMoreLink }}
+          </RouterLink>
+        </div>
+
+        <div class="suites-grid">
+          <article v-for="suite in msg.suites.items" :key="suite.id" class="panel-card suite-overview-card">
+            <div class="suite-overview-top">
+              <div class="suite-overview-title">
+                <span class="pillar-icon">
+                  <component :is="suiteIcon(suite.id)" :size="18" />
+                </span>
+                <div>
+                  <code class="suite-profile-code">BIO_PROFILE={{ suite.profileId }}</code>
+                  <h3 class="card-title">{{ suite.name }}</h3>
+                </div>
+              </div>
+              <span
+                class="bio-badge"
+                :class="{
+                  'bio-badge--ok': suite.badgeTone === 'ok',
+                  'bio-badge--accent': suite.badgeTone === 'accent',
+                  'bio-badge--warn': suite.badgeTone === 'warn',
+                }"
+              >
+                {{ suite.badge }}
+              </span>
+            </div>
+
+            <p class="card-desc">{{ suite.tagline }}</p>
+
+            <ul class="suite-overview-list">
+              <li v-for="point in suite.highlights.slice(0, 2)" :key="point">{{ point }}</li>
+            </ul>
+
+            <div class="suite-overview-foot">
+              <div class="suite-plugin-chips">
+                <code
+                  v-for="plugin in suite.plugins.slice(0, 3)"
+                  :key="plugin.id"
+                  class="mini-chip"
+                >
+                  {{ plugin.id }}
+                </code>
+                <span v-if="suite.plugins.length > 3" class="mini-more">
+                  +{{ suite.plugins.length - 3 }}
+                </span>
+              </div>
+              <RouterLink :to="`/${locale}/suites#${suite.id}`" class="suite-detail-link">
+                {{ msg.home.suitesCardAction }}
+              </RouterLink>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dual-Track Entry (End Users vs Developers) -->
+    <section class="page-section">
       <div class="bio-container">
         <div class="section-eyebrow">{{ msg.home.tracksEyebrow }}</div>
         <h2 class="section-title">{{ msg.home.tracksTitle }}</h2>
@@ -221,7 +298,7 @@ function pillarIcon(id: string) {
     </section>
 
     <!-- Transparent Capability Status -->
-    <section class="page-section">
+    <section class="page-section section-alt">
       <div class="bio-container">
         <div class="status-head">
           <div>
@@ -491,6 +568,88 @@ function pillarIcon(id: string) {
   margin-top: var(--space-5);
 }
 
+.suites-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.suite-overview-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.suite-overview-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.suite-overview-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.suite-overview-title .card-title {
+  margin: 0;
+}
+
+.suite-profile-code {
+  display: block;
+  font-size: var(--text-xs);
+  color: var(--bio-muted);
+  margin-bottom: 2px;
+}
+
+.suite-overview-list {
+  margin: 0;
+  padding-left: 1.2rem;
+  font-size: var(--text-sm);
+  color: var(--bio-text);
+  line-height: 1.65;
+}
+
+.suite-overview-foot {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--bio-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.suite-plugin-chips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.mini-chip {
+  font-size: 0.72rem;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--bio-line);
+  background-color: var(--bio-field);
+  color: var(--bio-text-dim);
+}
+
+.mini-more {
+  font-size: var(--text-xs);
+  color: var(--bio-muted);
+}
+
+.suite-detail-link {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
 .track-card {
   display: flex;
   flex-direction: column;
@@ -606,6 +765,7 @@ function pillarIcon(id: string) {
 @media (max-width: 767px) {
   .stats-grid,
   .pillars-grid,
+  .suites-grid,
   .tracks-grid {
     grid-template-columns: 1fr;
   }
