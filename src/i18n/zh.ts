@@ -44,7 +44,7 @@ export const zh: Messages = {
       versionLabel: '当前版本',
       versionValue: 'v0.2 alpha',
       testsLabel: '自动化测试',
-      testsValue: '3,515+ 通过',
+      testsValue: '6,731+ 通过',
       coverageLabel: '代码覆盖率',
       coverageValue: '90.3%',
       licenseLabel: '开源许可',
@@ -129,11 +129,18 @@ export const zh: Messages = {
           '点线/填充面切换、跨间线荷载解析内力图、变截面指定、右栏三标签只读属性与服务端 gzip+v8 结果缓存。',
       },
       {
-        area: '二维 CAD 与三维实体建模（OCCT WASM）',
+        area: '二维 CAD 与多内核三维建模（OCCT / Mesh / SDF）',
         status: 'delivered',
         statusLabel: '已交付',
         details:
-          'DXF 读写、SAP2000 .s2k 35MB 往返导入导出、OCCT WASM 实体拉伸/布尔/网格/STEP 交换。',
+          'DXF 与 SAP2000 .s2k 往返；OCCT WASM + 可选原生 OCCT sidecar；交互式点/圆/椭圆/弧/样条/NURBS 曲线、曲面与多重曲面（Split/Rebuild/Offset/Shell）；Manifold 网格布尔、libfive SDF 与 STEP/IGES/Rhino .3dm/glTF 交换。',
+      },
+      {
+        area: 'Bundle 组合契约与可停靠工作台 UI',
+        status: 'delivered',
+        statusLabel: '已交付',
+        details:
+          '@zhuoju36/bio-bundle（base + addon 装配）、命令行停靠栏、窗口/交叉框选、Gumball/Osnap 与主题系统。',
       },
       {
         area: 'AI 助手与计算书辅助（P5）',
@@ -197,11 +204,12 @@ export const zh: Messages = {
         summary: '工程模型到分析 IR 派生、femrs WASM 求解、三栏 3D 视口与线性/非线性施工阶段分析。',
       },
       {
-        id: 'P6–P10',
-        title: 'DXF / .s2k、面截面编辑、OCCT 三维 CAD 与 AI 运行时',
+        id: 'P6–P10 / 三维 CAD',
+        title: 'DXF/.s2k、交互式三维 CAD（NURBS/多重曲面/网格/SDF）、原生 Sidecar 与 Bundle',
         status: 'delivered',
         statusLabel: '已交付',
-        summary: '完成 DXF/SAP2000 往返、OCCT WASM 三维内核、Worker 异步求解与可逆 AI 编辑工具网关。',
+        summary:
+          '完成 DXF/.s2k 往返、OCCT WASM 与可选原生 sidecar、交互式曲线与多重曲面分割/偏移壳、Manifold 网格布尔、libfive SDF、.3dm/glTF 交换、@zhuoju36/bio-bundle 装配及可逆 AI 工具网关。',
       },
       {
         id: 'P5',

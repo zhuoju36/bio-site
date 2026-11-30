@@ -12,11 +12,11 @@ BiO 的架构核心是**契约，而不是某个大而全的万能实现**。不
 ## 分层与单向依赖
 
 ```text
-L5 表现层（UI Shell）    → @zhuoju36/bio-ui + 各插件 client/ 面板
+L5 表现层（UI Shell）    → @zhuoju36/bio-ui（含 Dock 与主题系统）+ 各插件 client/ 面板
 L4 智能体（AI Runtime）   → @zhuoju36/bio-plugin-ai（消费各专业注册的工具表）
-L3 能力服务 SPI           → ctx.solver / ctx.structAnalysis / femrs WASM
-L2 专业领域模型（联邦自治）→ bio-struct-model / bio-draft / bio-solid / bio-geo
-L1 平台纯契约（零依赖）   → @zhuoju36/bio-core（标识 / 空间 / 协调 / IFC / 插件清单）
+L3 能力服务 SPI           → ctx.solver / ctx.structAnalysis / femrs WASM / OCCT (WASM + 可选 Native Sidecar)
+L2 专业领域模型（联邦自治）→ bio-struct-model / bio-draft / bio-geo / bio-solid / bio-mesh / bio-sdf
+L1 平台契约与交换（零依赖）→ @zhuoju36/bio-core + bio-3dm / bio-gltf / bio-bundle（组合与锁定）
 L0 插件运行时             → @zhuoju36/bio-sdk → @zhuoju36/bio-host（Cordis 宿主适配）
 ```
 

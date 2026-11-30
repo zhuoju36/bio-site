@@ -14,7 +14,7 @@ BiO replaces cluttered modal popups with a crisp, high-density dark engineering 
 1. **Top Ribbon**: Fixed tab order — **File / Model / Define / Load / Analysis / Results / View / Tools**. Plugins contribute commands to slots; disabled buttons always provide a `disabledReason` tooltip explaining why and how to unlock.
 2. **Left Column (Model Tree & Files, default 248px)**: Displays the engineering model tree, storeys/groups, and workspace file browser. Toggle with `F9`.
 3. **Center Column (3D Viewport + Bottom Panel)**:
-   - **3D Viewport**: High-performance wireframe/point-line rendering by default (1 draw call per member), independent frame & surface display modes (Wireframe / Shaded / Hidden), and a top-left 3D axes gizmo.
+   - **3D Viewport**: High-performance wireframe/point-line rendering by default (1 draw call per member), independent frame & surface display modes (Wireframe / Shaded / Hidden), top-left 3D axes gizmo, window/crossing marquee selection, Gumball/Osnap, dockable command line (`bio-ui` Dock), and `Delete`/`Backspace` selection removal.
    - **Bottom Panel (default 148px)**: Fixed three tabs — **Results Table / Validation Issues / Messages**. Toggle with `F11`.
 4. **Right Column (Stacked Properties / Results, default 312px)**:
    - **Properties Panel**: Three read-only semantic tabs (**Geometry / Physical / Loads**). Multi-selection intersects shared fields and shows "Multiple" where values differ; modifications go through Ribbon **Assign** commands so every confirmation maps to one undoable command.

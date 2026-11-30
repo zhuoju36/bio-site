@@ -44,7 +44,7 @@ export const en: Messages = {
       versionLabel: 'Current Release',
       versionValue: 'v0.2 alpha',
       testsLabel: 'Automated Tests',
-      testsValue: '3,515+ passing',
+      testsValue: '6,731+ passing',
       coverageLabel: 'Line Coverage',
       coverageValue: '90.3%',
       licenseLabel: 'Dual License',
@@ -129,11 +129,18 @@ export const en: Messages = {
           'Wireframe/solid rendering, analytical span moment diagrams, tapered frames, 3-tab read-only properties + Assign tab, gzip+v8 result persistence.',
       },
       {
-        area: '2D Drafting & 3D CAD (OCCT WASM)',
+        area: '2D Drafting & Multi-Kernel 3D CAD',
         status: 'delivered',
         statusLabel: 'Delivered',
         details:
-          'DXF import/export, SAP2000 .s2k round-trip, and OCCT WASM solid operations (extrude, boolean, mesh, STEP import/export).',
+          'DXF & SAP2000 .s2k round-trip; OCCT WASM + optional native OCCT sidecar; interactive curves/NURBS/polysurfaces (split, rebuild, offset/shell); Manifold mesh booleans, libfive SDF, STEP/IGES/Rhino .3dm/glTF exchange.',
+      },
+      {
+        area: 'Bundle Composition & Dockable UI',
+        status: 'delivered',
+        statusLabel: 'Delivered',
+        details:
+          '@zhuoju36/bio-bundle base+addon composition, command-line dock, window/crossing marquee selection, Gumball/Osnap, and dark/light theming.',
       },
       {
         area: 'AI Assistant & Reversible Tools',
@@ -198,11 +205,12 @@ export const en: Messages = {
         summary: 'Engineering-to-analysis derivation, femrs WASM integration, 3-column 3D layout, and staged construction.',
       },
       {
-        id: 'P6–P10',
-        title: 'DXF / .s2k, Surface Sections, OCCT 3D CAD & AI Runtime',
+        id: 'P6–P10 / Arch CAD',
+        title: 'DXF/.s2k, Interactive 3D CAD (NURBS/Polysurface/Mesh/SDF), Native Sidecar & Bundles',
         status: 'delivered',
         statusLabel: 'Delivered',
-        summary: 'Full DXF & SAP2000 .s2k round-trip, OCCT WASM solid kernel, Worker solver, and reversible AI tool gateway.',
+        summary:
+          'DXF & .s2k round-trip, OCCT WASM + optional native sidecar, interactive curves/NURBS/polysurface split & offset shell, Manifold mesh booleans, libfive SDF, .3dm/glTF exchange, @zhuoju36/bio-bundle, and reversible AI tools.',
       },
       {
         id: 'P5',

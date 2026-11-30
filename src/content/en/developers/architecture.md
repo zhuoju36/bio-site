@@ -12,11 +12,11 @@ BiO is built around **contracts, not a monolithic universal model**. Engineering
 ## Layered Structure & Dependency Direction
 
 ```text
-L5 Presentation (UI Shell)   → @zhuoju36/bio-ui + plugin client/ modules
+L5 Presentation (UI Shell)   → @zhuoju36/bio-ui (Dock & Theme) + plugin client/ modules
 L4 AI Runtime                → @zhuoju36/bio-plugin-ai (tool consumer, not ruler)
-L3 Capability SPI            → ctx.solver / ctx.structAnalysis / femrs WASM
-L2 Discipline Models         → bio-struct-model / bio-draft / bio-solid / bio-geo
-L1 Platform Contracts        → @zhuoju36/bio-core (zero runtime dependencies)
+L3 Capability SPI            → ctx.solver / ctx.structAnalysis / femrs WASM / OCCT (WASM + optional Native Sidecar)
+L2 Discipline Models         → bio-struct-model / bio-draft / bio-geo / bio-solid / bio-mesh / bio-sdf
+L1 Contracts & Exchange      → @zhuoju36/bio-core + bio-3dm / bio-gltf / bio-bundle (composition & lock)
 L0 Plugin Runtime            → @zhuoju36/bio-sdk → @zhuoju36/bio-host (Cordis adapter)
 ```
 

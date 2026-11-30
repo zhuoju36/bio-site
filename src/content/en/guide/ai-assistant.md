@@ -1,7 +1,7 @@
 ---
 title: AI Assistant & Safety Boundaries
 description: How BiO's native AI assistant works with proposal confirmation, shared undo history, and deterministic discipline
-order: 4
+order: 5
 updated: "2026-11-30"
 ---
 

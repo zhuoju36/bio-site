@@ -1,7 +1,7 @@
 ---
 title: AI 助手使用与安全边界
 description: 了解 BiO 原生 AI 助手的工作方式、提案确认门禁与共享撤销历史
-order: 4
+order: 5
 updated: "2026-11-30"
 ---
 

@@ -59,14 +59,18 @@ pnpm run demo:web
 
 ### 3. 建筑方案三维工作台（`arch-scheme`）
 
-使用内置 OCCT WASM 实体内核进行自由体块与布尔建模（无需 `femrs` 与 `draft-rs`）：
+使用内置 OCCT WASM 实体内核（以及 Manifold 网格与 libfive SDF）进行自由曲线、NURBS 曲面与布尔建模，无需 `femrs` 与 `draft-rs`：
 
 ```bash
 BIO_PROFILE=arch-scheme pnpm run demo:web
 ```
 
+> [!TIP]
+> 默认使用零编译的 OCCT WASM 内核；如需启用原生 OCCT 7.9.1 Sidecar，可通过 `BIO_OCCT_NATIVE_BIN` 指定 `bio-occt-sidecar` 可执行路径。
+
 ## 下一步
 
 - 熟悉界面分区与快捷键：阅读 [界面与工作台导览](/zh/guide/workspace-overview)
 - 完成第一个结构算例：阅读 [结构分析基础流程](/zh/guide/structural-workflow)
+- 使用三维 CAD、NURBS 曲面与网格/SDF：阅读 [三维 CAD、曲面与网格工作流](/zh/guide/cad3d-workflow)
 - 想自己编写专业插件：跳转 [开发者：架构总览](/zh/developers/architecture)

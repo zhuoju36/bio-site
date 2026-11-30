@@ -59,14 +59,18 @@ pnpm run demo:web
 
 ### 3. Architectural 3D Massing (`arch-scheme`)
 
-Uses the built-in OCCT WASM solid kernel for 3D extrusion, booleans, and STEP exchange (no `femrs` or `draft-rs` needed):
+Uses the built-in OCCT WASM solid kernel (plus Manifold mesh booleans and libfive SDF) for interactive curves, NURBS surfaces, and solid modeling — no `femrs` or `draft-rs` needed:
 
 ```bash
 BIO_PROFILE=arch-scheme pnpm run demo:web
 ```
 
+> [!TIP]
+> OCCT WASM works out of the box with zero native setup; if you want native OCCT 7.9.1 throughput, optionally set `BIO_OCCT_NATIVE_BIN` to a `bio-occt-sidecar` binary.
+
 ## Next Steps
 
 - Learn the UI layout & shortcuts: [Workspace & UI Overview](/en/guide/workspace-overview)
 - Walk through modeling and solving: [Structural Analysis Workflow](/en/guide/structural-workflow)
+- Explore 3D curves, NURBS, meshes & SDF: [3D CAD, Surfaces & Mesh Workflows](/en/guide/cad3d-workflow)
 - Build your own plugin: [Developer Guide: Architecture](/en/developers/architecture)
