@@ -1,0 +1,45 @@
+---
+title: Platform Architecture (L0–L5)
+description: Understand BiO's federated plugin architecture, unidirectional dependencies, and the six design principles
+order: 1
+updated: "2026-11-30"
+---
+
+# Platform Architecture (L0–L5)
+
+BiO is built around **contracts, not a monolithic universal model**. Engineering disciplines collaborate in a federated ecosystem where each domain plugin owns its internal representation and exposes explicit service slots.
+
+## Layered Structure & Dependency Direction
+
+```text
+L5 Presentation (UI Shell)   → @zhuoju36/bio-ui + plugin client/ modules
+L4 AI Runtime                → @zhuoju36/bio-plugin-ai (tool consumer, not ruler)
+L3 Capability SPI            → ctx.solver / ctx.structAnalysis / femrs WASM
+L2 Discipline Models         → bio-struct-model / bio-draft / bio-solid / bio-geo
+L1 Platform Contracts        → @zhuoju36/bio-core (zero runtime dependencies)
+L0 Plugin Runtime            → @zhuoju36/bio-sdk → @zhuoju36/bio-host (Cordis adapter)
+```
+
+Dependencies are strictly unidirectional:
+
+```text
+@zhuoju36/bio-sdk ──▶ @zhuoju36/bio-host ──▶ @zhuoju36/bio-core
+```
+
+> [!CAUTION]
+> **Golden Rule for Plugin Authors (ADR-0002)**: Plugins MUST ONLY depend on `@zhuoju36/bio-sdk`. Never import `cordis` or `@zhuoju36/bio-host` directly. `Service`, `Context`, `PluginContext`, and all contract types are re-exported by `@zhuoju36/bio-sdk`.
+
+## Six Non-Negotiable Design Principles
+
+1. **Federation over Unification** — Rejects a single universal model trying to serve every discipline.
+2. **Share Services, Not Models** — Unifies identity (GUID), spatial coordinates, units, and materials while keeping domain semantics separate.
+3. **Exchange Views, Not Truth** — IFC is a regenerable projection view, never the master source of truth.
+4. **Contracts over Implementations** — Promises interfaces and semantics so kernels and solvers remain swappable.
+5. **Determinism over Intelligence** — Calculation report values must originate from deterministic solvers with provenance.
+6. **Explicit Failure over Silent Degradation** — Missing fields or unreadable data fail loudly rather than defaulting silently to zero.
+
+## Companion Repositories
+
+- Main Platform: `https://github.com/zhuoju36/bio`
+- Structural FEM Kernel (Rust → WASM): `femrs`
+- 2D DXF/DWG I/O Kernel (Rust → WASM): `draft-rs`

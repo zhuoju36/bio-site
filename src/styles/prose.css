@@ -1,0 +1,248 @@
+/* ==========================================================================
+   Markdown Documentation Prose Styles
+   ========================================================================== */
+
+.bio-prose {
+  color: var(--bio-text);
+  font-size: var(--text-body);
+  line-height: 1.72;
+  min-width: 0;
+}
+
+.bio-prose > :first-child {
+  margin-top: 0;
+}
+
+.bio-prose h1 {
+  font-size: var(--text-h1);
+  line-height: 1.25;
+  font-weight: 600;
+  margin: 0 0 var(--space-4);
+  letter-spacing: -0.01em;
+}
+
+.bio-prose h2 {
+  font-size: var(--text-h2);
+  line-height: 1.35;
+  font-weight: 600;
+  margin: var(--space-7) 0 var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--bio-line);
+}
+
+.bio-prose h3 {
+  font-size: var(--text-h3);
+  line-height: 1.45;
+  font-weight: 600;
+  margin: var(--space-5) 0 var(--space-2);
+}
+
+.bio-prose .header-anchor {
+  color: var(--bio-muted);
+  margin-left: 6px;
+  opacity: 0;
+  font-weight: 400;
+  text-decoration: none;
+  transition: opacity var(--dur-fast) ease-out;
+}
+
+.bio-prose h2:hover .header-anchor,
+.bio-prose h3:hover .header-anchor {
+  opacity: 1;
+}
+
+.bio-prose p {
+  margin: 0 0 var(--space-4);
+  color: var(--bio-text);
+}
+
+.bio-prose ul,
+.bio-prose ol {
+  margin: 0 0 var(--space-4);
+  padding-left: 1.45rem;
+}
+
+.bio-prose li + li {
+  margin-top: 0.35rem;
+}
+
+.bio-prose strong {
+  font-weight: 600;
+  color: var(--bio-text);
+}
+
+.bio-prose hr {
+  border: none;
+  border-top: 1px solid var(--bio-line);
+  margin: var(--space-6) 0;
+}
+
+.bio-prose code:not(pre code) {
+  font-size: 0.875em;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bio-field);
+  border: 1px solid var(--bio-line);
+  color: var(--bio-text);
+}
+
+/* Shiki dual-theme code blocks */
+.bio-code-wrap {
+  position: relative;
+  margin: 0 0 var(--space-5);
+  border: 1px solid var(--bio-line);
+  border-radius: var(--radius-md);
+  background-color: var(--bio-field);
+  overflow: hidden;
+}
+
+.bio-code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--bio-line);
+  background-color: var(--bio-panel);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--bio-muted);
+}
+
+.bio-code-copy {
+  border: 1px solid var(--bio-line);
+  background: var(--bio-surface);
+  color: var(--bio-text-dim);
+  border-radius: var(--radius-sm);
+  padding: 2px 8px;
+  font-size: var(--text-xs);
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: border-color var(--dur-fast) ease-out, color var(--dur-fast) ease-out;
+}
+
+.bio-code-copy:hover {
+  border-color: var(--bio-accent);
+  color: var(--bio-accent);
+}
+
+.bio-code-wrap pre.shiki {
+  margin: 0;
+  padding: 14px 16px;
+  overflow-x: auto;
+  font-size: 0.84rem;
+  line-height: 1.6;
+  background-color: transparent !important;
+}
+
+:root[data-theme="dark"] .bio-code-wrap .shiki,
+:root[data-theme="dark"] .bio-code-wrap .shiki span {
+  color: var(--shiki-dark) !important;
+}
+
+:root[data-theme="light"] .bio-code-wrap .shiki,
+:root[data-theme="light"] .bio-code-wrap .shiki span {
+  color: var(--shiki-light) !important;
+}
+
+/* Tables */
+.bio-prose .table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 0 0 var(--space-5);
+  border: 1px solid var(--bio-line);
+  border-radius: var(--radius-md);
+}
+
+.bio-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+  line-height: 1.55;
+}
+
+.bio-prose th,
+.bio-prose td {
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--bio-line);
+  vertical-align: top;
+}
+
+.bio-prose th {
+  background-color: var(--bio-panel);
+  font-weight: 600;
+  color: var(--bio-text);
+}
+
+.bio-prose tr:last-child td {
+  border-bottom: none;
+}
+
+/* Blockquotes & Callouts */
+.bio-prose blockquote {
+  margin: 0 0 var(--space-4);
+  padding: 10px 16px;
+  border-left: 3px solid var(--bio-line-hover);
+  background-color: var(--bio-surface);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  color: var(--bio-text-dim);
+}
+
+.bio-prose blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.bio-callout {
+  margin: 0 0 var(--space-5);
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--bio-line);
+  border-left-width: 4px;
+  background-color: var(--bio-surface);
+}
+
+.bio-callout-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.bio-callout--note {
+  border-left-color: var(--bio-accent);
+}
+.bio-callout--note .bio-callout-title {
+  color: var(--bio-accent);
+}
+
+.bio-callout--tip {
+  border-left-color: var(--bio-ok);
+  background-color: var(--bio-ok-bg);
+}
+.bio-callout--tip .bio-callout-title {
+  color: var(--bio-ok);
+}
+
+.bio-callout--warning {
+  border-left-color: var(--bio-warn);
+  background-color: var(--bio-warn-bg);
+}
+.bio-callout--warning .bio-callout-title {
+  color: var(--bio-warn);
+}
+
+.bio-callout--caution {
+  border-left-color: var(--bio-error);
+  background-color: var(--bio-error-bg);
+}
+.bio-callout--caution .bio-callout-title {
+  color: var(--bio-error);
+}
+
+.bio-callout p:last-child {
+  margin-bottom: 0;
+}

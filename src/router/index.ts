@@ -1,0 +1,83 @@
+import { createRouter, createWebHistory, type RouteLocationNormalized } from 'vue-router'
+import { detectPreferredLocale, isLocale, type Locale } from '@/i18n'
+import HomeView from '@/views/HomeView.vue'
+import DocPageView from '@/views/DocPageView.vue'
+import RoadmapView from '@/views/RoadmapView.vue'
+import LegalView from '@/views/LegalView.vue'
+import NotFoundView from '@/views/NotFoundView.vue'
+
+function extractLocale(route: RouteLocationNormalized): Locale {
+  const raw = route.params.lang
+  return isLocale(raw) ? raw : 'en'
+}
+
+const router = createRouter({
+  history: createWebHistory(import.meta.env.BASE_URL),
+  scrollBehavior(to, _from, savedPosition) {
+    if (savedPosition) return savedPosition
+    if (to.hash) {
+      return { el: to.hash, behavior: 'smooth' }
+    }
+    return { top: 0 }
+  },
+  routes: [
+    {
+      path: '/',
+      redirect: () => `/${detectPreferredLocale()}/`,
+    },
+    {
+      path: '/:lang(en|zh)',
+      name: 'home',
+      component: HomeView,
+      props: (route) => ({ locale: extractLocale(route) }),
+    },
+    {
+      path: '/:lang(en|zh)/guide',
+      redirect: (to) => `/${String(to.params.lang)}/guide/getting-started`,
+    },
+    {
+      path: '/:lang(en|zh)/developers',
+      redirect: (to) => `/${String(to.params.lang)}/developers/architecture`,
+    },
+    {
+      path: '/:lang(en|zh)/guide/:slug',
+      name: 'guide-doc',
+      component: DocPageView,
+      props: (route) => ({
+        locale: extractLocale(route),
+        section: 'guide' as const,
+        slug: String(route.params.slug ?? 'getting-started'),
+      }),
+    },
+    {
+      path: '/:lang(en|zh)/developers/:slug',
+      name: 'dev-doc',
+      component: DocPageView,
+      props: (route) => ({
+        locale: extractLocale(route),
+        section: 'developers' as const,
+        slug: String(route.params.slug ?? 'architecture'),
+      }),
+    },
+    {
+      path: '/:lang(en|zh)/roadmap',
+      name: 'roadmap',
+      component: RoadmapView,
+      props: (route) => ({ locale: extractLocale(route) }),
+    },
+    {
+      path: '/:lang(en|zh)/legal',
+      name: 'legal',
+      component: LegalView,
+      props: (route) => ({ locale: extractLocale(route) }),
+    },
+    {
+      path: '/:pathMatch(.*)*',
+      name: 'not-found',
+      component: NotFoundView,
+      props: () => ({ locale: detectPreferredLocale() }),
+    },
+  ],
+})
+
+export default router
