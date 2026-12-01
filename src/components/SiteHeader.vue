@@ -25,7 +25,7 @@ const navItems = computed(() => [
     match: '/developers',
   },
   { to: `/${props.locale}/roadmap`, label: msg.value.nav.roadmap, match: '/roadmap' },
-  { to: `/${props.locale}/legal`, label: msg.value.nav.legal, match: '/legal' },
+  { to: `/${props.locale}/about`, label: msg.value.nav.about, match: '/about' },
 ])
 
 function isActive(matchPrefix: string): boolean {

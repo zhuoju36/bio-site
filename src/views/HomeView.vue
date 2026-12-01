@@ -90,7 +90,7 @@ function suiteIcon(id: string) {
 </script>
 
 <template>
-  <SiteLayout :locale="locale" :show-banner="true">
+  <SiteLayout :locale="locale">
     <!-- Hero -->
     <section class="hero-section">
       <div class="bio-container hero-grid">
@@ -212,7 +212,7 @@ function suiteIcon(id: string) {
                   <component :is="suiteIcon(suite.id)" :size="18" />
                 </span>
                 <div>
-                  <code class="suite-profile-code">BIO_PROFILE={{ suite.profileId }}</code>
+                  <span class="suite-category">{{ suite.category }}</span>
                   <h3 class="card-title">{{ suite.name }}</h3>
                 </div>
               </div>
@@ -236,15 +236,8 @@ function suiteIcon(id: string) {
 
             <div class="suite-overview-foot">
               <div class="suite-plugin-chips">
-                <code
-                  v-for="plugin in suite.plugins.slice(0, 3)"
-                  :key="plugin.id"
-                  class="mini-chip"
-                >
-                  {{ plugin.id }}
-                </code>
-                <span v-if="suite.plugins.length > 3" class="mini-more">
-                  +{{ suite.plugins.length - 3 }}
+                <span v-for="tag in suite.tags" :key="tag" class="mini-chip">
+                  {{ tag }}
                 </span>
               </div>
               <RouterLink :to="`/${locale}/suites#${suite.id}`" class="suite-detail-link">
@@ -597,10 +590,11 @@ function suiteIcon(id: string) {
   margin: 0;
 }
 
-.suite-profile-code {
+.suite-category {
   display: block;
   font-size: var(--text-xs);
-  color: var(--bio-muted);
+  font-weight: 600;
+  color: var(--bio-accent);
   margin-bottom: 2px;
 }
 

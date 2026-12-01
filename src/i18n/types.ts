@@ -14,23 +14,23 @@ export interface CapabilityRow {
   details: string
 }
 
-export interface SuitePluginItem {
-  id: string
-  label: string
+export interface SuiteFeatureRow {
+  title: string
+  summary: string
 }
 
 export interface SuiteItem {
   id: 'cad-only' | 'modeling' | 'arch-scheme' | 'struct'
-  profileId: string
-  bundleSource: string
+  category: string
   badge: string
   badgeTone: 'ok' | 'accent' | 'warn'
   name: string
   tagline: string
   audience: string
   highlights: string[]
-  plugins: SuitePluginItem[]
-  launchCmd: string
+  modules: string[]
+  formats: string
+  tags: string[]
   note: string
   guideLink: string
   guideText: string
@@ -39,6 +39,7 @@ export interface SuiteItem {
     alt: string
     caption: string
   }
+  featureMatrix?: SuiteFeatureRow[]
 }
 
 export interface Messages {
@@ -52,7 +53,7 @@ export interface Messages {
     guide: string
     developers: string
     roadmap: string
-    legal: string
+    about: string
     github: string
     menuOpen: string
     menuClose: string
@@ -142,11 +143,12 @@ export interface Messages {
     eyebrow: string
     title: string
     subtitle: string
-    pluginsLabel: string
-    launchLabel: string
-    bundleLabel: string
+    audienceLabel: string
+    highlightsLabel: string
+    modulesLabel: string
+    formatsLabel: string
     noteLabel: string
-    architectureLabel: string
+    overviewLabel: string
     items: SuiteItem[]
   }
   roadmap: {
@@ -168,10 +170,22 @@ export interface Messages {
       reject: string
     }[]
   }
-  legal: {
+  about: {
     eyebrow: string
     title: string
     subtitle: string
+    authorSectionTitle: string
+    authorName: string
+    authorRole: string
+    authorBio: string
+    authorReposLabel: string
+    contactSectionTitle: string
+    contactEmailLabel: string
+    contactEmail: string
+    contactGithubLabel: string
+    contactIssuesLabel: string
+    contactSecurityNote: string
+    legalSectionTitle: string
     disclaimerTitle: string
     disclaimerPoints: string[]
     licenseTitle: string

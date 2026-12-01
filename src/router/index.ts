@@ -4,7 +4,7 @@ import HomeView from '@/views/HomeView.vue'
 import SuitesView from '@/views/SuitesView.vue'
 import DocPageView from '@/views/DocPageView.vue'
 import RoadmapView from '@/views/RoadmapView.vue'
-import LegalView from '@/views/LegalView.vue'
+import AboutView from '@/views/AboutView.vue'
 import NotFoundView from '@/views/NotFoundView.vue'
 
 function extractLocale(route: RouteLocationNormalized): Locale {
@@ -73,10 +73,14 @@ const router = createRouter({
       props: (route) => ({ locale: extractLocale(route) }),
     },
     {
-      path: '/:lang(en|zh)/legal',
-      name: 'legal',
-      component: LegalView,
+      path: '/:lang(en|zh)/about',
+      name: 'about',
+      component: AboutView,
       props: (route) => ({ locale: extractLocale(route) }),
+    },
+    {
+      path: '/:lang(en|zh)/legal',
+      redirect: (to) => `/${String(to.params.lang)}/about#legal`,
     },
     {
       path: '/:pathMatch(.*)*',

@@ -10,7 +10,7 @@ updated: "2026-11-30"
 BiO (Building in One) is currently in **v0.2 alpha**. The structural engineering discipline runs end-to-end (modeling, analysis derivation, solving, results, and staged construction) with an interactive 3D viewport and AI assistant.
 
 > [!WARNING]
-> BiO is a **design assistance tool** — not for construction drawing review, professional stamping, or acceptance. All structural calculations, code checks, AI outputs, and exports must be reviewed by a licensed engineer. See [Legal & Disclaimer](/en/legal).
+> BiO is a **design assistance tool** — not for construction drawing review, professional stamping, or acceptance. All structural calculations, code checks, AI outputs, and exports must be reviewed by a licensed engineer. See [About & Legal Disclaimer](/en/about#legal).
 
 ## Prerequisites
 

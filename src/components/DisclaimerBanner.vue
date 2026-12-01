@@ -22,7 +22,7 @@ const msg = computed(() => getMessages(props.locale))
           {{ msg.disclaimerBar.badge }}
         </span>
         <span class="bar-text">{{ msg.disclaimerBar.text }}</span>
-        <RouterLink :to="`/${locale}/legal`" class="bar-link">
+        <RouterLink :to="`/${locale}/about#legal`" class="bar-link">
           {{ msg.disclaimerBar.linkText }}
         </RouterLink>
       </div>

@@ -38,7 +38,10 @@ const msg = computed(() => getMessages(props.locale))
 
       <div class="footer-col">
         <div class="col-head">{{ msg.footer.colCompliance }}</div>
-        <RouterLink :to="`/${locale}/legal`">{{ msg.nav.legal }}</RouterLink>
+        <RouterLink :to="`/${locale}/about`">{{ msg.nav.about }}</RouterLink>
+        <RouterLink :to="`/${locale}/about#legal`">
+          {{ locale === 'zh' ? '合规与免责' : 'Legal & Disclaimer' }}
+        </RouterLink>
         <a
           href="https://github.com/zhuoju36/bio/blob/main/DISCLAIMER.md"
           target="_blank"
