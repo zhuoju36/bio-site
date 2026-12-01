@@ -2,7 +2,7 @@
 title: 三维 CAD、曲面与网格工作流
 description: 使用 arch-scheme 工作台进行交互式曲线/NURBS 曲面/多重曲面编辑、Manifold 网格与 libfive SDF 建模、交换格式与可选原生 OCCT Sidecar
 order: 4
-updated: "2026-11-30"
+updated: "2026-12-01"
 ---
 
 # 三维 CAD、曲面与网格工作流
@@ -19,15 +19,15 @@ updated: "2026-11-30"
 
 ## 2. NURBS 曲面与多重曲面（Polysurface）
 
-- **曲面构造**：支持拉伸（Extrude）、旋转（Revolve）、放样（Loft）、扫掠（Sweep）、网面（Network）与嵌面（Patch），以及修剪（Trim）与缝合（Sew）。
+- **曲面构造**：支持拉伸（Extrude）、旋转（Revolve）、放样（Loft）、扫掠（Sweep）、网面（Network）与嵌面（Patch），以及修剪（Trim）、文档级恢复修剪与缝合（Sew）。
 - **多重曲面（Polysurface）面级编辑**：支持面/边子对象拾取，提供 **Split（按面/按边分割）**、**ExtractSrf（提取面）**、**Explode（炸开）**、**OffsetSrf / Shell（多面偏移与抽壳）** 以及 **Rebuild（重建）**，并通过 `editHistory` 记录每张面的派生溯源。
-- **能力边界（显式禁用）**：面级 `Untrim`、`FilletEdge` 与 `BlendEdge` 需要底层 B-rep 原生边/面编辑绑定，当前在 UI 与能力表中**明确禁用**，不用网格近似假装成功。
+- **原生 B-rep 高级曲面编辑（需原生 OCCT Sidecar）**：连接 `bio-occt-sidecar` 后可启用真实 **FilletEdge（边倒角）**、**BlendEdge（变半径/G1·G2 边混接）**、**BlendSrf（G0/G1/G2 过渡曲面）**、**MatchSrf（NURBS 控制网精确边界匹配）** 与 **面级 Untrim（B-Rep 单张面自然域反修剪）**；纯浏览器 WASM 模式下未握手这些原生能力时，UI 与能力闸门会明确禁用并给出原因，不用网格近似假装成功。
 
 ## 3. 网格（Mesh）与隐式曲面（SDF）
 
 除 B-rep 外，工作台还内建两套轻量几何子系统：
 
-- **网格子系统（`bio-mesh` + `bio-mesh-manifold`）**：基于 `manifold-3d` WASM 提供网格布尔（并/差/交）、体素/法线平滑、流形与焊接修复、以及 `meshoptimizer` 减面，并支持网格顶点/边/面子对象编辑。
+- **网格子系统（`bio-mesh` + `bio-mesh-manifold`）**：基于 `manifold-3d` WASM 提供网格布尔（并/差/交）、体素/法线平滑、流形与焊接修复、`meshoptimizer` 减面、网格顶点/边/面子对象编辑，以及基于 `targetEdgeLength` 契约的四边重划分（**QuadRemesh**，带质量报告与可选四边拓扑元保留）。
 - **SDF 隐式造型（`bio-sdf`）**：集成 `libfive` WASM 内核，支持 f-rep 树构造、校验与 Dual Contouring 网格提取。
 
 ## 4. 视口交互与快捷键

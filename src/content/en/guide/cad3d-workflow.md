@@ -2,7 +2,7 @@
 title: 3D CAD, Surfaces & Mesh Workflows
 description: Interactive curves, NURBS surfaces and polysurface editing, Manifold mesh & libfive SDF modeling, 3D exchange, and optional Native OCCT Sidecar
 order: 4
-updated: "2026-11-30"
+updated: "2026-12-01"
 ---
 
 # 3D CAD, Surfaces & Mesh Workflows
@@ -19,13 +19,13 @@ Create curves directly in the 3D viewport or via the dockable command-line input
 
 ## 2. NURBS Surfaces & Polysurfaces
 
-- **Surface Construction**: Extrude, Revolve, Loft, Sweep, Network, and Patch, plus Trim and Sew.
+- **Surface Construction**: Extrude, Revolve, Loft, Sweep, Network, and Patch, plus Trim, document-level untrim, and Sew.
 - **Polysurface Face-Level Editing**: Pick face and edge sub-objects to run **Split** (by face/edge), **ExtractSrf**, **Explode**, **OffsetSrf / Shell**, and **Rebuild**, with full `editHistory` provenance tracking.
-- **Explicitly Gated Operations**: Face-level `Untrim`, `FilletEdge`, and `BlendEdge` require native B-rep edge/face bindings and are **explicitly disabled** in the capability gate rather than approximated with meshes.
+- **Native OCCT B-rep Editing (requires Sidecar)**: When `bio-occt-sidecar` is connected, native bindings unlock **FilletEdge**, **BlendEdge** (variable-radius / G1·G2), **BlendSrf** (G0/G1/G2 transitions), **MatchSrf** (exact G0/G1/G2 NURBS control-net boundary matching), and single-face B-Rep **Untrim**. In WASM-only mode without a native handshake, these commands remain explicitly disabled rather than approximated with meshes.
 
 ## 3. Mesh & Signed Distance Fields (SDF)
 
-- **Mesh Subsystem (`bio-mesh` + `bio-mesh-manifold`)**: `manifold-3d` WASM mesh booleans (union, difference, intersection), smoothing, welding/manifold validation, `meshoptimizer` decimation, and mesh sub-object editing.
+- **Mesh Subsystem (`bio-mesh` + `bio-mesh-manifold`)**: `manifold-3d` WASM mesh booleans (union, difference, intersection), smoothing, welding/manifold validation, `meshoptimizer` decimation, mesh sub-object editing, and **QuadRemesh** (`targetEdgeLength` contract with optional quad topology metadata and quality reports).
 - **SDF Modeling (`bio-sdf`)**: `libfive` WASM f-rep tree construction, validation, and Dual Contouring mesh extraction.
 
 ## 4. Viewport Selection & Shortcuts

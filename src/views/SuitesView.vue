@@ -1,16 +1,14 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import {
   ArrowRight,
   Box,
   Building2,
-  Check,
+  CheckCircle2,
   Compass,
-  Copy,
   DraftingCompass,
   Info,
-  Layers,
 } from 'lucide-vue-next'
 import SiteLayout from '@/layouts/SiteLayout.vue'
 import { getMessages, type Locale } from '@/i18n'
@@ -21,7 +19,6 @@ const props = defineProps<{
 }>()
 
 const msg = computed(() => getMessages(props.locale))
-const copiedId = ref<string | null>(null)
 
 usePageHead({
   locale: () => props.locale,
@@ -35,15 +32,6 @@ function suiteIcon(id: string) {
   if (id === 'arch-scheme') return Building2
   return Compass
 }
-
-async function copyLaunchCmd(id: string, cmd: string): Promise<void> {
-  if (typeof navigator === 'undefined' || !navigator.clipboard) return
-  await navigator.clipboard.writeText(cmd)
-  copiedId.value = id
-  window.setTimeout(() => {
-    if (copiedId.value === id) copiedId.value = null
-  }, 1500)
-}
 </script>
 
 <template>
@@ -54,7 +42,7 @@ async function copyLaunchCmd(id: string, cmd: string): Promise<void> {
         <h1>{{ msg.suites.title }}</h1>
         <p class="subtitle">{{ msg.suites.subtitle }}</p>
 
-        <nav class="anchor-pills" aria-label="Suites quick jump">
+        <nav class="anchor-pills" aria-label="Base suites quick jump">
           <a
             v-for="suite in msg.suites.items"
             :key="suite.id"
@@ -63,7 +51,6 @@ async function copyLaunchCmd(id: string, cmd: string): Promise<void> {
           >
             <component :is="suiteIcon(suite.id)" :size="14" />
             <span>{{ suite.name }}</span>
-            <code class="pill-code">{{ suite.profileId }}</code>
           </a>
         </nav>
       </header>
@@ -83,7 +70,7 @@ async function copyLaunchCmd(id: string, cmd: string): Promise<void> {
                 </span>
                 <div>
                   <div class="suite-meta-row">
-                    <code class="profile-tag">BIO_PROFILE={{ suite.profileId }}</code>
+                    <span class="category-tag">{{ suite.category }}</span>
                     <span
                       class="bio-badge"
                       :class="{
@@ -99,42 +86,33 @@ async function copyLaunchCmd(id: string, cmd: string): Promise<void> {
                 </div>
               </div>
               <p class="suite-tagline">{{ suite.tagline }}</p>
+            </div>
+
+            <div class="suite-block">
+              <div class="block-label">{{ msg.suites.audienceLabel }}</div>
               <p class="suite-audience">{{ suite.audience }}</p>
             </div>
 
-            <ul class="suite-highlights">
-              <li v-for="item in suite.highlights" :key="item">{{ item }}</li>
-            </ul>
-
             <div class="suite-block">
-              <div class="block-label">{{ msg.suites.bundleLabel }}</div>
-              <div class="bundle-source">{{ suite.bundleSource }}</div>
-            </div>
-
-            <div class="suite-block">
-              <div class="block-label">{{ msg.suites.pluginsLabel }}</div>
-              <ul class="plugin-list">
-                <li v-for="plugin in suite.plugins" :key="plugin.id">
-                  <code class="plugin-id">{{ plugin.id }}</code>
-                  <span class="plugin-desc">{{ plugin.label }}</span>
-                </li>
+              <div class="block-label">{{ msg.suites.highlightsLabel }}</div>
+              <ul class="suite-highlights">
+                <li v-for="item in suite.highlights" :key="item">{{ item }}</li>
               </ul>
             </div>
 
             <div class="suite-block">
-              <div class="block-label">{{ msg.suites.launchLabel }}</div>
-              <div class="cmd-box">
-                <code class="cmd-text">{{ suite.launchCmd }}</code>
-                <button
-                  type="button"
-                  class="cmd-copy"
-                  @click="copyLaunchCmd(suite.id, suite.launchCmd)"
-                >
-                  <Check v-if="copiedId === suite.id" :size="13" />
-                  <Copy v-else :size="13" />
-                  <span>{{ copiedId === suite.id ? msg.docs.copiedCode : msg.docs.copyCode }}</span>
-                </button>
+              <div class="block-label">{{ msg.suites.modulesLabel }}</div>
+              <div class="module-chips">
+                <span v-for="mod in suite.modules" :key="mod" class="module-chip">
+                  <CheckCircle2 :size="13" class="module-check" />
+                  <span>{{ mod }}</span>
+                </span>
               </div>
+            </div>
+
+            <div class="suite-block">
+              <div class="block-label">{{ msg.suites.formatsLabel }}</div>
+              <div class="formats-text">{{ suite.formats }}</div>
             </div>
 
             <div class="suite-note">
@@ -166,38 +144,20 @@ async function copyLaunchCmd(id: string, cmd: string): Promise<void> {
               />
             </div>
 
-            <div v-else class="visual-frame arch-box">
+            <div v-else class="visual-frame overview-box">
               <div class="visual-chrome">
                 <span class="visual-dots"><i /><i /><i /></span>
-                <span class="visual-caption">{{ msg.suites.architectureLabel }}</span>
+                <span class="visual-caption">{{ msg.suites.overviewLabel }}</span>
               </div>
-              <div class="arch-body">
-                <div class="arch-layer arch-layer--accent">
-                  <Layers :size="15" />
-                  <div>
-                    <div class="arch-layer-title">L5 · UI & Commands</div>
-                    <div class="arch-layer-sub">
-                      three.js viewport · command-line dock · Gumball / Osnap
-                    </div>
-                  </div>
-                </div>
-                <div class="arch-layer">
-                  <div class="arch-layer-title">
-                    L2 · {{ suite.id === 'arch-scheme' ? 'ArchDocument & Scheme Bundle' : 'Pure Geometry Document' }}
-                  </div>
-                  <div class="arch-layer-sub">
-                    bio-geo · NURBS / Polysurface · Mesh · SDF
-                  </div>
-                </div>
-                <div class="arch-layer">
-                  <div class="arch-layer-title">L3 · Multi-Kernel SPI</div>
-                  <div class="arch-layer-sub">
-                    OCCT WASM (optional Native Sidecar) · Manifold-3D · libfive
-                  </div>
-                </div>
-                <div class="arch-layer">
-                  <div class="arch-layer-title">L1 · 3D Exchange</div>
-                  <div class="arch-layer-sub">STEP · IGES · BREP · Rhino .3dm · glTF 2.0</div>
+              <div class="overview-body">
+                <div
+                  v-for="(row, idx) in suite.featureMatrix ?? []"
+                  :key="row.title"
+                  class="overview-row"
+                  :class="{ 'overview-row--accent': idx === 0 }"
+                >
+                  <div class="overview-title">{{ row.title }}</div>
+                  <div class="overview-sub">{{ row.summary }}</div>
                 </div>
               </div>
             </div>
@@ -268,12 +228,6 @@ async function copyLaunchCmd(id: string, cmd: string): Promise<void> {
   text-decoration: none;
 }
 
-.pill-code {
-  font-size: var(--text-xs);
-  color: var(--bio-muted);
-  font-weight: 400;
-}
-
 .suites-stack {
   display: flex;
   flex-direction: column;
@@ -326,9 +280,10 @@ async function copyLaunchCmd(id: string, cmd: string): Promise<void> {
   margin-bottom: 4px;
 }
 
-.profile-tag {
+.category-tag {
   font-size: var(--text-xs);
-  color: var(--bio-muted);
+  font-weight: 600;
+  color: var(--bio-accent);
 }
 
 .suite-name {
@@ -338,7 +293,7 @@ async function copyLaunchCmd(id: string, cmd: string): Promise<void> {
 }
 
 .suite-tagline {
-  margin: 0 0 6px;
+  margin: 0;
   font-weight: 600;
   color: var(--bio-text);
 }
@@ -347,6 +302,7 @@ async function copyLaunchCmd(id: string, cmd: string): Promise<void> {
   margin: 0;
   font-size: var(--text-sm);
   color: var(--bio-text-dim);
+  line-height: 1.65;
 }
 
 .suite-highlights {
@@ -371,78 +327,33 @@ async function copyLaunchCmd(id: string, cmd: string): Promise<void> {
   color: var(--bio-muted);
 }
 
-.bundle-source {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  color: var(--bio-text-dim);
-}
-
-.plugin-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.module-chips {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.plugin-list li {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
   flex-wrap: wrap;
-  font-size: var(--text-sm);
+  gap: 8px;
 }
 
-.plugin-id {
-  font-size: var(--text-xs);
-  padding: 2px 7px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--bio-line);
-  background-color: var(--bio-field);
-  color: var(--bio-accent);
-}
-
-.plugin-desc {
-  color: var(--bio-text-dim);
-  font-size: var(--text-xs);
-}
-
-.cmd-box {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 10px 12px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--bio-line);
-  background-color: var(--bio-field);
-}
-
-.cmd-text {
-  font-size: 0.8rem;
-  color: var(--bio-text);
-  overflow-x: auto;
-  white-space: nowrap;
-}
-
-.cmd-copy {
+.module-chip {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 4px 8px;
-  border-radius: var(--radius-sm);
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--bio-line);
   background-color: var(--bio-surface);
-  color: var(--bio-text-dim);
+  color: var(--bio-text);
   font-size: var(--text-xs);
-  cursor: pointer;
+  font-weight: 600;
+}
+
+.module-check {
+  color: var(--bio-ok);
   flex-shrink: 0;
 }
 
-.cmd-copy:hover {
-  border-color: var(--bio-accent);
-  color: var(--bio-accent);
+.formats-text {
+  font-size: var(--text-sm);
+  color: var(--bio-text);
 }
 
 .suite-note {
@@ -502,7 +413,6 @@ async function copyLaunchCmd(id: string, cmd: string): Promise<void> {
 }
 
 .visual-caption {
-  font-family: var(--font-mono);
   font-size: var(--text-xs);
   color: var(--bio-muted);
 }
@@ -516,39 +426,36 @@ async function copyLaunchCmd(id: string, cmd: string): Promise<void> {
   object-position: top;
 }
 
-.arch-body {
+.overview-body {
   padding: 14px;
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
-.arch-layer {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 10px 12px;
+.overview-row {
+  padding: 11px 13px;
   border-radius: var(--radius-md);
   border: 1px solid var(--bio-line);
   background-color: var(--bio-panel);
 }
 
-.arch-layer--accent {
+.overview-row--accent {
   border-color: var(--bio-accent-border);
   background-color: var(--bio-accent-dim);
 }
 
-.arch-layer-title {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
+.overview-title {
+  font-size: var(--text-sm);
   font-weight: 600;
   color: var(--bio-text);
-  margin-bottom: 2px;
+  margin-bottom: 3px;
 }
 
-.arch-layer-sub {
+.overview-sub {
   font-size: var(--text-xs);
   color: var(--bio-text-dim);
+  line-height: 1.5;
 }
 
 @media (max-width: 960px) {
