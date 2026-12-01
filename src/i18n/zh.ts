@@ -61,7 +61,7 @@ export const zh: Messages = {
         badge: '原生 AI 驱动',
         title: 'AI 是一等公民与常驻入口',
         description:
-          '通过明确的工具契约接入大模型；所有修改操作强制经过「提案 → 确认 → 执行」，并与工作台共用同一份 Ctrl+Z 撤销栈。',
+          '通过明确的工具契约与写后 undo 对账接入大模型；文档级可逆编辑与工作台共用 Ctrl+Z，支持一键撤销本轮修改、KV-Cache 上下文优化与 /plan 规划审批。',
       },
       {
         id: 'human',
@@ -101,7 +101,7 @@ export const zh: Messages = {
       steps: [
         '使用 Node 24 LTS 与 pnpm 一键拉起本地工作台',
         '按需切换结构、二维图纸或建筑三维方案 Profile',
-        '查看位移变形、跨间解析内力图与 AI 提案确认流程',
+        '查看位移变形、跨间解析内力图与 AI 轮末复合撤销机制',
       ],
       cta: '查看使用手册',
       ctaLink: '/zh/guide/getting-started',
@@ -136,11 +136,11 @@ export const zh: Messages = {
           'DXF 与 SAP2000 .s2k 往返；交互式曲线、NURBS 与多重曲面编辑（分割/提取/偏移/抽壳/重建 + 混接/曲面匹配/单面反修剪）；网格布尔、四边形重构（QuadRemesh）、SDF 与 STEP/IGES/.3dm/glTF 交换。',
       },
       {
-        area: '原生 AI 助手（192 项内置工具）',
+        area: '原生 AI 助手（254 项内置工具）',
         status: 'partial',
         statusLabel: '部分交付',
         details:
-          '内置 192 项跨专业可调用工具，按工作台自动加载专业规则；所有改模经「提案→确认→执行」并共享 Ctrl+Z 撤销；智能起草计算书与出图持续推进中。',
+          '内置 254 项跨专业可调用工具，按工作台自动加载专业规则；文档可逆编辑自动落地并与 Ctrl+Z / 一键撤销本轮共享历史，支持 KV-Cache 分离与 /compact 语义压缩；智能起草计算书与出图持续推进中。',
       },
       {
         area: '现代桌面级 3D 交互界面',
@@ -332,7 +332,7 @@ export const zh: Messages = {
         title: 'AI 起草计算书与渲染出图',
         status: 'partial',
         statusLabel: '部分交付',
-        summary: 'AI 对话条与提案确认机制已交付，智能体自动起草计算书与完整出图流程仍在建设中。',
+        summary: 'AI 对话条、254 项工具、KV-Cache 分离、/compact 压缩与复合撤销已交付，智能体自动起草计算书与完整出图流程仍在建设中。',
       },
       {
         id: 'P3',

@@ -61,7 +61,7 @@ export const en: Messages = {
         badge: 'AI-Native',
         title: 'AI as a First-Class Citizen',
         description:
-          'Persistent AI bar backed by explicit tool contracts. Edits follow a safe proposal → confirmation → execution flow sharing Ctrl+Z undo history with the UI.',
+          'Persistent AI bar backed by explicit tool contracts and undo-depth auditing. Reversible document edits share Ctrl+Z history with one-click turn undo, KV-Cache prefix freezing, and /plan review.',
       },
       {
         id: 'human',
@@ -101,7 +101,7 @@ export const en: Messages = {
       steps: [
         'Clone zhuoju36/bio and install with Node 24 LTS + pnpm',
         'Launch structural, 2D CAD, or 3D architectural massing profiles',
-        'Verify displacements, analytical bending diagrams, and AI proposals',
+        'Verify displacements, analytical bending diagrams, and AI turn-level undo',
       ],
       cta: 'Open User Guide',
       ctaLink: '/en/guide/getting-started',
@@ -136,11 +136,11 @@ export const en: Messages = {
           'DXF & SAP2000 .s2k round-trip; interactive curves, NURBS & polysurface editing (Split/Extract/Offset/Shell/Rebuild + Blend/MatchSrf/Untrim with native OCCT); Manifold booleans, QuadRemesh, libfive SDF, STEP/IGES/.3dm/glTF exchange.',
       },
       {
-        area: 'Native AI Assistant (192 Tools)',
+        area: 'Native AI Assistant (254 Tools)',
         status: 'partial',
         statusLabel: 'Partial (P5)',
         details:
-          '192 registered tools across structural, steel, 2D/3D CAD & mesh; discipline rule packs, reversible proposal → confirm → execute flow sharing Ctrl+Z; automated drawing generation & calculation report drafting ahead.',
+          '254 registered tools across structural, steel, 2D/3D CAD & mesh; discipline rule packs, undo-audited document edits sharing Ctrl+Z and one-click turn undo, KV-Cache context hygiene & /compact; automated drawing generation & calculation report drafting ahead.',
       },
       {
         area: 'Modern Desktop-Grade 3D Workbench UI',
@@ -337,7 +337,7 @@ export const en: Messages = {
         title: 'Rendering, Drafting & Calculation Reports',
         status: 'partial',
         statusLabel: 'In Progress',
-        summary: 'AI panel and proposal confirmation landed; automated calculation sheet drafting and end-to-end demo pending.',
+        summary: 'AI bar, 254 tools, KV-Cache prefix freezing, semantic /compact, and turn-level compound undo landed; automated calculation sheet drafting and end-to-end demo pending.',
       },
       {
         id: 'P3',
