@@ -60,8 +60,8 @@ const shots = computed<Record<ShotId, { label: string; src: string; profile: str
 
 const currentShot = computed(() => shots.value[activeShot.value])
 
-const sdkSnippet = `import { Service } from '@zhuoju36/bio-sdk'
-import type { ChangePayload, PluginContext } from '@zhuoju36/bio-sdk'
+const sdkSnippet = `import { Service } from '@building-in-one/bio-sdk'
+import type { ChangePayload, PluginContext } from '@building-in-one/bio-sdk'
 
 export class HelloService extends Service {
   static inject = ['bio']

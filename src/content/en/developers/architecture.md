@@ -12,22 +12,22 @@ BiO is built around **contracts, not a monolithic universal model**. Engineering
 ## Layered Structure & Dependency Direction
 
 ```text
-L5 Presentation (UI Shell)   → @zhuoju36/bio-ui (Dock & Theme) + plugin client/ modules
-L4 AI Runtime                → @zhuoju36/bio-plugin-ai (tool consumer, not ruler)
+L5 Presentation (UI Shell)   → @building-in-one/bio-ui (Dock & Theme) + plugin client/ modules
+L4 AI Runtime                → @building-in-one/bio-plugin-ai (tool consumer, not ruler)
 L3 Capability SPI            → ctx.solver / ctx.structAnalysis / femrs WASM / OCCT (WASM + optional Native Sidecar)
 L2 Discipline Models         → bio-struct-model / bio-draft / bio-geo / bio-solid / bio-mesh / bio-sdf
-L1 Contracts & Exchange      → @zhuoju36/bio-core + bio-3dm / bio-gltf / bio-bundle (composition & lock)
-L0 Plugin Runtime            → @zhuoju36/bio-sdk → @zhuoju36/bio-host (Cordis adapter)
+L1 Contracts & Exchange      → @building-in-one/bio-core + bio-3dm / bio-gltf / bio-bundle (composition & lock)
+L0 Plugin Runtime            → @building-in-one/bio-sdk → @building-in-one/bio-host (Cordis adapter)
 ```
 
 Dependencies are strictly unidirectional:
 
 ```text
-@zhuoju36/bio-sdk ──▶ @zhuoju36/bio-host ──▶ @zhuoju36/bio-core
+@building-in-one/bio-sdk ──▶ @building-in-one/bio-host ──▶ @building-in-one/bio-core
 ```
 
 > [!CAUTION]
-> **Golden Rule for Plugin Authors (ADR-0002)**: Plugins MUST ONLY depend on `@zhuoju36/bio-sdk`. Never import `cordis` or `@zhuoju36/bio-host` directly. `Service`, `Context`, `PluginContext`, and all contract types are re-exported by `@zhuoju36/bio-sdk`.
+> **Golden Rule for Plugin Authors (ADR-0002)**: Plugins MUST ONLY depend on `@building-in-one/bio-sdk`. Never import `cordis` or `@building-in-one/bio-host` directly. `Service`, `Context`, `PluginContext`, and all contract types are re-exported by `@building-in-one/bio-sdk`.
 
 ## Six Non-Negotiable Design Principles
 

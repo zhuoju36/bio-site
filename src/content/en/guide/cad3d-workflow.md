@@ -7,7 +7,7 @@ updated: "2026-11-30"
 
 # 3D CAD, Surfaces & Mesh Workflows
 
-Under `BIO_PROFILE=arch-scheme` (assembled by `@zhuoju36/bio-bundle-arch-scheme`), BiO provides an architectural massing and 3D CAD workbench powered by **OCCT WASM + Manifold + libfive SDF + three.js**.
+Under `BIO_PROFILE=arch-scheme` (assembled by `@building-in-one/bio-bundle-arch-scheme`), BiO provides an architectural massing and 3D CAD workbench powered by **OCCT WASM + Manifold + libfive SDF + three.js**.
 
 ## 1. Interactive Curve Creation
 
@@ -45,4 +45,4 @@ Create curves directly in the 3D viewport or via the dockable command-line input
 
 ## 6. Optional Native OCCT Sidecar (K3/K4)
 
-BiO follows **WASM-first, Native-on-demand (ADR-0054)**: zero native binaries are required out of the box. When higher native OCCT 7.9.1 throughput is needed, set `BIO_OCCT_NATIVE_BIN` to a verified `bio-occt-sidecar` binary (`@zhuoju36/bio-occt-native` enforces protocol handshake, capability gates, and checksum verification).
+BiO follows **WASM-first, Native-on-demand (ADR-0054)**: zero native binaries are required out of the box. When higher native OCCT 7.9.1 throughput is needed, set `BIO_OCCT_NATIVE_BIN` to a verified `bio-occt-sidecar` binary (`@building-in-one/bio-occt-native` enforces protocol handshake, capability gates, and checksum verification).

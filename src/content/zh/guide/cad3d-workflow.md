@@ -7,7 +7,7 @@ updated: "2026-11-30"
 
 # 三维 CAD、曲面与网格工作流
 
-在 `BIO_PROFILE=arch-scheme`（对应官方装配包 `@zhuoju36/bio-bundle-arch-scheme`）下，BiO 提供基于 **OCCT WASM + Manifold + libfive SDF + three.js** 的三维方案设计工作台，无需安装外部 CAD 桌面软件即可在浏览器中完成参数与自由曲面造型。
+在 `BIO_PROFILE=arch-scheme`（对应官方装配包 `@building-in-one/bio-bundle-arch-scheme`）下，BiO 提供基于 **OCCT WASM + Manifold + libfive SDF + three.js** 的三维方案设计工作台，无需安装外部 CAD 桌面软件即可在浏览器中完成参数与自由曲面造型。
 
 ## 1. 交互式曲线与绘制体验
 
@@ -47,4 +47,4 @@ updated: "2026-11-30"
 
 ## 6. 可选原生 OCCT Sidecar（K3/K4）
 
-BiO 坚持 **WASM 优先、原生按需（ADR-0054）**：默认浏览器/Node 无需任何原生编译即可使用 OCCT WASM。当需要原生桌面级 OCCT 7.9.1 吞吐量时，可通过 `BIO_OCCT_NATIVE_BIN` 指定本地构建的 `bio-occt-sidecar` 二进制（`@zhuoju36/bio-occt-native` 提供版本握手、能力闸门与校验和检查）。
+BiO 坚持 **WASM 优先、原生按需（ADR-0054）**：默认浏览器/Node 无需任何原生编译即可使用 OCCT WASM。当需要原生桌面级 OCCT 7.9.1 吞吐量时，可通过 `BIO_OCCT_NATIVE_BIN` 指定本地构建的 `bio-occt-sidecar` 二进制（`@building-in-one/bio-occt-native` 提供版本握手、能力闸门与校验和检查）。

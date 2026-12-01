@@ -21,7 +21,7 @@
 | 受众 | 典型画像 | 来网站想解决什么问题 | 核心入口 |
 | --- | --- | --- | --- |
 | **最终用户（End Users）** | 结构工程师、建筑师、高校师生、工程技术爱好者 | 1. BiO 能做什么、不能做什么？<br>2. 怎么在本地安装和运行？<br>3. 怎么完成一个从建模到求解、看结果、用 AI 助手的基础流程？<br>4. 能否导入/导出 DXF、SAP2000 `.s2k`、STEP？ | 首页 → **使用手册（User Guide）** |
-| **开发者（Developers）** | 想为自己团队定制工程工作流的工程师、插件作者、开源贡献者 | 1. 联邦式插件架构和 6 条设计原则是什么？<br>2. 如何用 `@zhuoju36/bio-sdk` 写出第一个插件？<br>3. 如何向 AI 助手注册自己的工具契约？<br>4. 源码结构、测试与贡献（DCO / 双许可）流程是什么？ | 首页 → **开发者文档（Developer Guide）** |
+| **开发者（Developers）** | 想为自己团队定制工程工作流的工程师、插件作者、开源贡献者 | 1. 联邦式插件架构和 6 条设计原则是什么？<br>2. 如何用 `@building-in-one/bio-sdk` 写出第一个插件？<br>3. 如何向 AI 助手注册自己的工具契约？<br>4. 源码结构、测试与贡献（DCO / 双许可）流程是什么？ | 首页 → **开发者文档（Developer Guide）** |
 | **评估者 / 社区（Evaluators）** | 技术负责人、开源社区关注者 | 1. 项目当前成熟度、测试覆盖率与路线图？<br>2. 开源许可（MIT / Apache-2.0）、第三方组件（含 LGPL/MPL）与隐私/免责合规情况？ | 首页 → **路线图 / 合规与许可** |
 
 ---
@@ -45,7 +45,7 @@
 │   └── faq                    → 常见问题与工程边界（含术语速查：节点 vs 结点）
 ├── /:lang/developers/         → 【开发者】架构与插件开发指南（Developer Guide）
 │   ├── architecture           → 平台架构总览（6 条设计原则、单向依赖、联邦协作路线）
-│   ├── quickstart-plugin      → 编写第一个插件（基于 bio-example-hello-plugin 与 @zhuoju36/bio-sdk）
+│   ├── quickstart-plugin      → 编写第一个插件（基于 bio-example-hello-plugin 与 @building-in-one/bio-sdk）
 │   ├── core-contracts         → 核心契约与宿主机制（bio-core、Cordis 宿主、事件与槽位）
 │   ├── ai-tool-contract       → 为 AI 助手提供工具（工具注册、可逆编辑、确认网关）
 │   ├── ui-and-tokens          → 界面扩展与设计规范（Slot、Ribbon、Design Tokens）
@@ -75,7 +75,7 @@
    - 展示**二维绘图（`cad-only`）**、**三维建模（`modeling`）**、**建筑方案（`arch-scheme`）**与**结构设计（`struct`）**四套开箱即用工作台，列出核心能力、包含插件与直达 `/:lang/suites#<id>` 详情链接。
 5. **双轨入口区（Users vs Developers）**：
    - 左侧「我是工程师 / 最终用户」：3 步快速开始 + 结构分析 / 3D CAD / AI 助手手册直达。
-   - 右侧「我是开发者 / 插件作者」：极简 `@zhuoju36/bio-sdk` 代码示例 + 架构与插件开发直达。
+   - 右侧「我是开发者 / 插件作者」：极简 `@building-in-one/bio-sdk` 代码示例 + 架构与插件开发直达。
 5. **当前能力与透明路线图摘要**：
    - 清晰列出「已经能做的事」（结构静力/模态/屈曲/时程/非线性/施工阶段、OCCT 3D CAD、DXF/`.s2k`/STEP）与「尚未开始」（IFC 交换、跨专业协调 Checker、出图），体现开源工程项目的诚实与严谨。
 6. **Footer**：开源双许可（MIT OR Apache-2.0）、本地优先无遥测声明、免责声明、GitHub / Issues 链接、语言切换。

@@ -75,7 +75,7 @@ export const zh: Messages = {
         badge: '联邦插件',
         title: '按需定制、热插拔切换工作台',
         description:
-          '基于 Cordis 宿主的单向依赖边界，插件只依赖 @zhuoju36/bio-sdk。结构分析、二维 CAD 与 OCCT 三维 CAD 可按 Profile 独立装配。',
+          '基于 Cordis 宿主的单向依赖边界，插件只依赖 @building-in-one/bio-sdk。结构分析、二维 CAD 与 OCCT 三维 CAD 可按 Profile 独立装配。',
       },
       {
         id: 'deterministic',
@@ -108,10 +108,10 @@ export const zh: Messages = {
     },
     devTrack: {
       badge: '开发者 · 扩展生态',
-      title: '仅依赖 @zhuoju36/bio-sdk 开发专业插件',
+      title: '仅依赖 @building-in-one/bio-sdk 开发专业插件',
       description:
         '深入理解 sdk → host → core 单向依赖架构、Cordis 生命周期、服务槽位注册、AI 工具契约与中英文术语硬规范。',
-      codeTitle: '基于 @zhuoju36/bio-sdk 的最小插件',
+      codeTitle: '基于 @building-in-one/bio-sdk 的最小插件',
       cta: '查看开发者文档',
       ctaLink: '/zh/developers/quickstart-plugin',
     },
@@ -147,7 +147,7 @@ export const zh: Messages = {
         status: 'delivered',
         statusLabel: '已交付',
         details:
-          '@zhuoju36/bio-bundle（base + addon 装配）、命令行停靠栏、窗口/交叉框选、Gumball/Osnap 与主题系统。',
+          '@building-in-one/bio-bundle（base + addon 装配）、命令行停靠栏、窗口/交叉框选、Gumball/Osnap 与主题系统。',
       },
       {
         area: 'AI 助手与计算书辅助（P5）',
@@ -194,7 +194,7 @@ export const zh: Messages = {
       {
         id: 'cad-only',
         profileId: 'cad-only',
-        bundleSource: '@zhuoju36/bio-bundle-cad + @zhuoju36/bio-bundle-ai',
+        bundleSource: '@building-in-one/bio-bundle-cad + @building-in-one/bio-bundle-ai',
         badge: '已交付',
         badgeTone: 'ok',
         name: '二维绘图套件',
@@ -222,7 +222,7 @@ export const zh: Messages = {
       {
         id: 'modeling',
         profileId: 'modeling',
-        bundleSource: '复用 @zhuoju36/bio-bundle-arch-scheme 层配置（纯几何工作台身份）',
+        bundleSource: '复用 @building-in-one/bio-bundle-arch-scheme 层配置（纯几何工作台身份）',
         badge: '已交付',
         badgeTone: 'ok',
         name: '三维建模套件',
@@ -245,14 +245,14 @@ export const zh: Messages = {
       {
         id: 'arch-scheme',
         profileId: 'arch-scheme',
-        bundleSource: '@zhuoju36/bio-bundle-arch-scheme（官方 base bundle）',
+        bundleSource: '@building-in-one/bio-bundle-arch-scheme（官方 base bundle）',
         badge: '官方 Base Bundle',
         badgeTone: 'accent',
         name: '建筑方案套件',
         tagline: '由官方 base bundle 装配的建筑方案三维设计与 AI 协同环境，支持后续 addon 叠加。',
         audience: '面向建筑方案设计团队，开展三维体块推敲、标高/块/注释组织与方案级自然语言辅助。',
         highlights: [
-          '采用 @zhuoju36/bio-bundle-arch-scheme 官方基础套件，支持 composeBundles + lock 锁定',
+          '采用 @building-in-one/bio-bundle-arch-scheme 官方基础套件，支持 composeBundles + lock 锁定',
           'ArchDocument 内置标高（GeoLevelDef）、块定义/实例与线性尺寸/引线注释',
           '刻意隔离结构求解与 2D CAD，未来可通过 addon bundle 叠加结构反算或轴网提取',
         ],
@@ -268,7 +268,7 @@ export const zh: Messages = {
       {
         id: 'struct',
         profileId: 'struct',
-        bundleSource: '@zhuoju36/bio-bundle-ai + @zhuoju36/bio-bundle-struct',
+        bundleSource: '@building-in-one/bio-bundle-ai + @building-in-one/bio-bundle-struct',
         badge: '默认 · 端到端可用',
         badgeTone: 'ok',
         name: '结构设计套件',
@@ -314,14 +314,14 @@ export const zh: Messages = {
         title: '仓库骨架与核心契约包',
         status: 'delivered',
         statusLabel: '已交付',
-        summary: '在 @zhuoju36/bio-core 中定义标识、空间、模型、协调、profile、事件、插件清单与版本范围契约。',
+        summary: '在 @building-in-one/bio-core 中定义标识、空间、模型、协调、profile、事件、插件清单与版本范围契约。',
       },
       {
         id: 'P1',
         title: 'Cordis 宿主适配层与 SDK 边界',
         status: 'delivered',
         statusLabel: '已交付',
-        summary: '实现拓扑清单装载、事件桥接、版本兼容门禁，并用 @zhuoju36/bio-sdk 隔离宿主运行时。',
+        summary: '实现拓扑清单装载、事件桥接、版本兼容门禁，并用 @building-in-one/bio-sdk 隔离宿主运行时。',
       },
       {
         id: 'P2 / P2.5',
@@ -336,7 +336,7 @@ export const zh: Messages = {
         status: 'delivered',
         statusLabel: '已交付',
         summary:
-          '完成 DXF/.s2k 往返、OCCT WASM 与可选原生 sidecar、交互式曲线与多重曲面分割/偏移壳、Manifold 网格布尔、libfive SDF、.3dm/glTF 交换、@zhuoju36/bio-bundle 装配及可逆 AI 工具网关。',
+          '完成 DXF/.s2k 往返、OCCT WASM 与可选原生 sidecar、交互式曲线与多重曲面分割/偏移壳、Manifold 网格布尔、libfive SDF、.3dm/glTF 交换、@building-in-one/bio-bundle 装配及可逆 AI 工具网关。',
       },
       {
         id: 'P5',

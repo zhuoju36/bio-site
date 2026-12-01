@@ -1,6 +1,6 @@
 ---
 title: 编写第一个 BiO 插件
-description: 基于 @zhuoju36/bio-sdk 创建最小服务插件、声明 PluginManifest 并接入宿主运行时
+description: 基于 @building-in-one/bio-sdk 创建最小服务插件、声明 PluginManifest 并接入宿主运行时
 order: 2
 updated: "2026-11-30"
 ---
@@ -11,7 +11,7 @@ updated: "2026-11-30"
 
 ## 1. 声明包依赖
 
-在你的插件 `package.json` 中，只需要引入 `@zhuoju36/bio-sdk`：
+在你的插件 `package.json` 中，只需要引入 `@building-in-one/bio-sdk`：
 
 ```json
 {
@@ -22,7 +22,7 @@ updated: "2026-11-30"
     ".": "./dist/index.js"
   },
   "dependencies": {
-    "@zhuoju36/bio-sdk": "^0.1.0"
+    "@building-in-one/bio-sdk": "^0.1.0"
   }
 }
 ```
@@ -32,8 +32,8 @@ updated: "2026-11-30"
 继承 SDK 导出的 `Service`，用 `static inject` 声明依赖的服务槽位，并通过 TypeScript 模块扩展将你的服务挂到 `PluginContext` 上：
 
 ```ts
-import { Service } from '@zhuoju36/bio-sdk'
-import type { ChangePayload, PluginContext } from '@zhuoju36/bio-sdk'
+import { Service } from '@building-in-one/bio-sdk'
+import type { ChangePayload, PluginContext } from '@building-in-one/bio-sdk'
 
 export class HelloService extends Service {
   static inject = ['bio']
@@ -54,7 +54,7 @@ export class HelloService extends Service {
   }
 }
 
-declare module '@zhuoju36/bio-sdk' {
+declare module '@building-in-one/bio-sdk' {
   interface PluginContext {
     hello?: HelloService
   }
@@ -66,7 +66,7 @@ declare module '@zhuoju36/bio-sdk' {
 在联邦装配时，宿主通过 `PluginManifest` 在不加载实现代码前就能完成拓扑排序与契约版本检查：
 
 ```ts
-import type { PluginManifest } from '@zhuoju36/bio-sdk'
+import type { PluginManifest } from '@building-in-one/bio-sdk'
 
 export const manifest: PluginManifest = {
   id: 'bio-plugin-hello',
@@ -90,7 +90,7 @@ export const manifest: PluginManifest = {
 ## 4. 在测试中加载验证
 
 ```ts
-import { createHost } from '@zhuoju36/bio-sdk'
+import { createHost } from '@building-in-one/bio-sdk'
 import { HelloService } from './index.js'
 
 const host = createHost({ pluginRoot: process.cwd() })

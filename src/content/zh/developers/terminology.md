@@ -46,7 +46,7 @@ updated: "2026-11-30"
 
 ## 2. 官方二维绘图套件（2D Drafting Suite）
 
-> 对应包：`@zhuoju36/bio-draft`、`@zhuoju36/bio-plugin-cad`、`draft-rs`（`draft-io` / `draft-geom`）与 `cad-only` 工作台。
+> 对应包：`@building-in-one/bio-draft`、`@building-in-one/bio-plugin-cad`、`draft-rs`（`draft-io` / `draft-geom`）与 `cad-only` 工作台。
 
 | 英文标识符 / 术语 | 中文规范用词 | 说明 |
 |---|---|---|
@@ -64,7 +64,7 @@ updated: "2026-11-30"
 
 ## 3. 官方三维建模套件（3D Modeling Suite）
 
-> 对应包：`@zhuoju36/bio-geo`、`bio-geo-model`、`bio-solid`、`bio-mesh`、`bio-mesh-manifold`、`bio-sdf`、`bio-3dm`、`bio-gltf`、`bio-occt-native`、`bio-plugin-cad3d`。
+> 对应包：`@building-in-one/bio-geo`、`bio-geo-model`、`bio-solid`、`bio-mesh`、`bio-mesh-manifold`、`bio-sdf`、`bio-3dm`、`bio-gltf`、`bio-occt-native`、`bio-plugin-cad3d`。
 
 ### 3.1 文档、内核与边界
 
@@ -101,7 +101,7 @@ updated: "2026-11-30"
 
 ## 4. 官方建筑方案套件（Architectural Scheme Suite）
 
-> 对应包与配方：`@zhuoju36/bio-bundle-arch-scheme`（`arch-scheme` Profile）。
+> 对应包与配方：`@building-in-one/bio-bundle-arch-scheme`（`arch-scheme` Profile）。
 
 | 英文标识符 / 术语 | 中文规范用词 | 说明 |
 |---|---|---|
@@ -117,7 +117,7 @@ updated: "2026-11-30"
 
 ## 5. 官方结构设计套件（Structural Design Suite）
 
-> 对应包：`@zhuoju36/bio-struct-model`、`@zhuoju36/bio-struct-analysis`、`@zhuoju36/bio-struct-from-draft`、`@zhuoju36/bio-struct-orchestrator`、`@zhuoju36/bio-struct-solver-femrs`、`@zhuoju36/bio-plugin-struct*`、`@zhuoju36/bio-plugin-library-cn`、`@zhuoju36/bio-plugin-norm-cn`。
+> 对应包：`@building-in-one/bio-struct-model`、`@building-in-one/bio-struct-analysis`、`@building-in-one/bio-struct-from-draft`、`@building-in-one/bio-struct-orchestrator`、`@building-in-one/bio-struct-solver-femrs`、`@building-in-one/bio-plugin-struct*`、`@building-in-one/bio-plugin-library-cn`、`@building-in-one/bio-plugin-norm-cn`。
 
 ### 5.1 工程模型 vs 分析模型 IR（硬规则区分）
 

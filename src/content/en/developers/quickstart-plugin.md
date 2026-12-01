@@ -1,6 +1,6 @@
 ---
 title: Writing Your First Plugin
-description: Build a minimal BiO service plugin using @zhuoju36/bio-sdk, declare PluginManifest, and load it in the host
+description: Build a minimal BiO service plugin using @building-in-one/bio-sdk, declare PluginManifest, and load it in the host
 order: 2
 updated: "2026-11-30"
 ---
@@ -11,7 +11,7 @@ Based on `examples/bio-example-hello-plugin`, this guide walks through creating 
 
 ## 1. Declare the SDK Dependency
 
-Your plugin's `package.json` only needs `@zhuoju36/bio-sdk`:
+Your plugin's `package.json` only needs `@building-in-one/bio-sdk`:
 
 ```json
 {
@@ -22,7 +22,7 @@ Your plugin's `package.json` only needs `@zhuoju36/bio-sdk`:
     ".": "./dist/index.js"
   },
   "dependencies": {
-    "@zhuoju36/bio-sdk": "^0.1.0"
+    "@building-in-one/bio-sdk": "^0.1.0"
   }
 }
 ```
@@ -32,8 +32,8 @@ Your plugin's `package.json` only needs `@zhuoju36/bio-sdk`:
 Extend `Service`, declare injected dependencies via `static inject`, and register your service slot on `PluginContext`:
 
 ```ts
-import { Service } from '@zhuoju36/bio-sdk'
-import type { ChangePayload, PluginContext } from '@zhuoju36/bio-sdk'
+import { Service } from '@building-in-one/bio-sdk'
+import type { ChangePayload, PluginContext } from '@building-in-one/bio-sdk'
 
 export class HelloService extends Service {
   static inject = ['bio']
@@ -54,7 +54,7 @@ export class HelloService extends Service {
   }
 }
 
-declare module '@zhuoju36/bio-sdk' {
+declare module '@building-in-one/bio-sdk' {
   interface PluginContext {
     hello?: HelloService
   }
@@ -66,7 +66,7 @@ declare module '@zhuoju36/bio-sdk' {
 `PluginManifest` lets the host perform topological sorting and contract version checks before loading implementation code:
 
 ```ts
-import type { PluginManifest } from '@zhuoju36/bio-sdk'
+import type { PluginManifest } from '@building-in-one/bio-sdk'
 
 export const manifest: PluginManifest = {
   id: 'bio-plugin-hello',
@@ -90,7 +90,7 @@ Key manifest fields:
 ## 4. Load & Test Locally
 
 ```ts
-import { createHost } from '@zhuoju36/bio-sdk'
+import { createHost } from '@building-in-one/bio-sdk'
 import { HelloService } from './index.js'
 
 const host = createHost({ pluginRoot: process.cwd() })

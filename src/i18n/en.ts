@@ -75,7 +75,7 @@ export const en: Messages = {
         badge: 'Federated Plugins',
         title: 'Hot-Pluggable Discipline Models',
         description:
-          'Plugins depend solely on @zhuoju36/bio-sdk. Add a structural solver, 2D CAD drafting, or OCCT 3D CAD workbench without modifying core.',
+          'Plugins depend solely on @building-in-one/bio-sdk. Add a structural solver, 2D CAD drafting, or OCCT 3D CAD workbench without modifying core.',
       },
       {
         id: 'deterministic',
@@ -108,10 +108,10 @@ export const en: Messages = {
     },
     devTrack: {
       badge: 'For Developers',
-      title: 'Extend BiO with @zhuoju36/bio-sdk',
+      title: 'Extend BiO with @building-in-one/bio-sdk',
       description:
         'Learn the unidirectional sdk → host → core architecture, Cordis plugin lifecycle, service slots, AI tool contracts, and strict terminology rules.',
-      codeTitle: 'Minimal plugin via @zhuoju36/bio-sdk',
+      codeTitle: 'Minimal plugin via @building-in-one/bio-sdk',
       cta: 'Read Developer Docs',
       ctaLink: '/en/developers/quickstart-plugin',
     },
@@ -147,7 +147,7 @@ export const en: Messages = {
         status: 'delivered',
         statusLabel: 'Delivered',
         details:
-          '@zhuoju36/bio-bundle base+addon composition, command-line dock, window/crossing marquee selection, Gumball/Osnap, and dark/light theming.',
+          '@building-in-one/bio-bundle base+addon composition, command-line dock, window/crossing marquee selection, Gumball/Osnap, and dark/light theming.',
       },
       {
         area: 'AI Assistant & Reversible Tools',
@@ -195,7 +195,7 @@ export const en: Messages = {
       {
         id: 'cad-only',
         profileId: 'cad-only',
-        bundleSource: '@zhuoju36/bio-bundle-cad + @zhuoju36/bio-bundle-ai',
+        bundleSource: '@building-in-one/bio-bundle-cad + @building-in-one/bio-bundle-ai',
         badge: 'Available',
         badgeTone: 'ok',
         name: '2D Drafting Suite',
@@ -224,7 +224,7 @@ export const en: Messages = {
       {
         id: 'modeling',
         profileId: 'modeling',
-        bundleSource: 'Reuses @zhuoju36/bio-bundle-arch-scheme layers (pure geometry identity)',
+        bundleSource: 'Reuses @building-in-one/bio-bundle-arch-scheme layers (pure geometry identity)',
         badge: 'Available',
         badgeTone: 'ok',
         name: '3D Modeling Suite',
@@ -248,7 +248,7 @@ export const en: Messages = {
       {
         id: 'arch-scheme',
         profileId: 'arch-scheme',
-        bundleSource: '@zhuoju36/bio-bundle-arch-scheme (base bundle via composeBundles)',
+        bundleSource: '@building-in-one/bio-bundle-arch-scheme (base bundle via composeBundles)',
         badge: 'Base Bundle',
         badgeTone: 'accent',
         name: 'Architectural Scheme Suite',
@@ -256,7 +256,7 @@ export const en: Messages = {
         audience:
           'Architects and scheme teams exploring 3D massing, levels, blocks, and annotations with future addon extensibility.',
         highlights: [
-          'Official base bundle (@zhuoju36/bio-bundle-arch-scheme) with deterministic lockfile resolution',
+          'Official base bundle (@building-in-one/bio-bundle-arch-scheme) with deterministic lockfile resolution',
           'ArchDocument support for levels, block definitions/instances, linear dimensions & leaders',
           'Ready for third-party or discipline addon bundles (e.g. structural extraction) via composeBundles',
         ],
@@ -272,7 +272,7 @@ export const en: Messages = {
       {
         id: 'struct',
         profileId: 'struct',
-        bundleSource: '@zhuoju36/bio-bundle-ai + @zhuoju36/bio-bundle-struct',
+        bundleSource: '@building-in-one/bio-bundle-ai + @building-in-one/bio-bundle-struct',
         badge: 'Default · End-to-End',
         badgeTone: 'ok',
         name: 'Structural Design Suite',
@@ -319,14 +319,14 @@ export const en: Messages = {
         title: 'Repository Skeleton & Core Contracts',
         status: 'delivered',
         statusLabel: 'Delivered',
-        summary: 'Identity, spatial, model, coordination, profile, event, plugin manifest, and version range contracts in @zhuoju36/bio-core.',
+        summary: 'Identity, spatial, model, coordination, profile, event, plugin manifest, and version range contracts in @building-in-one/bio-core.',
       },
       {
         id: 'P1',
         title: 'Cordis Host Adapter & SDK Boundary',
         status: 'delivered',
         statusLabel: 'Delivered',
-        summary: 'Plugin manifest loader, event bridge, topological dependency sorting, and @zhuoju36/bio-sdk isolation.',
+        summary: 'Plugin manifest loader, event bridge, topological dependency sorting, and @building-in-one/bio-sdk isolation.',
       },
       {
         id: 'P2 / P2.5',
@@ -341,7 +341,7 @@ export const en: Messages = {
         status: 'delivered',
         statusLabel: 'Delivered',
         summary:
-          'DXF & .s2k round-trip, OCCT WASM + optional native sidecar, interactive curves/NURBS/polysurface split & offset shell, Manifold mesh booleans, libfive SDF, .3dm/glTF exchange, @zhuoju36/bio-bundle, and reversible AI tools.',
+          'DXF & .s2k round-trip, OCCT WASM + optional native sidecar, interactive curves/NURBS/polysurface split & offset shell, Manifold mesh booleans, libfive SDF, .3dm/glTF exchange, @building-in-one/bio-bundle, and reversible AI tools.',
       },
       {
         id: 'P5',
