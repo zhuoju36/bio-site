@@ -37,15 +37,15 @@ export const zh: Messages = {
     shotCaptionPrefix: '真机运行截图 · bio-demo-web',
     shotTabs: {
       struct: '3D 结构建模与视口',
-      members: '构件表格与属性',
-      cad: '二维图纸提取',
+      members: '位移变形与结果表',
+      cad: '二维注释与命令行',
       plugins: '工作台插件管理',
     },
     stats: {
       versionLabel: '当前版本',
       versionValue: 'v0.2 alpha',
       testsLabel: '自动化测试',
-      testsValue: '6,731+ 通过',
+      testsValue: '9,400+ 通过',
       coverageLabel: '代码覆盖率',
       coverageValue: '90.3%',
       licenseLabel: '开源许可',
@@ -229,6 +229,11 @@ export const zh: Messages = {
         note: '面向纯三维几何创作，不含特定建筑或结构规范语义；高级曲面混接、匹配与单面反修剪在启用完整三维几何引擎时自动可用。',
         guideLink: '/zh/guide/cad3d-workflow',
         guideText: '阅读三维建模手册',
+        screenshot: {
+          src: '/images/profile-modeling.png',
+          alt: 'BiO 三维建模套件界面截图',
+          caption: '三维建模工作台 · 实体与 Gumball 视口',
+        },
         featureMatrix: [
           { title: '曲线与自由曲面', summary: '样条、NURBS、拉伸、旋转、放样、扫掠、网面与修剪' },
           { title: '实体与多重曲面', summary: '分割、提取面、偏移抽壳、重建、边面混接与 G0–G2 匹配' },
@@ -255,6 +260,11 @@ export const zh: Messages = {
         note: '聚焦前期方案造型与空间表达，不混入结构计算面板；当前版本中的 AI 助手专注于方案对话与规划辅助。',
         guideLink: '/zh/guide/cad3d-workflow',
         guideText: '阅读建筑三维手册',
+        screenshot: {
+          src: '/images/profile-arch-scheme.png',
+          alt: 'BiO 建筑方案套件界面截图',
+          caption: '建筑方案工作台 · 体块与曲面视口',
+        },
         featureMatrix: [
           { title: '体块推敲与表皮', summary: '快速三维体块、曲面表皮、布尔切割与抽壳' },
           { title: '建筑空间组织', summary: '楼层标高参照、可复用块实例与图层视觉样式' },

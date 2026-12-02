@@ -36,16 +36,16 @@ export const en: Messages = {
     ctaGithub: 'GitHub',
     shotCaptionPrefix: 'Live capture · bio-demo-web',
     shotTabs: {
-      struct: '3D Structural Portal',
-      members: 'Members & Properties',
-      cad: '2D Draft Extraction',
+      struct: '3D Structural Workbench',
+      members: 'Deformed Shape & Results',
+      cad: '2D Annotation & CLI',
       plugins: 'Plugin Management',
     },
     stats: {
       versionLabel: 'Current Release',
       versionValue: 'v0.2 alpha',
       testsLabel: 'Automated Tests',
-      testsValue: '6,731+ passing',
+      testsValue: '9,400+ passing',
       coverageLabel: 'Line Coverage',
       coverageValue: '90.3%',
       licenseLabel: 'Dual License',
@@ -232,6 +232,11 @@ export const en: Messages = {
         note: 'Advanced B-Rep edge blending, surface matching (G0–G2), and face untrimming activate automatically when the native geometry engine is enabled.',
         guideLink: '/en/guide/cad3d-workflow',
         guideText: 'Read 3D Modeling Guide',
+        screenshot: {
+          src: '/images/profile-modeling.png',
+          alt: 'BiO 3D Modeling Suite Viewport',
+          caption: '3D Modeling Workbench · Solids & Gumball',
+        },
         featureMatrix: [
           { title: 'Curves & Freeform Surfaces', summary: 'Splines, NURBS, Loft, Sweep, Network, Patch & Trim' },
           { title: 'Solids & Polysurfaces', summary: 'Split, Extract, Offset, Shell, Rebuild, Blend & MatchSrf' },
@@ -259,6 +264,11 @@ export const en: Messages = {
         note: 'Designed for early-stage architectural concepts without structural calculation clutter; AI currently supports conversation and planning in this suite.',
         guideLink: '/en/guide/cad3d-workflow',
         guideText: 'Read 3D Scheme Guide',
+        screenshot: {
+          src: '/images/profile-arch-scheme.png',
+          alt: 'BiO Architectural Scheme Suite Viewport',
+          caption: 'Architectural Scheme Workbench · Massing & Surfaces',
+        },
         featureMatrix: [
           { title: 'Massing & Spatial Study', summary: 'Rapid 3D volumes, curved skins, booleans & shells' },
           { title: 'Architectural Organization', summary: 'Storey levels, reusable block instances & layer styles' },
