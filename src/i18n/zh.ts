@@ -5,7 +5,7 @@ export const zh: Messages = {
     siteTitle: 'BiO — Building in One',
     defaultTitle: 'BiO — AI 驱动的面向工程领域的插件化设计平台',
     defaultDescription:
-      '开源、原生 AI 驱动的联邦式工程设计平台。核心只提供运行时、共享契约与协调层，各专业模型与求解器通过插件即插即用。',
+      '开源、原生 AI 驱动的组合式工程设计平台。核心只提供运行时、共享契约与协调层，各专业模型与求解器通过插件即插即用。',
   },
   nav: {
     suites: '基础套件',
@@ -72,7 +72,7 @@ export const zh: Messages = {
       },
       {
         id: 'federated',
-        badge: '联邦插件',
+        badge: '组合式插件',
         title: '按需定制、热插拔切换工作台',
         description:
           '基于 Cordis 宿主的单向依赖边界，插件只依赖 @building-in-one/bio-sdk。结构分析、二维 CAD 与 OCCT 三维 CAD 可按 Profile 独立装配。',
@@ -360,7 +360,7 @@ export const zh: Messages = {
       },
     ],
     principles: [
-      { title: '1. 联邦优先于统一', reject: '拒绝一个试图服务全部专业的通用大一统模型。' },
+      { title: '1. 组合优先于统一', reject: '拒绝一个试图服务全部专业的通用大一统模型。' },
       { title: '2. 共享服务，不共享模型', reject: '统一标识、空间、单位与材料身份；保持各专业领域语义独立。' },
       { title: '3. 交换视图，不做真相', reject: 'IFC 只是随时可重新生成的投影视图，不作为唯一真相源。' },
       { title: '4. 契约优先于实现', reject: '平台承诺的是接口与语义，不把调用方绑定到某个具体实现库。' },
@@ -405,7 +405,7 @@ export const zh: Messages = {
     repoLinksTitle: '主仓库 zhuoju36/bio 权威合规文件',
   },
   footer: {
-    tagline: 'AI 驱动、面向工程领域的联邦式插件化设计平台。',
+    tagline: 'AI 驱动、面向工程领域的组合式插件化设计平台。',
     colDocs: '文档中心',
     colResources: '生态与仓库',
     colCompliance: '关于与合规',

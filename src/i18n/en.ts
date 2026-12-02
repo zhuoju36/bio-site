@@ -3,7 +3,7 @@ import type { Messages } from './types'
 export const en: Messages = {
   meta: {
     siteTitle: 'BiO — Building in One',
-    defaultTitle: 'BiO — AI-Driven Federated Engineering Design Platform',
+    defaultTitle: 'BiO — AI-Driven Composable Engineering Design Platform',
     defaultDescription:
       'Open-source, AI-native, plugin-based engineering design platform. Core runtime and shared contracts only; discipline models live in hot-pluggable plugins.',
   },
@@ -72,7 +72,7 @@ export const en: Messages = {
       },
       {
         id: 'federated',
-        badge: 'Federated Plugins',
+        badge: 'Composable Plugins',
         title: 'Hot-Pluggable Discipline Models',
         description:
           'Plugins depend solely on @building-in-one/bio-sdk. Add a structural solver, 2D CAD drafting, or OCCT 3D CAD workbench without modifying core.',
@@ -365,7 +365,7 @@ export const en: Messages = {
       },
     ],
     principles: [
-      { title: '1. Federation over Unification', reject: 'Rejects a single universal domain model trying to serve all disciplines.' },
+      { title: '1. Composition over Unification', reject: 'Rejects a single universal domain model trying to serve all disciplines.' },
       { title: '2. Share Services, Not Models', reject: 'Unifies identity, space, units, and materials; keeps domain semantics independent.' },
       { title: '3. Exchange Views, Not Truth', reject: 'IFC is always regenerated from discipline models, never treated as master state.' },
       { title: '4. Contracts over Implementations', reject: 'Promises stable interfaces and semantics rather than coupling to specific libraries.' },
@@ -412,7 +412,7 @@ export const en: Messages = {
     repoLinksTitle: 'Authoritative Documents in zhuoju36/bio',
   },
   footer: {
-    tagline: 'AI-driven, federated plugin platform for engineering design.',
+    tagline: 'AI-driven, composable plugin platform for engineering design.',
     colDocs: 'Documentation',
     colResources: 'Ecosystem',
     colCompliance: 'About & Legal',

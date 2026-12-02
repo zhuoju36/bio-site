@@ -1,13 +1,13 @@
 ---
 title: Platform Architecture (L0–L5)
-description: Understand BiO's federated plugin architecture, unidirectional dependencies, and the six design principles
+description: Understand BiO's composable plugin architecture, unidirectional dependencies, and the six design principles
 order: 1
 updated: "2026-11-30"
 ---
 
 # Platform Architecture (L0–L5)
 
-BiO is built around **contracts, not a monolithic universal model**. Engineering disciplines collaborate in a federated ecosystem where each domain plugin owns its internal representation and exposes explicit service slots.
+BiO is built around **contracts, not a monolithic universal model**. Engineering disciplines collaborate in a composable ecosystem where each domain plugin owns its internal representation and exposes explicit service slots.
 
 ## Layered Structure & Dependency Direction
 
@@ -31,7 +31,7 @@ Dependencies are strictly unidirectional:
 
 ## Six Non-Negotiable Design Principles
 
-1. **Federation over Unification** — Rejects a single universal model trying to serve every discipline.
+1. **Composition over Unification** — Rejects a single universal model trying to serve every discipline.
 2. **Share Services, Not Models** — Unifies identity (GUID), spatial coordinates, units, and materials while keeping domain semantics separate.
 3. **Exchange Views, Not Truth** — IFC is a regenerable projection view, never the master source of truth.
 4. **Contracts over Implementations** — Promises interfaces and semantics so kernels and solvers remain swappable.

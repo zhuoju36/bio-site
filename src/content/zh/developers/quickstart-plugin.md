@@ -63,7 +63,7 @@ declare module '@building-in-one/bio-sdk' {
 
 ## 3. 定义插件清单（`PluginManifest`）
 
-在联邦装配时，宿主通过 `PluginManifest` 在不加载实现代码前就能完成拓扑排序与契约版本检查：
+在组合装配时，宿主通过 `PluginManifest` 在不加载实现代码前就能完成拓扑排序与契约版本检查：
 
 ```ts
 import type { PluginManifest } from '@building-in-one/bio-sdk'

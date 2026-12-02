@@ -16,11 +16,11 @@ To keep platform contracts, plugin APIs, documentation, and UI copy unambiguous 
 
 ## 1. Base Architecture Terms
 
-### 1.1 Plugin Runtime, Federation & Composition
+### 1.1 Plugin Runtime, Contracts & Composition
 
 | English Term / Identifier | Chinese Standard | Meaning |
 |---|---|---|
-| `discipline` | **专业** | Federated engineering domain (Architecture, Structural, MEP, etc.) |
+| `discipline` | **专业** | Independent engineering domain (Architecture, Structural, MEP, etc.) |
 | `base discipline` | **基础专业** | Domain-neutral geometry carrier that engineering disciplines may depend on (`bio-draft`, `bio-solid`) |
 | `manifest` / `PluginManifest` | **插件清单** | Declarative metadata specifying plugin ID, entry, capabilities, slots, and dependencies |
 | `profile` / `BioProfile` | **投影 / 工作台配方** | Either a lossy projection to IFC or an assembled runtime workbench (`struct`, `cad-only`, `arch-scheme`) |
