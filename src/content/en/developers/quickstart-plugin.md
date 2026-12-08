@@ -1,13 +1,13 @@
 ---
 title: Writing Your First Plugin
-description: Build a minimal BiO service plugin using @building-in-one/bio-sdk, declare PluginManifest, and load it in the host
+description: Build a BiO service plugin using @building-in-one/bio-sdk, declare PluginManifest, and distribute it via ~/.bio/plugins
 order: 2
-updated: "2026-11-30"
+updated: "2026-12-08"
 ---
 
 # Writing Your First Plugin
 
-Based on `examples/bio-example-hello-plugin`, this guide walks through creating a compliant BiO plugin in minutes.
+Based on `examples/bio-example-hello-plugin`, this guide walks through creating a compliant BiO plugin in minutes and distributing it to external user workspaces.
 
 ## 1. Declare the SDK Dependency
 
@@ -101,5 +101,19 @@ console.log(host.ctx.hello?.greet('BiO'))
 await host.stop()
 ```
 
+## 5. External Plugin Distribution (`~/.bio/plugins`)
+
+External third-party or local plugins can be installed directly into the user plugin directory (`~/.bio/plugins` on POSIX, `%APPDATA%\BiO\plugins` on Windows, or overridden via `BIO_PLUGINS_DIR`) without modifying the host repository (`bio plugin` CLI subcommands are implemented on `main`, requiring running from source or waiting for the next npm release after `0.1.0`):
+
+```bash
+bio plugin install ./path/to/my-plugin
+bio plugin install @your-org/bio-plugin-hello
+bio plugin list
+bio plugin update
+bio plugin remove bio-plugin-hello
+```
+
+Inside the web workbench, users can also inspect active plugins, search the in-app **Plugin Catalog**, and trigger online updates/rollbacks via `@building-in-one/bio-updater`.
+
 > [!TIP]
-> To contribute Ribbon commands or UI panels to the web workbench, add `client: './client/index.js'` to your manifest and export a default `apply(api)` function.
+> To contribute Ribbon commands, 3D viewport scenes (`SceneProvider` via `@building-in-one/bio-viewport`), or UI panels to the web workbench, add `client: './client/index.js'` to your manifest and export a default `apply(api)` function. (Note: `@building-in-one/bio-viewport` and `@building-in-one/bio-command` are workspace packages on `main`, not yet published to npm; `@building-in-one/bio-sdk` is published as `0.1.0` on npm.)

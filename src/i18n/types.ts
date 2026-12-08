@@ -20,7 +20,7 @@ export interface SuiteFeatureRow {
 }
 
 export interface SuiteItem {
-  id: 'cad-only' | 'modeling' | 'arch-scheme' | 'struct'
+  id: 'cad-only' | 'modeling' | 'arch-scheme' | 'struct' | 'bim'
   category: string
   badge: string
   badgeTone: 'ok' | 'accent' | 'warn'
@@ -84,10 +84,10 @@ export interface Messages {
     stats: {
       versionLabel: string
       versionValue: string
-      testsLabel: string
-      testsValue: string
-      coverageLabel: string
-      coverageValue: string
+      packagesLabel: string
+      packagesValue: string
+      toolsLabel: string
+      toolsValue: string
       licenseLabel: string
       licenseValue: string
     }

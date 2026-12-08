@@ -22,32 +22,40 @@ const coreRepos = computed(() => [
     name: 'zhuoju36/bio',
     desc:
       props.locale === 'zh'
-        ? 'BiO 平台主仓库（核心契约、宿主、工作台与专业插件）'
-        : 'Main BiO platform monorepo (core contracts, host, workbench, discipline plugins)',
+        ? 'BiO 平台主仓库（v0.1.1 · 48 个核心包 + @building-in-one/bio-server、5 套工作台 Profile、270+2 AI 工具）'
+        : 'Main BiO platform monorepo (v0.1.1 · 48 packages + @building-in-one/bio-server, 5 profiles, 270+2 AI tools)',
     url: 'https://github.com/zhuoju36/bio',
+  },
+  {
+    name: 'zhuoju36/geom-rs',
+    desc:
+      props.locale === 'zh'
+        ? '净室 Rust NURBS/B-Rep/网格几何内核（v0.1.0 · 6 个已实现 + 3 个壳 crate、1,097 项测试、198/200 算例通过）'
+        : 'Clean-room Rust NURBS/B-Rep/Mesh kernel (v0.1.0 · 6 implemented + 3 shell crates, 1,097 tests, 198/200 corpus)',
+    url: 'https://github.com/zhuoju36/geom-rs',
   },
   {
     name: 'zhuoju36/fem-rs',
     desc:
       props.locale === 'zh'
-        ? 'Rust 结构有限元求解器内核（编译至 WASM / Node）'
-        : 'Deterministic Rust finite-element solver kernel compiled to WASM / Node',
+        ? 'Rust 结构有限元求解内核（v0.1.1 · @building-in-one/fem-wasm 与多线程 femrs --sidecar，674 项测试通过）'
+        : 'Deterministic Rust FEA kernel (v0.1.1 · @building-in-one/fem-wasm & multi-threaded femrs --sidecar, 674 passing tests)',
     url: 'https://github.com/zhuoju36/fem-rs',
   },
   {
     name: 'zhuoju36/draft-rs',
     desc:
       props.locale === 'zh'
-        ? 'Rust 二维图纸 DXF/DWG I/O 与平面几何内核'
-        : 'Rust 2D DXF/DWG I/O and planar geometry kernel',
+        ? 'Rust 二维 DXF/DWG I/O 与平面几何内核（v0.1.1 · @building-in-one/draft-wasm，66 项测试、89.5% 覆盖率）'
+        : 'Rust 2D DXF/DWG I/O & planar geometry kernel (v0.1.1 · @building-in-one/draft-wasm, 66 tests, 89.5% coverage)',
     url: 'https://github.com/zhuoju36/draft-rs',
   },
   {
     name: '@building-in-one/*',
     desc:
       props.locale === 'zh'
-        ? 'BiO 官方 npm 公开包组织作用域'
-        : 'Official public npm package scope for BiO',
+        ? 'BiO 官方 npm 公开包作用域（含 @building-in-one/bio 免安装 CLI、WASM 内核与官方插件包）'
+        : 'Official public npm scope for BiO (@building-in-one/bio CLI, WASM kernels, and official plugins)',
     url: 'https://www.npmjs.com/org/building-in-one',
   },
 ])
@@ -385,6 +393,12 @@ const repoDocs = [
 .repo-item:hover {
   border-color: var(--bio-accent);
   text-decoration: none;
+}
+
+@media (min-width: 681px) {
+  .repo-item:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
 }
 
 .repo-name {

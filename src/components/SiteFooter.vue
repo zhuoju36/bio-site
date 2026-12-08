@@ -62,7 +62,7 @@ const msg = computed(() => getMessages(props.locale))
     <div class="footer-bottom">
       <div class="bio-container bottom-inner">
         <span>{{ msg.footer.copyright }}</span>
-        <span class="tabular-nums">v0.2 alpha</span>
+        <span class="tabular-nums">{{ msg.disclaimerBar.badge }}</span>
       </div>
     </div>
   </footer>

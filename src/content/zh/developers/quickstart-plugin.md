@@ -1,13 +1,13 @@
 ---
 title: 编写第一个 BiO 插件
-description: 基于 @building-in-one/bio-sdk 创建最小服务插件、声明 PluginManifest 并接入宿主运行时
+description: 基于 @building-in-one/bio-sdk 创建最小服务插件、声明 PluginManifest 并通过 ~/.bio/plugins 分发安装
 order: 2
-updated: "2026-11-30"
+updated: "2026-12-08"
 ---
 
 # 编写第一个 BiO 插件
 
-本指南基于主仓库中的 `examples/bio-example-hello-plugin`，带你用最少代码跑通一个符合 BiO 契约的插件。
+本指南基于主仓库中的 `examples/bio-example-hello-plugin`，带你用最少代码跑通一个符合 BiO 契约的插件，并说明如何分发到外部用户插件目录。
 
 ## 1. 声明包依赖
 
@@ -101,5 +101,19 @@ console.log(host.ctx.hello?.greet('BiO'))
 await host.stop()
 ```
 
+## 5. 外部插件安装与分发（`~/.bio/plugins`）
+
+第三方或本地开发的外部插件无需修改宿主源码即可安装到跨平台用户插件目录（POSIX 默认 `~/.bio/plugins`、Windows 默认 `%APPDATA%\BiO\plugins`，可通过 `BIO_PLUGINS_DIR` 覆盖；`bio plugin` CLI 子命令已在 `main` 分支实现，需从源码运行或等待 `0.1.0` 之后的下一版 npm 发布）：
+
+```bash
+bio plugin install ./path/to/my-plugin
+bio plugin install @your-org/bio-plugin-hello
+bio plugin list
+bio plugin update
+bio plugin remove bio-plugin-hello
+```
+
+在 Web 工作台中，用户也可以通过紧凑设置对话框检索 **插件目录**，并经由 `@building-in-one/bio-updater` 执行在线更新与快照回滚。
+
 > [!TIP]
-> 如需向前端 3D 工作台贡献面板或 Ribbon 命令，可在 `PluginManifest` 中增加 `client: './client/index.js'` 并默认导出 `apply(api)` 注册 UI 槽位。
+> 如需向前端工作台贡献 Ribbon 命令、三维视口场景（通过 `@building-in-one/bio-viewport` 注册 `SceneProvider`）或 UI 面板，可在 `PluginManifest` 中增加 `client: './client/index.js'` 并默认导出 `apply(api)`。（注：`@building-in-one/bio-viewport` 与 `@building-in-one/bio-command` 为 `main` 分支工作区包，尚未发布至 npm；`@building-in-one/bio-sdk` 当前已在 npm 发布 `0.1.0`。）

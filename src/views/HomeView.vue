@@ -77,7 +77,7 @@ export class HelloService extends Service {
 function pillarIcon(id: string) {
   if (id === 'ai') return Sparkles
   if (id === 'human') return Cpu
-  if (id === 'federated') return Layers
+  if (id === 'composable') return Layers
   return ShieldCheck
 }
 
@@ -85,6 +85,7 @@ function suiteIcon(id: string) {
   if (id === 'cad-only') return DraftingCompass
   if (id === 'modeling') return Box
   if (id === 'arch-scheme') return Building2
+  if (id === 'bim') return Layers
   return Compass
 }
 </script>
@@ -154,12 +155,12 @@ function suiteIcon(id: string) {
           <div class="stat-val tabular-nums">{{ msg.home.stats.versionValue }}</div>
         </div>
         <div class="stat-card">
-          <div class="stat-label">{{ msg.home.stats.testsLabel }}</div>
-          <div class="stat-val tabular-nums">{{ msg.home.stats.testsValue }}</div>
+          <div class="stat-label">{{ msg.home.stats.packagesLabel }}</div>
+          <div class="stat-val tabular-nums">{{ msg.home.stats.packagesValue }}</div>
         </div>
         <div class="stat-card">
-          <div class="stat-label">{{ msg.home.stats.coverageLabel }}</div>
-          <div class="stat-val tabular-nums">{{ msg.home.stats.coverageValue }}</div>
+          <div class="stat-label">{{ msg.home.stats.toolsLabel }}</div>
+          <div class="stat-val tabular-nums">{{ msg.home.stats.toolsValue }}</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">{{ msg.home.stats.licenseLabel }}</div>
@@ -190,7 +191,7 @@ function suiteIcon(id: string) {
       </div>
     </section>
 
-    <!-- Four Official Suites (2x2) -->
+    <!-- Five Official Suites -->
     <section class="page-section section-alt">
       <div class="bio-container">
         <div class="status-head">
@@ -571,6 +572,12 @@ function suiteIcon(id: string) {
   display: flex;
   flex-direction: column;
   gap: 12px;
+}
+
+@media (min-width: 768px) {
+  .suite-overview-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
 }
 
 .suite-overview-top {

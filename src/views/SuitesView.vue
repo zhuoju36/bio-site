@@ -9,6 +9,7 @@ import {
   Compass,
   DraftingCompass,
   Info,
+  Layers,
 } from 'lucide-vue-next'
 import SiteLayout from '@/layouts/SiteLayout.vue'
 import { getMessages, type Locale } from '@/i18n'
@@ -30,6 +31,7 @@ function suiteIcon(id: string) {
   if (id === 'cad-only') return DraftingCompass
   if (id === 'modeling') return Box
   if (id === 'arch-scheme') return Building2
+  if (id === 'bim') return Layers
   return Compass
 }
 </script>
