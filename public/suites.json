@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-14T00:00:00Z",
+  "suites": [
+    {
+      "id": "cad-only",
+      "packageName": "@building-in-one/bio-suite-cad",
+      "kind": "base",
+      "name": "二维绘图",
+      "nameEn": "2D CAD Drafting",
+      "description": "面向 2D 工程图纸绘制的工作台套件，集成命令行引导、DXF/DWG 读写、图层块管理、文字标注、AI 助手与文件管理器。",
+      "descriptionEn": "2D CAD drafting suite featuring guided command prompts, DXF/DWG exchange, layer & block managers, annotations, AI assistant, and file browser.",
+      "category": "cad",
+      "tags": ["cad", "2d", "dxf", "dwg", "drafting"],
+      "highlights": [
+        "AutoCAD 风格命令行逐步引导与精确相对/极坐标输入",
+        "支持 DXF/DWG 读写交换与图层/块/文字/标注样式管理",
+        "集成 AI 助手与工作区文件管理器"
+      ],
+      "highlightsEn": [
+        "AutoCAD-style guided command prompts with relative & polar inputs",
+        "DXF/DWG exchange with full layer, block, text, and dimension style managers",
+        "Includes AI Assistant and workspace file browser"
+      ],
+      "official": true,
+      "author": "BiO Team",
+      "homepage": "https://github.com/zhuoju36/bio/tree/main/packages/bio-suite-cad",
+      "license": "MIT OR Apache-2.0",
+      "status": "available"
+    },
+    {
+      "id": "modeling",
+      "packageName": "@building-in-one/bio-suite-modeling",
+      "kind": "base",
+      "name": "三维建模",
+      "nameEn": "3D Modeling",
+      "description": "纯三维建模工作台套件：AI + 三维视口 + Rhino 风格三维 CAD（CPlane、NURBS/B-Rep、测量标注、STEP/.3dm），不含建筑专项插件。",
+      "descriptionEn": "Pure 3D modeling suite combining AI, 3D viewport, and Rhino-style 3D CAD (CPlane, NURBS/B-Rep, measure/dimensions, STEP/.3dm) without architecture addons.",
+      "category": "cad",
+      "tags": ["cad", "3d", "modeling", "nurbs", "brep", "occt"],
+      "highlights": [
+        "Rhino 风格命令行引导、CPlane 工作平面与三维测量标注",
+        "OCCT 参数化 B-Rep / NURBS 实体曲面、网格布尔与 SDF",
+        "支持 .3dm / STEP / glTF 导出与 Python 沙箱脚本"
+      ],
+      "highlightsEn": [
+        "Rhino-style command prompts, CPlane workplanes, and 3D measurement & dimensions",
+        "OCCT parametric B-Rep / NURBS, mesh booleans, and SDF",
+        "Exports .3dm / STEP / glTF with optional Python sandbox scripting"
+      ],
+      "official": true,
+      "author": "BiO Team",
+      "homepage": "https://github.com/zhuoju36/bio/tree/main/packages/bio-suite-modeling",
+      "license": "MIT OR Apache-2.0",
+      "status": "available"
+    },
+    {
+      "id": "arch-scheme",
+      "packageName": "@building-in-one/bio-suite-arch-scheme",
+      "kind": "base",
+      "name": "建筑方案",
+      "nameEn": "Architectural Scheme",
+      "description": "建筑方案三维设计套件：三维 CAD 底座 + 日照分析、场地规划、经济技术指标与体块语义插件 + AI 助手。",
+      "descriptionEn": "Architectural scheme design suite built on 3D CAD plus sunlight analysis, site planning, economic-technical metrics, massing semantics, and AI assistant.",
+      "category": "architecture",
+      "tags": ["architecture", "scheme", "sunlight", "site", "metrics", "massing"],
+      "highlights": [
+        "包含日照分析（等日照线/阴影遮挡）、场地边界退线与真北罗盘",
+        "体块楼层切分、指标表实时联动（容积率/覆盖率/绿地率）",
+        "完整保留三维 CAD 参数化造型与 AI 方案对话"
+      ],
+      "highlightsEn": [
+        "Includes sunlight analysis, site setback planning, and true-north compass",
+        "Massing floor slicing linked live with FAR, coverage, and green-ratio metrics",
+        "Full 3D CAD parametric modeling alongside architectural AI assistance"
+      ],
+      "official": true,
+      "author": "BiO Team",
+      "homepage": "https://github.com/zhuoju36/bio/tree/main/packages/bio-suite-arch-scheme",
+      "license": "MIT OR Apache-2.0",
+      "status": "available"
+    },
+    {
+      "id": "struct",
+      "packageName": "@building-in-one/bio-suite-struct",
+      "kind": "base",
+      "name": "结构设计",
+      "nameEn": "Structural Engineering",
+      "description": "结构分析与设计工作台套件：fem-rs 有限元求解、多高层建筑、钢结构/混凝土构件验算、轴网标注命令行、三维视口与 AI 副驾驶。",
+      "descriptionEn": "Structural analysis and design suite with fem-rs FEA solver, multistory buildings, steel & concrete member checks, grid & CAD import tools, 3D viewport, and AI copilot.",
+      "category": "structural",
+      "tags": ["structural", "fea", "fem-rs", "steel", "concrete", "seismic"],
+      "highlights": [
+        "集成 fem-rs 高性能结构求解器（静态、模态与反应谱/时程）",
+        "自带钢结构与混凝土构件设计验算工作流及结构计算书工具",
+        "支持命令行快速布轴网/布置梁柱板及 DXF 结构识别"
+      ],
+      "highlightsEn": [
+        "Integrated fem-rs structural FEA solver for static, modal, and seismic checks",
+        "Built-in steel and concrete member design workflows and engineering tools",
+        "Command-driven grid/member modeling and DXF structural extraction"
+      ],
+      "official": true,
+      "author": "BiO Team",
+      "homepage": "https://github.com/zhuoju36/bio/tree/main/packages/bio-suite-struct",
+      "license": "MIT OR Apache-2.0",
+      "status": "available"
+    },
+    {
+      "id": "bim",
+      "packageName": "@building-in-one/bio-suite-bim",
+      "kind": "base",
+      "name": "BIM 查看",
+      "nameEn": "BIM Viewer",
+      "description": "只读 BIM / IFC 审阅套件：IFC4 模型解析、空间/构件树与属性面板、三维视口剖切漫游与 AI 助手（不含建模与结构求解）。",
+      "descriptionEn": "Read-only BIM & IFC review suite with IFC parsing, spatial & element hierarchy tree, property inspector, 3D viewport, and AI assistant.",
+      "category": "bim",
+      "tags": ["bim", "ifc", "viewer", "inspector"],
+      "highlights": [
+        "支持大型 IFC 文件解析、楼层/系统过滤与构件属性查询",
+        "结合三维视口剖切盒与文件管理器快速定位构件",
+        "内置 AI 助手支持只读统计与构件检索"
+      ],
+      "highlightsEn": [
+        "Fast IFC parsing with story/discipline filtering and property inspection",
+        "3D sectioning and workspace file browser for quick model review",
+        "Built-in read-only AI inspection and element querying"
+      ],
+      "official": true,
+      "author": "BiO Team",
+      "homepage": "https://github.com/zhuoju36/bio/tree/main/packages/bio-suite-bim",
+      "license": "MIT OR Apache-2.0",
+      "status": "available"
+    }
+  ]
+}
