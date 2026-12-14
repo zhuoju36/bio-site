@@ -5,7 +5,7 @@ export type ThemeMode = 'dark' | 'light'
 
 const THEME_STORAGE_KEY = 'bio-site.theme'
 
-function readInitialTheme(): ThemeMode {
+function readStoredTheme(): ThemeMode | null {
   if (typeof window !== 'undefined') {
     try {
       const saved = window.localStorage.getItem(THEME_STORAGE_KEY)
@@ -14,7 +14,7 @@ function readInitialTheme(): ThemeMode {
       // Ignore storage access errors
     }
   }
-  return 'dark'
+  return null
 }
 
 export function applyThemeToDocument(mode: ThemeMode): void {
@@ -24,12 +24,18 @@ export function applyThemeToDocument(mode: ThemeMode): void {
 }
 
 export const useUiStore = defineStore('ui', () => {
-  const theme = ref<ThemeMode>(readInitialTheme())
+  // Keep initial reactive state deterministic between SSR and initial client hydration.
+  const theme = ref<ThemeMode>('dark')
   const mobileNavOpen = ref(false)
   const docsDrawerOpen = ref(false)
   const disclaimerDismissed = ref(false)
 
-  applyThemeToDocument(theme.value)
+  function syncThemeFromStorage(): void {
+    const saved = readStoredTheme()
+    const resolved = saved ?? 'dark'
+    theme.value = resolved
+    applyThemeToDocument(resolved)
+  }
 
   function toggleTheme(): void {
     theme.value = theme.value === 'dark' ? 'light' : 'dark'
@@ -57,6 +63,7 @@ export const useUiStore = defineStore('ui', () => {
     mobileNavOpen,
     docsDrawerOpen,
     disclaimerDismissed,
+    syncThemeFromStorage,
     toggleTheme,
     closeDrawers,
     dismissDisclaimer,

@@ -14,6 +14,7 @@ const msg = computed(() => getMessages(props.locale))
 usePageHead({
   locale: () => props.locale,
   title: () => msg.value.notFound.title,
+  robots: () => 'noindex, follow',
 })
 </script>
 

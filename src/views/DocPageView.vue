@@ -6,6 +6,7 @@ import DocsLayout from '@/layouts/DocsLayout.vue'
 import { getPrevNextDocs, resolveDoc, type DocSection } from '@/content/registry'
 import { getMessages, type Locale } from '@/i18n'
 import { usePageHead } from '@/composables/usePageHead'
+import { buildArticleJsonLd } from '@/seo/siteMeta'
 
 const props = defineProps<{
   locale: Locale
@@ -24,6 +25,19 @@ usePageHead({
   locale: () => props.locale,
   title: () => resolved.value?.entry.doc.frontmatter.title ?? msg.value.notFound.title,
   description: () => resolved.value?.entry.doc.frontmatter.description,
+  ogType: () => (resolved.value ? 'article' : 'website'),
+  robots: () => (resolved.value ? undefined : 'noindex, follow'),
+  jsonLd: (canonicalUrl) => {
+    const doc = resolved.value?.entry.doc
+    if (!doc) return undefined
+    return buildArticleJsonLd({
+      title: doc.frontmatter.title,
+      description: doc.frontmatter.description,
+      url: canonicalUrl,
+      locale: props.locale,
+      dateModified: doc.frontmatter.updated,
+    })
+  },
 })
 
 async function handleProseClick(event: MouseEvent): Promise<void> {

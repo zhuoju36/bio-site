@@ -16,31 +16,10 @@ import {
 import SiteLayout from '@/layouts/SiteLayout.vue'
 import { getMessages, type Locale } from '@/i18n'
 import { usePageHead } from '@/composables/usePageHead'
-
-interface PluginCatalogEntry {
-  id: string
-  packageName: string
-  name: string
-  nameEn?: string
-  description: string
-  descriptionEn?: string
-  category: string
-  profiles?: string[]
-  trustLevel?: string
-  tags?: string[]
-  highlights?: string[]
-  highlightsEn?: string[]
-  official?: boolean
-  author?: string
-  homepage?: string
-  license?: string
-}
-
-interface PluginCatalogPayload {
-  schemaVersion?: number
-  updatedAt?: string
-  plugins?: PluginCatalogEntry[]
-}
+import initialCatalog, {
+  type PluginCatalogEntry,
+  type PluginCatalogPayload,
+} from 'virtual:bio-plugins'
 
 const props = defineProps<{
   locale: Locale
@@ -50,8 +29,9 @@ const props = defineProps<{
 const router = useRouter()
 const msg = computed(() => getMessages(props.locale))
 
-const plugins = ref<PluginCatalogEntry[]>([])
-const loading = ref(true)
+const initialPlugins = Array.isArray(initialCatalog.plugins) ? initialCatalog.plugins : []
+const plugins = ref<PluginCatalogEntry[]>(initialPlugins)
+const loading = ref(initialPlugins.length === 0)
 const loadError = ref(false)
 const searchQuery = ref('')
 const selectedCategory = ref<string>('all')
@@ -74,6 +54,7 @@ usePageHead({
       : msg.value.plugins.title,
   description: () =>
     activePlugin.value ? pluginDescription(activePlugin.value) : msg.value.plugins.subtitle,
+  robots: () => (props.pluginId && !activePlugin.value ? 'noindex, follow' : undefined),
 })
 
 function pluginName(entry: PluginCatalogEntry): string {
@@ -203,7 +184,9 @@ watch(
 )
 
 onMounted(() => {
-  void loadCatalog()
+  if (plugins.value.length === 0) {
+    void loadCatalog()
+  }
   if (typeof window !== 'undefined') {
     window.addEventListener('keydown', handleKeydown)
   }

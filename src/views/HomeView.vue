@@ -18,6 +18,7 @@ import {
 import SiteLayout from '@/layouts/SiteLayout.vue'
 import { getMessages, type Locale } from '@/i18n'
 import { usePageHead } from '@/composables/usePageHead'
+import { buildSiteJsonLd } from '@/seo/siteMeta'
 
 const props = defineProps<{
   locale: Locale
@@ -29,6 +30,7 @@ usePageHead({
   locale: () => props.locale,
   title: () => undefined,
   description: () => msg.value.meta.defaultDescription,
+  jsonLd: () => buildSiteJsonLd(props.locale, msg.value.meta.defaultDescription),
 })
 
 type ShotId = 'struct' | 'members' | 'cad' | 'plugins'

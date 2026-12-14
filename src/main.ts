@@ -2,18 +2,12 @@ import './styles/tokens.css'
 import './styles/base.css'
 import './styles/prose.css'
 
-import { createApp } from 'vue'
-import { createPinia } from 'pinia'
+import { createBioApp } from './app'
 
-import App from './App.vue'
-import router from './router'
-import { useUiStore } from './stores/ui'
+const mountEl = document.getElementById('app')
+const isSsg = mountEl?.getAttribute('data-ssg') === '1'
+const { app, router } = createBioApp({ ssr: false, hydrate: isSsg })
 
-const app = createApp(App)
-const pinia = createPinia()
-
-app.use(pinia)
-useUiStore(pinia)
-app.use(router)
-
-app.mount('#app')
+void router.isReady().then(() => {
+  app.mount('#app')
+})

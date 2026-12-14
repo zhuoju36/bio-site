@@ -3,12 +3,60 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#10151c" />
-    <title>BiO — Building in One</title>
+    <script>
+      try {
+        var t = localStorage.getItem('bio-site.theme');
+        if (t === 'light' || t === 'dark') {
+          document.documentElement.setAttribute('data-theme', t);
+          document.documentElement.style.colorScheme = t;
+        }
+      } catch (e) {}
+    </script>
+    <!--bio-head-start-->
+    <title>BiO — AI-Driven Composable Engineering Design Platform | BiO — Building in One</title>
+    <meta
+      name="description"
+      content="Open-source, AI-native, composable plugin platform for engineering design. Core provides runtime and shared contracts; discipline models live in hot-pluggable plugins."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://building-in-one.com/en/" />
+    <link rel="alternate" hreflang="en" href="https://building-in-one.com/en/" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://building-in-one.com/zh/" />
+    <link rel="alternate" hreflang="x-default" href="https://building-in-one.com/en/" />
+    <meta property="og:site_name" content="BiO — Building in One" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="BiO — AI-Driven Composable Engineering Design Platform" />
+    <meta
+      property="og:description"
+      content="Open-source, AI-native, composable plugin platform for engineering design. Core provides runtime and shared contracts; discipline models live in hot-pluggable plugins."
+    />
+    <meta property="og:url" content="https://building-in-one.com/en/" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content="https://building-in-one.com/images/shell-portal-frame.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="BiO — AI-Driven Composable Engineering Design Platform" />
+    <meta
+      name="twitter:description"
+      content="Open-source, AI-native, composable plugin platform for engineering design. Core provides runtime and shared contracts; discipline models live in hot-pluggable plugins."
+    />
+    <meta name="twitter:image" content="https://building-in-one.com/images/shell-portal-frame.png" />
+    <!--bio-head-end-->
   </head>
   <body>
     <div id="app"></div>
+    <noscript>
+      <nav aria-label="Language selection">
+        <a href="/en/">BiO — Building in One (English)</a> ·
+        <a href="/zh/">BiO — Building in One (简体中文)</a> ·
+        <a href="/en/suites">Base Suites</a> ·
+        <a href="/en/plugins">Plugin Marketplace</a> ·
+        <a href="/en/guide/getting-started">User Guide</a> ·
+        <a href="/en/developers/architecture">Developer Docs</a>
+      </nav>
+    </noscript>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

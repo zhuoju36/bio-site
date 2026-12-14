@@ -1,6 +1,6 @@
 # bio-site — BiO Official Website & Documentation
 
-> Official bilingual website and unified documentation (User Manual + Developer Guide) for [**BiO — Building in One**](https://github.com/zhuoju36/bio).
+> Official bilingual website and unified documentation ([**building-in-one.com**](https://building-in-one.com) — User Manual + Developer Guide) for [**BiO — Building in One**](https://github.com/zhuoju36/bio).
 
 ---
 
