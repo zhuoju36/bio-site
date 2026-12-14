@@ -1,19 +1,58 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-08T00:00:00Z",
+  "updatedAt": "2026-12-14T00:00:00Z",
   "plugins": [
     {
       "id": "bio-plugin-ai",
       "packageName": "@building-in-one/bio-plugin-ai",
       "name": "AI 助手",
       "nameEn": "AI Assistant",
-      "description": "面向建筑工程的对话式 AI 副驾驶，支持 270 项注册工具（16 大主题）、KV-Cache 冻结、/plan 与轮末一键撤销（最新特性位于 main）。",
-      "descriptionEn": "Conversational AI copilot for AEC workflows with 270 registered tools across 16 topics, KV-Cache freezing, /plan, and turn-level undo (latest capabilities on main).",
+      "description": "面向建筑工程的对话式 AI 副驾驶，提供 305 项注册工具（覆盖 20 大主题）、KV-Cache 冻结、/compact、/plan 与轮末一键撤销。",
+      "descriptionEn": "Conversational AI copilot for AEC workflows with 305 registered tools across 20 topics, KV-Cache freezing, /compact, /plan, and turn-level undo.",
       "category": "ai",
-      "tags": ["ai", "copilot", "tools"],
+      "profiles": ["modeling", "arch-scheme", "struct", "cad-only", "bim"],
+      "trustLevel": "official",
+      "tags": ["ai", "copilot", "tools", "kv-cache"],
+      "highlights": [
+        "区分只读查询、文档可逆写与高危拒绝三层策略门禁，写操作与 Ctrl+Z 共用撤销栈",
+        "支持 /plan 只读规划审批、/compact 长对话摘要压缩与轮末一键整轮撤销",
+        "按当前工作台 Profile 自动注入专业规则包与上下文边界"
+      ],
+      "highlightsEn": [
+        "Enforces three-tier read / reversible-write / reject tool policy gates sharing Ctrl+Z undo history",
+        "Supports /plan approval workflows, /compact semantic summarization, and one-click turn undo",
+        "Automatically loads discipline rule packs scoped to the active workbench profile"
+      ],
       "official": true,
       "author": "BiO Team",
       "homepage": "https://github.com/zhuoju36/bio/tree/main/packages/bio-plugin-ai",
+      "license": "MIT OR Apache-2.0",
+      "status": "available"
+    },
+    {
+      "id": "bio-plugin-python-sandbox",
+      "packageName": "@building-in-one/bio-plugin-python-sandbox",
+      "name": "Python 沙箱计算（Pyodide）",
+      "nameEn": "Python Sandbox (Pyodide)",
+      "description": "基于 Pyodide 0.27.5 WASM 的隔离 Python 运行时，支持 SHA-256 校验下载、只读分析（python.run_analysis）与 bio.emit() 原子撤销批量操作（python.run_batch_ops）。",
+      "descriptionEn": "Isolated Pyodide 0.27.5 WASM runtime with SHA-256 verified SSE download, read-only analysis (python.run_analysis), and atomic-undo batch ops via bio.emit() (python.run_batch_ops).",
+      "category": "ai",
+      "profiles": ["modeling", "arch-scheme", "struct", "cad-only"],
+      "trustLevel": "official",
+      "tags": ["python", "pyodide", "wasm", "scripting", "ai"],
+      "highlights": [
+        "运行于隔离 Worker 的 Pyodide WASM 环境，无宿主机文件与网络访问权限",
+        "提供按需 SSE 运行时下载器与 SHA-256 完整性校验",
+        "批量参数化修改通过 bio.emit() 经策略层校验后作为单步原子事务提交"
+      ],
+      "highlightsEn": [
+        "Runs inside an isolated worker Pyodide WASM VM with no host filesystem or network access",
+        "On-demand SSE runtime downloader verified by strict SHA-256 checksums",
+        "Commits batch modeling proposals via bio.emit() as single atomic undo transactions"
+      ],
+      "official": true,
+      "author": "BiO Team",
+      "homepage": "https://github.com/zhuoju36/bio/tree/main/packages/bio-plugin-python-sandbox",
       "license": "MIT OR Apache-2.0",
       "status": "available"
     },
@@ -22,10 +61,22 @@
       "packageName": "@building-in-one/bio-plugin-cad",
       "name": "2D CAD 绘图",
       "nameEn": "2D CAD Drafting",
-      "description": "基于 @building-in-one/draft-wasm（draft-rs）的二维 CAD 绘图、DXF/DWG（含 DWG Sidecar）、MTEXT、块/样式管理与 CommandDock（最新特性位于 main）。",
-      "descriptionEn": "2D CAD drafting powered by @building-in-one/draft-wasm (draft-rs) with DXF/DWG (including DWG sidecar), MTEXT, block/style managers, and CommandDock (latest capabilities on main).",
+      "description": "基于 @building-in-one/draft-wasm（draft-rs）的二维 CAD 绘图工作台，支持 AutoCAD 风格命令行引导输入、DXF/DWG（含 DWG Sidecar）、MTEXT 与块/样式管理。",
+      "descriptionEn": "2D CAD drafting powered by @building-in-one/draft-wasm (draft-rs) with AutoCAD-style guided command prompts, DXF/DWG (including DWG sidecar), MTEXT, and block/style managers.",
       "category": "cad",
+      "profiles": ["cad-only"],
+      "trustLevel": "official",
       "tags": ["cad", "2d", "dxf", "dwg", "drafting"],
+      "highlights": [
+        "支持 AutoCAD 风格逐步命令行提示与 @dx,dy / 极坐标相对输入",
+        "内置图层、块、文字样式与标注样式管理器，支持多行 MTEXT 与填充",
+        "结合 draft-wasm 与可选 DWG Sidecar 实现 DXF/DWG 读写交换"
+      ],
+      "highlightsEn": [
+        "AutoCAD-style step-by-step command prompting with @dx,dy and polar coordinates",
+        "Built-in layer, block, text style, and dimension style managers with MTEXT & hatch",
+        "DXF/DWG exchange backed by draft-wasm and optional native DWG sidecar"
+      ],
       "official": true,
       "author": "BiO Team",
       "homepage": "https://github.com/zhuoju36/bio/tree/main/packages/bio-plugin-cad",
@@ -37,13 +88,133 @@
       "packageName": "@building-in-one/bio-plugin-cad3d",
       "name": "3D 几何建模",
       "nameEn": "3D Geometry Modeling",
-      "description": "基于统一视口与 OCCT（WASM/可选原生 Sidecar）的三维建模插件，支持类型化曲线（R2–R7）、块/组/选择集/参数化字段及 glTF/.3dm/STEP 交换（最新特性位于 main）。",
-      "descriptionEn": "3D surface/solid modeling with unified viewport and OCCT (WASM/optional native sidecar), typed curves (R2–R7), blocks/groups/selection sets/parametric fields, and glTF/.3dm/STEP exchange (latest capabilities on main).",
+      "description": "基于统一视口与 OCCT（WASM/可选原生 Sidecar）的三维建模插件，支持 Rhino 风格命令行引导、工作平面（CPlane）、测量标注、类型化曲线、NURBS/B-Rep、块/组/参数化字段及 glTF/.3dm/STEP 交换。",
+      "descriptionEn": "3D modeling plugin with unified viewport and OCCT (WASM/optional native sidecar), featuring Rhino-style command prompts, workplanes, 3D measure & dimensions, typed curves, NURBS/B-Rep, blocks/groups/fields, and glTF/.3dm/STEP exchange.",
       "category": "cad",
+      "profiles": ["modeling", "arch-scheme"],
+      "trustLevel": "official",
       "tags": ["cad", "3d", "nurbs", "brep", "occt", "3dm"],
+      "highlights": [
+        "支持 Rhino 风格命令行逐步引导输入、CPlane 工作平面与三维测量标注",
+        "覆盖放样、扫掠、网面、抽壳以及原生 B-Rep 倒角/混接/曲面匹配/反修剪",
+        "整合 Manifold 网格布尔、QuadRemesh、libfive SDF 与 STEP/.3dm/glTF 交换"
+      ],
+      "highlightsEn": [
+        "Rhino-style step-by-step commands, CPlane workplanes, and 3D measurement & dimensions",
+        "Loft, Sweep, Network, Shell, plus native B-Rep Fillet/Blend/MatchSrf/Untrim",
+        "Integrates Manifold booleans, QuadRemesh, libfive SDF, and STEP/.3dm/glTF I/O"
+      ],
       "official": true,
       "author": "BiO Team",
       "homepage": "https://github.com/zhuoju36/bio/tree/main/packages/bio-plugin-cad3d",
+      "license": "MIT OR Apache-2.0",
+      "status": "available"
+    },
+    {
+      "id": "bio-plugin-sunlight",
+      "packageName": "@building-in-one/bio-plugin-sunlight",
+      "name": "建筑日照分析",
+      "nameEn": "Solar & Sunlight Analysis",
+      "description": "面向建筑方案（arch-scheme）的 GB 50180-2018 4.0.9 日照分析插件，基于三维网格 BVH 阴影射线计算日照时长云图并导出 Markdown / CSV 报告。",
+      "descriptionEn": "GB 50180-2018 sunlight duration analysis plugin for architectural schemes using 3D mesh BVH shadow rays, solar contours, and Markdown / CSV report export.",
+      "category": "arch",
+      "profiles": ["arch-scheme"],
+      "trustLevel": "official",
+      "tags": ["arch", "sunlight", "gb50180", "solar", "analysis"],
+      "highlights": [
+        "基于三维三角网格 BVH 光线追踪计算采样点累计日照时长与合规判定",
+        "支持大寒日/冬至日、时间步长与周边遮挡联动计算，视口叠加等时色带云图",
+        "提供独立 Ribbon「日照分析」页签与 sunlight.* AI 工具支持，可导出 Markdown / CSV 报告"
+      ],
+      "highlightsEn": [
+        "3D triangle-mesh BVH ray tracing for cumulative solar hours and GB 50180 compliance",
+        "Configurable solar dates, intervals, and site occluders with 3D duration contour overlays",
+        "Includes a dedicated Sunlight Ribbon tab, sunlight.* AI tools, and Markdown/CSV exports"
+      ],
+      "official": true,
+      "author": "BiO Team",
+      "homepage": "https://github.com/zhuoju36/bio/tree/main/packages/bio-plugin-sunlight",
+      "license": "MIT OR Apache-2.0",
+      "status": "available"
+    },
+    {
+      "id": "bio-plugin-site",
+      "packageName": "@building-in-one/bio-plugin-site",
+      "name": "建筑场地规划",
+      "nameEn": "Architectural Site Planning",
+      "description": "面向建筑方案（arch-scheme）的场地上下文管理插件，配置城市经纬度、真北方向、用地红线、四向退距、控高包络检查与地形高程。",
+      "descriptionEn": "Site planning plugin for architectural schemes managing location latitude/longitude, true north, boundary setbacks, height envelopes, and terrain context.",
+      "category": "arch",
+      "profiles": ["arch-scheme"],
+      "trustLevel": "official",
+      "tags": ["arch", "site", "setback", "envelope"],
+      "highlights": [
+        "内置城市气候经纬度与交互式真北罗盘，统一供给日照与方案评估上下文",
+        "支持绑定闭合用地红线、生成四向建筑退距控制线与三维规划控高包络检测",
+        "支持基准高程、高程网格地形与周边现状遮挡体标记，并暴露 site.* AI 工具"
+      ],
+      "highlightsEn": [
+        "City coordinates and interactive true-north compass shared with solar & metrics workflows",
+        "Bind closed site boundaries, generate directional setbacks, and check 3D height envelopes",
+        "Supports terrain elevation grids, occluder tagging, and site.* AI planning tools"
+      ],
+      "official": true,
+      "author": "BiO Team",
+      "homepage": "https://github.com/zhuoju36/bio/tree/main/packages/bio-plugin-site",
+      "license": "MIT OR Apache-2.0",
+      "status": "available"
+    },
+    {
+      "id": "bio-plugin-metrics",
+      "packageName": "@building-in-one/bio-plugin-metrics",
+      "name": "建筑经济技术指标",
+      "nameEn": "Architectural Metrics",
+      "description": "面向建筑方案（arch-scheme）的实时经济技术指标核算与多方案比选插件，计算总建面、计容、基底、密度、FAR 容积率与控高超限判定。",
+      "descriptionEn": "Real-time architectural metrics and scheme comparison plugin computing gross floor area, FAR, coverage, height checks, and design snapshots.",
+      "category": "arch",
+      "profiles": ["arch-scheme"],
+      "trustLevel": "official",
+      "tags": ["arch", "metrics", "far", "gfa", "density"],
+      "highlights": [
+        "优先消费建筑体块逐层切片面积并关联场地净用地面积实时核算 FAR 与建筑密度",
+        "支持规划限值超限预警，并可保存多轮方案快照做横向指标差值对比",
+        "支持 metrics.* AI 工具读取指标、保存快照与输出指标汇总表"
+      ],
+      "highlightsEn": [
+        "Computes FAR and site coverage in real time from floor slicing and net site area",
+        "Flags limit overruns and captures scheme snapshots for side-by-side comparison",
+        "Exposes metrics.* AI tools for querying indicators and comparing design options"
+      ],
+      "official": true,
+      "author": "BiO Team",
+      "homepage": "https://github.com/zhuoju36/bio/tree/main/packages/bio-plugin-metrics",
+      "license": "MIT OR Apache-2.0",
+      "status": "available"
+    },
+    {
+      "id": "bio-plugin-arch-mass",
+      "packageName": "@building-in-one/bio-plugin-arch-mass",
+      "name": "建筑体块与楼层切片",
+      "nameEn": "Building Massing & Slicing",
+      "description": "面向建筑方案（arch-scheme）的建筑单体业态、楼层表、轴网与水平剖切分析插件，提供精确逐层面积与体形系数计算。",
+      "descriptionEn": "Architectural massing plugin for building program metadata, storey schedules, grids, and horizontal mesh slicing for per-floor area and shape factor.",
+      "category": "arch",
+      "profiles": ["arch-scheme"],
+      "trustLevel": "official",
+      "tags": ["arch", "massing", "storey", "slicing"],
+      "highlights": [
+        "把场景三维体块标注为具备业态、计容比例与窗墙比属性的建筑单体",
+        "维护项目标高楼层表与正交柱网，支持非规则闭合体块的水平三角网格剖切",
+        "自动产出逐层楼板面积与外表面积/体积比（体形系数），并提供 arch_mass.* AI 工具"
+      ],
+      "highlightsEn": [
+        "Tags 3D masses as architectural buildings with program, FAR ratio, and WWR metadata",
+        "Manages storey elevation schedules, orthogonal grids, and horizontal mesh slicing",
+        "Derives exact per-floor areas and shape factors with arch_mass.* AI tool integration"
+      ],
+      "official": true,
+      "author": "BiO Team",
+      "homepage": "https://github.com/zhuoju36/bio/tree/main/packages/bio-plugin-arch-mass",
       "license": "MIT OR Apache-2.0",
       "status": "available"
     },
@@ -52,10 +223,22 @@
       "packageName": "@building-in-one/bio-plugin-struct",
       "name": "结构专业模型",
       "nameEn": "Structural Model",
-      "description": "支持文档 v7/v8（节点/支座、SRC/CFST 组合截面、双 α 温度、索膜与图纸提取）、荷载工况与组合定义（最新特性位于 main）。",
-      "descriptionEn": "Structural modeling supporting Document v7/v8 (joints/supports, SRC/CFST composite sections, dual-alpha thermal, cable/membrane, drawing extraction), load cases, and combinations (latest capabilities on main).",
+      "description": "结构专业三维视图与建模交互插件，支持持久节点/支座、SRC/CFST 组合截面、双 α 温度、索膜建模、荷载工况/组合与多种显示着色模式。",
+      "descriptionEn": "Structural modeling & 3D viewport plugin supporting persistent joints/supports, SRC/CFST composite sections, dual-alpha thermal, cables/membranes, and load combinations.",
       "category": "struct",
+      "profiles": ["struct"],
+      "trustLevel": "official",
       "tags": ["struct", "fem", "modeling"],
+      "highlights": [
+        "三维点画与捕捉输入框架、面、体块及带预应变的索与张拉膜构件",
+        "支持按默认/材料/截面/对象类型/编组着色、真实实体截面挤出及 SAP2000 式显示单位切换",
+        "提供完整变形图、二次/三次解析弯矩图与框架/面应力云图渲染"
+      ],
+      "highlightsEn": [
+        "Interactive 3D sketching & snapping for frames, surfaces, solids, cables, and membranes",
+        "Supports semantic color modes, true solid section extrusions, and display unit presets",
+        "Renders deformed overlays, analytical moment curves, and stress contour colorbars"
+      ],
       "official": true,
       "author": "BiO Team",
       "homepage": "https://github.com/zhuoju36/bio/tree/main/packages/bio-plugin-struct",
@@ -67,10 +250,22 @@
       "packageName": "@building-in-one/bio-plugin-struct-workbench",
       "name": "结构分析工作台",
       "nameEn": "Structural Analysis Workbench",
-      "description": "有限元派生与 fem-rs 求解编排（WASM 与原生 femrs --sidecar NDJSON 透明回退），支持施工阶段、壳/膜初始应变与结果持久化（最新特性位于 main）。",
-      "descriptionEn": "FEM derivation and fem-rs orchestration (WASM + native femrs --sidecar NDJSON with transparent fallback), staged construction, shell/membrane initial strain, and result caching (latest capabilities on main).",
+      "description": "有限元派生与 fem-rs 求解编排（WASM 与原生 femrs --sidecar NDJSON 透明回退），支持施工阶段、壳/膜初始应变、模型树与结果持久化。",
+      "descriptionEn": "FEM derivation and fem-rs orchestration (WASM + native femrs --sidecar NDJSON with transparent fallback), staged construction, shell/membrane initial strain, and result caching.",
       "category": "struct",
+      "profiles": ["struct"],
+      "trustLevel": "official",
       "tags": ["struct", "solver", "fem-rs", "workbench"],
+      "highlights": [
+        "自动将工程模型派生为分析网格并编排静力、模态、屈曲、时程、非线性与施工阶段求解",
+        "支持模型树键盘无障碍操作、多标签只读属性面板、批量指定及 SAP2000 .s2k 往返交换",
+        "求解结果按模型指纹压缩缓存，重新打开工程即可快速恢复"
+      ],
+      "highlightsEn": [
+        "Derives FEA models and orchestrates static, modal, buckling, time-history, and staged solves",
+        "Keyboard-accessible model tree, 3-tab inspector, batch assign dialogs, and .s2k exchange",
+        "Caches compressed solver outputs keyed by model hash for instant reload"
+      ],
       "official": true,
       "author": "BiO Team",
       "homepage": "https://github.com/zhuoju36/bio/tree/main/packages/bio-plugin-struct-workbench",
@@ -85,7 +280,17 @@
       "description": "面向多高层建筑的楼层分组种类、层指标统计与楼层侧向刚度/位移角辅助分析。",
       "descriptionEn": "Storey grouping types and floor-level performance metrics for multistory building structures.",
       "category": "struct",
+      "profiles": ["struct"],
+      "trustLevel": "official",
       "tags": ["struct", "multistory", "storey", "drift"],
+      "highlights": [
+        "为结构模型提供楼层分组语义与标准层映射",
+        "计算楼层层间位移角、质量分布与侧向刚度指标摘要"
+      ],
+      "highlightsEn": [
+        "Provides storey grouping semantics and floor-level mappings for structural models",
+        "Summarizes inter-story drifts, storey mass distribution, and lateral stiffness ratios"
+      ],
       "official": true,
       "author": "BiO Team",
       "homepage": "https://github.com/zhuoju36/bio/tree/main/packages/bio-plugin-struct-multistory",
@@ -97,10 +302,22 @@
       "packageName": "@building-in-one/bio-plugin-steel-design",
       "name": "钢结构规范设计（GB 50017）",
       "nameEn": "Steel Structure Design (GB 50017)",
-      "description": "GB 50017-2017 / JGJ 99 钢结构压弯/拉弯构件验算、设计组、覆盖项与统一 0–1 D/C 利用率云图（最新特性位于 main）。",
-      "descriptionEn": "Steel member design checks per GB 50017-2017 / JGJ 99 with design groups, overrides, and unified 0–1 D/C design clouds (latest capabilities on main).",
+      "description": "GB 50017-2017 / JGJ 99 钢结构压弯/拉弯构件验算、设计组、构件覆盖项与统一 0–1 D/C 利用率云图。",
+      "descriptionEn": "Steel member design checks per GB 50017-2017 / JGJ 99 with design groups, overrides, and unified 0–1 D/C design clouds.",
       "category": "design",
+      "profiles": ["struct"],
+      "trustLevel": "official",
       "tags": ["steel", "gb50017", "design", "code-check"],
+      "highlights": [
+        "支持首选项 → 设计组 → 构件覆盖项三级逐字段继承，覆盖框支持关键词筛选与单位标注",
+        "验算 Q235–Q420 H 型钢、箱形与圆管构件强度及稳定，输出统一 0–1 D/C 云图",
+        "支持导出结构化 CSV / Markdown / HTML 验算明细报告"
+      ],
+      "highlightsEn": [
+        "3-level Preferences → Design Group → Member Override inheritance with searchable pickers",
+        "Checks Q235–Q420 H, box, and pipe sections with unified 0–1 D/C viewport contours",
+        "Exports structured CSV / Markdown / HTML member design reports"
+      ],
       "official": true,
       "author": "BiO Team",
       "homepage": "https://github.com/zhuoju36/bio/tree/main/packages/bio-plugin-steel-design",
@@ -112,10 +329,22 @@
       "packageName": "@building-in-one/bio-plugin-concrete-design",
       "name": "混凝土结构设计（GB 50010）",
       "nameEn": "Concrete Structure Design (GB 50010)",
-      "description": "GB 50010 / GB 55008 / GB/T 50011 / JGJ 3 混凝土配筋与抗震计算、设计组、覆盖项与统一 0–1 D/C 云图（最新特性位于 main）。",
-      "descriptionEn": "Reinforced concrete and seismic design per GB 50010 / GB 55008 / GB/T 50011 / JGJ 3 with design groups, overrides, and unified 0–1 D/C clouds (latest capabilities on main).",
+      "description": "GB 50010 / GB 55008 / GB/T 50011 / JGJ 3 混凝土配筋与抗震计算、设计组、构件覆盖项与统一 0–1 D/C 云图。",
+      "descriptionEn": "Reinforced concrete and seismic design per GB 50010 / GB 55008 / GB/T 50011 / JGJ 3 with design groups, overrides, and unified 0–1 D/C clouds.",
       "category": "design",
+      "profiles": ["struct"],
+      "trustLevel": "official",
       "tags": ["concrete", "gb50010", "seismic", "design", "code-check"],
+      "highlights": [
+        "计算矩形梁柱纵筋面积 As、箍筋配箍率 Asv/s、轴压比与抗震构造限值",
+        "支持可检索的构件覆盖项窗口、设计组覆盖与统一 0–1 D/C 利用率云图",
+        "所有参数存放在独立 sidecar JSON 中，不污染基础结构模型文件"
+      ],
+      "highlightsEn": [
+        "Computes longitudinal bar area As, shear stirrups Asv/s, and seismic detailing ratios",
+        "Searchable member override selector, design groups, and 0–1 D/C cloud rendering",
+        "Stores design settings cleanly in plugin sidecar JSON without mutating base models"
+      ],
       "official": true,
       "author": "BiO Team",
       "homepage": "https://github.com/zhuoju36/bio/tree/main/packages/bio-plugin-concrete-design",
@@ -130,7 +359,17 @@
       "description": "GB 50011-2010 多高层层间位移角限值与塑性铰承载力规范校验。",
       "descriptionEn": "GB 50011-2010 inter-story drift limits and plastic hinge capacity checks.",
       "category": "design",
+      "profiles": ["struct"],
+      "trustLevel": "official",
       "tags": ["seismic", "gb50011", "norm"],
+      "highlights": [
+        "提供 GB 50011-2010 常见结构体系弹性/弹塑性层间位移角限值对照与判定",
+        "支持塑性铰承载力校核与 AI 只读规范查询工具接入"
+      ],
+      "highlightsEn": [
+        "Checks elastic/elastoplastic inter-story drift limits per GB 50011-2010",
+        "Provides plastic hinge capacity evaluations and read-only AI norm query helpers"
+      ],
       "official": true,
       "author": "BiO Team",
       "homepage": "https://github.com/zhuoju36/bio/tree/main/packages/bio-plugin-norm-cn",
@@ -145,7 +384,17 @@
       "description": "内置中国常用钢材、混凝土材料与型钢截面数据库，导入即快照。",
       "descriptionEn": "Built-in Chinese steel, concrete materials, and standard rolled section profiles.",
       "category": "library",
+      "profiles": ["struct"],
+      "trustLevel": "official",
       "tags": ["library", "materials", "sections", "gb"],
+      "highlights": [
+        "内置国标钢材、混凝土等级与热轧 H 型钢/工字钢/槽钢等标准型钢库",
+        "采用导入即文档快照机制，确保工程模型可独立复现不受外部库变动影响"
+      ],
+      "highlightsEn": [
+        "Ships standard GB steel grades, concrete strengths, and rolled steel section tables",
+        "Imports clean copies into project definitions so documents stay self-contained"
+      ],
       "official": true,
       "author": "BiO Team",
       "homepage": "https://github.com/zhuoju36/bio/tree/main/packages/bio-plugin-library-cn",
@@ -160,7 +409,17 @@
       "description": "只读工作区目录树与工程文件浏览面板。",
       "descriptionEn": "Read-only workspace directory tree and project file explorer panel.",
       "category": "utility",
+      "profiles": ["modeling", "arch-scheme", "struct", "cad-only", "bim"],
+      "trustLevel": "official",
       "tags": ["files", "workspace", "explorer"],
+      "highlights": [
+        "在工作台左栏提供安全只读的工作区文件目录浏览与项目文件快速定位",
+        "跨所有专业工作台通用挂载，支持快捷打开支持的工程格式"
+      ],
+      "highlightsEn": [
+        "Provides a safe read-only workspace directory tree in the left sidebar",
+        "Shared across all profiles for quick inspection and opening of project files"
+      ],
       "official": true,
       "author": "BiO Team",
       "homepage": "https://github.com/zhuoju36/bio/tree/main/packages/bio-plugin-files",
@@ -168,34 +427,29 @@
       "status": "available"
     },
     {
-      "id": "bio-plugin-python-sandbox",
-      "packageName": "@building-in-one/bio-plugin-python-sandbox",
-      "name": "Python 沙箱计算（Pyodide）",
-      "nameEn": "Python Sandbox (Pyodide)",
-      "description": "基于 Pyodide 0.27.5 WASM 的隔离 Python 运行时（M1–M3）：支持 SSE 校验下载、只读分析（python.run_analysis）与 bio.emit() 原子撤销批量操作（python.run_batch_ops）。",
-      "descriptionEn": "Isolated Pyodide 0.27.5 WASM runtime (M1–M3) with SHA-256 verified SSE download, read-only analysis (python.run_analysis), and atomic-undo batch ops via bio.emit() (python.run_batch_ops).",
-      "category": "ai",
-      "tags": ["python", "pyodide", "wasm", "scripting", "ai"],
-      "official": true,
-      "author": "BiO Team",
-      "homepage": "https://github.com/zhuoju36/bio/tree/main/packages/bio-plugin-python-sandbox",
-      "license": "MIT OR Apache-2.0",
-      "status": "coming-soon"
-    },
-    {
       "id": "bio-plugin-bim",
       "packageName": "@building-in-one/bio-plugin-bim",
       "name": "BIM 只读查看器",
       "nameEn": "BIM Read-Only Viewer",
-      "description": "BIM 只读客户端插件：模型树、属性面板、统一三维视口（SceneProvider）、多 IFC 文件链接对齐与碰撞检查 UI（数据来自 bio-plugin-ifc）。",
-      "descriptionEn": "Read-only BIM client plugin providing model tree, property panel, unified 3D viewport (SceneProvider), and multi-file IFC link & clash UI (backed by bio-plugin-ifc).",
+      "description": "BIM 只读客户端插件：空间模型树、属性面板、统一三维视口（SceneProvider）、多 IFC 文件链接对齐与碰撞检查界面。",
+      "descriptionEn": "Read-only BIM client plugin providing spatial model tree, property panel, unified 3D viewport (SceneProvider), and multi-file IFC link & clash inspection.",
       "category": "bim",
+      "profiles": ["bim"],
+      "trustLevel": "official",
       "tags": ["bim", "ifc", "viewer", "clash", "3d"],
+      "highlights": [
+        "在统一三维视口呈现多专业 IFC 几何模型，配合空间模型树与只读构件属性面板",
+        "支持多链接坐标对齐调整、跨文件硬碰撞与最小净距检测结果列表点击定位"
+      ],
+      "highlightsEn": [
+        "Renders multi-discipline IFC models in the unified 3D viewport with tree & properties",
+        "Supports per-link alignment transforms and interactive clash/clearance diagnostic selection"
+      ],
       "official": true,
       "author": "BiO Team",
       "homepage": "https://github.com/zhuoju36/bio/tree/main/packages/bio-plugin-bim",
       "license": "MIT OR Apache-2.0",
-      "status": "coming-soon"
+      "status": "available"
     },
     {
       "id": "bio-plugin-ifc",
@@ -205,12 +459,22 @@
       "description": "IFC 只读宿主插件：提供 /api/ifc/* 会话路由（基于 web-ifc）、多文件链接注册表与跨链接碰撞/净距检查引擎。",
       "descriptionEn": "Host IFC plugin providing /api/ifc/* session routes (via web-ifc), multi-file link registry, and cross-link clash/clearance detection.",
       "category": "bim",
+      "profiles": ["bim"],
+      "trustLevel": "official",
       "tags": ["ifc", "bim", "web-ifc", "clash", "coordination"],
+      "highlights": [
+        "基于 web-ifc 在宿主服务端安全解析 IFC STEP 文件并流式下发三角网格与属性集",
+        "维护多文件链接会话注册表，执行包围盒初筛与三角形级跨文件碰撞及净距求解"
+      ],
+      "highlightsEn": [
+        "Parses IFC STEP files via host-side web-ifc and streams meshes & property sets",
+        "Maintains multi-file link sessions with two-phase AABB & triangle clash/clearance checks"
+      ],
       "official": true,
       "author": "BiO Team",
       "homepage": "https://github.com/zhuoju36/bio/tree/main/packages/bio-plugin-ifc",
       "license": "MIT OR Apache-2.0",
-      "status": "coming-soon"
+      "status": "available"
     }
   ]
 }

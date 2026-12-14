@@ -2,8 +2,8 @@ import { createRouter, createWebHistory, type RouteLocationNormalized } from 'vu
 import { detectPreferredLocale, isLocale, type Locale } from '@/i18n'
 import HomeView from '@/views/HomeView.vue'
 import SuitesView from '@/views/SuitesView.vue'
+import PluginsView from '@/views/PluginsView.vue'
 import DocPageView from '@/views/DocPageView.vue'
-import RoadmapView from '@/views/RoadmapView.vue'
 import AboutView from '@/views/AboutView.vue'
 import NotFoundView from '@/views/NotFoundView.vue'
 
@@ -39,6 +39,15 @@ const router = createRouter({
       props: (route) => ({ locale: extractLocale(route) }),
     },
     {
+      path: '/:lang(en|zh)/plugins/:id?',
+      name: 'plugins',
+      component: PluginsView,
+      props: (route) => ({
+        locale: extractLocale(route),
+        pluginId: typeof route.params.id === 'string' && route.params.id !== '' ? route.params.id : undefined,
+      }),
+    },
+    {
       path: '/:lang(en|zh)/guide',
       redirect: (to) => `/${String(to.params.lang)}/guide/getting-started`,
     },
@@ -68,9 +77,7 @@ const router = createRouter({
     },
     {
       path: '/:lang(en|zh)/roadmap',
-      name: 'roadmap',
-      component: RoadmapView,
-      props: (route) => ({ locale: extractLocale(route) }),
+      redirect: (to) => `/${String(to.params.lang)}/developers/architecture`,
     },
     {
       path: '/:lang(en|zh)/about',

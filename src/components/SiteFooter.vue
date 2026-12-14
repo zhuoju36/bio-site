@@ -31,7 +31,8 @@ const msg = computed(() => getMessages(props.locale))
       <div class="footer-col">
         <div class="col-head">{{ msg.footer.colResources }}</div>
         <RouterLink :to="`/${locale}/suites`">{{ msg.nav.suites }}</RouterLink>
-        <RouterLink :to="`/${locale}/roadmap`">{{ msg.nav.roadmap }}</RouterLink>
+        <RouterLink :to="`/${locale}/plugins`">{{ msg.nav.plugins }}</RouterLink>
+        <a href="https://www.npmjs.com/org/building-in-one" target="_blank" rel="noreferrer">npm</a>
         <a href="https://github.com/zhuoju36/bio" target="_blank" rel="noreferrer">GitHub</a>
         <a href="https://github.com/zhuoju36/bio/issues" target="_blank" rel="noreferrer">Issues</a>
       </div>
@@ -62,7 +63,7 @@ const msg = computed(() => getMessages(props.locale))
     <div class="footer-bottom">
       <div class="bio-container bottom-inner">
         <span>{{ msg.footer.copyright }}</span>
-        <span class="tabular-nums">{{ msg.disclaimerBar.badge }}</span>
+        <span>BiO · Building in One</span>
       </div>
     </div>
   </footer>

@@ -1,8 +1,8 @@
 ---
 title: AI Assistant & Safety Boundaries
-description: How BiO's 270+2 tool AI assistant works with policy gates, Pyodide 0.27.5 Python sandbox, KV-Cache hygiene, and turn-level undo
+description: How BiO's 305+2 tool AI assistant works with policy gates, Pyodide Python sandbox, KV-Cache hygiene, and turn-level undo
 order: 5
-updated: "2026-12-08"
+updated: "2026-12-14"
 ---
 
 # AI Assistant & Safety Boundaries
@@ -22,10 +22,10 @@ Every AI tool call passes through a strict client/server boundary:
 > [!TIP]
 > AI document edits share the **exact same `Ctrl+Z` / `Ctrl+Y` command stack** as manual UI edits. Turn summaries report changed object counts along with a **one-click "Undo Turn"** bar (verifying history depth before reverting multi-step turns cleanly). For multi-step workflows, use `/plan` to generate a read-only plan for review and approval first.
 
-## 2. 270 Registered Tools Across 16 Topics + Python Sandbox
+## 2. 305 Registered Tools Across 20 Topics + Python Sandbox
 
-- **270 Registered Tools (16 Topics)**: Spanning structural modeling (`joint`/`member`, v7/v8 composites, cables/membranes), loads & combinations, response spectra & units, solver result inspection, steel & concrete design preferences/results, 2D DXF drafting, 3D typed curves/NURBS/polysurfaces/blocks/groups, mesh booleans/QuadRemesh, and client-side SDF trees (`docs/ai-tools/index.md`).
-- **Pyodide `0.27.5` Python Sandbox (`@building-in-one/bio-plugin-python-sandbox`, M1–M3)**: Adds **2** optional sandbox tools on `main` (`python.run_analysis` as `read`, and `python.run_batch_ops` as `reversible` via `bio.emit()`):
+- **305 Registered Tools (20 Topics)**: Spanning structural modeling (`joint`/`member`, composites, cables/membranes), loads & combinations, response spectra & units, solver result inspection, steel & concrete design preferences/results, 2D DXF drafting, 3D typed curves/NURBS/polysurfaces/blocks/groups, mesh booleans/QuadRemesh, client-side SDF trees, and architectural scheme add-on tooling (**`sunlight.*`**, **`site.*`**, **`metrics.*`**, and **`arch_mass.*`**).
+- **Pyodide `0.27.5` Python Sandbox (`@building-in-one/bio-plugin-python-sandbox`)**: Provides **2** optional sandbox tools (`python.run_analysis` as `read`, and `python.run_batch_ops` as `reversible` via `bio.emit()`):
   - Runs inside an isolated Node `worker_threads` Pyodide `0.27.5` WASM environment with **no host filesystem access, no network access, hard timeouts, and memory limits**.
   - On-demand **SSE runtime downloader** with strict **SHA-256 checksum verification** (cached under `~/.bio/runtime/pyodide/` or `BIO_PYODIDE_DIR`).
   - Batch modeling/analysis proposals emitted via `bio.emit()` pass through `document-policy` validation and commit as **one atomic undoable transaction**—never bypassing solver provenance or undo accounting.
@@ -42,7 +42,7 @@ Every AI tool call passes through a strict client/server boundary:
 - **Lock & Solver Guards**: When a model is locked or a solve is running, the server gateway rejects all mutating AI tool calls.
 - **Engineer-Triggered Engineering Runs**: Solver runs (`struct.run`) and steel/concrete code-check runs remain manual UI/command triggers so AI never runs or invents unchecked calculations autonomously.
 - **Profile-Aware Capabilities**: AI sees only the tools registered by plugins active in the current profile. Asking for finite element solving inside a `cad-only` or `bim` workbench produces an explicit missing-capability message rather than fabricated numbers.
-- **Solver Provenance**: Any quantitative engineering claim must originate from deterministic solvers (`femrs`, design plugins) and remains subject to licensed engineer review.
+- **Solver Provenance**: Any quantitative engineering claim must originate from deterministic engines (`femrs`, design code plugins, and architectural evaluation engines); Python sandbox outputs and scripts remain subject to licensed engineer review.
 
 ## 5. Privacy & API Keys
 

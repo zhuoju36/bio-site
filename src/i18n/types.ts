@@ -9,8 +9,6 @@ export interface FeatureCard {
 
 export interface CapabilityRow {
   area: string
-  status: 'delivered' | 'partial' | 'planned'
-  statusLabel: string
   details: string
 }
 
@@ -50,9 +48,9 @@ export interface Messages {
   }
   nav: {
     suites: string
+    plugins: string
     guide: string
     developers: string
-    roadmap: string
     about: string
     github: string
     menuOpen: string
@@ -151,25 +149,6 @@ export interface Messages {
     overviewLabel: string
     items: SuiteItem[]
   }
-  roadmap: {
-    eyebrow: string
-    title: string
-    subtitle: string
-    deliveredTitle: string
-    upcomingTitle: string
-    principlesTitle: string
-    phases: {
-      id: string
-      title: string
-      status: 'delivered' | 'partial' | 'planned'
-      statusLabel: string
-      summary: string
-    }[]
-    principles: {
-      title: string
-      reject: string
-    }[]
-  }
   about: {
     eyebrow: string
     title: string
@@ -209,5 +188,40 @@ export interface Messages {
     description: string
     backHome: string
     goGuide: string
+  }
+  plugins: {
+    eyebrow: string
+    title: string
+    subtitle: string
+    buildCta: string
+    searchPlaceholder: string
+    searchLabel: string
+    allCategories: string
+    allProfiles: string
+    profileFilterLabel: string
+    countLabel: string
+    emptyTitle: string
+    emptyBody: string
+    resetFilters: string
+    loadingText: string
+    loadErrorTitle: string
+    retryButton: string
+    officialBadge: string
+    communityBadge: string
+    installTitle: string
+    copyInstall: string
+    copiedInstall: string
+    detailsButton: string
+    closeDetails: string
+    compatibleProfilesLabel: string
+    highlightsLabel: string
+    tagsLabel: string
+    authorLabel: string
+    licenseLabel: string
+    repoLabel: string
+    publishTitle: string
+    publishBody: string
+    publishCta: string
+    categories: Record<string, string>
   }
 }

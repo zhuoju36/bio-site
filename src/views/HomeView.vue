@@ -300,7 +300,7 @@ function suiteIcon(id: string) {
             <h2 class="section-title">{{ msg.home.statusTitle }}</h2>
             <p class="section-subtitle">{{ msg.home.statusSubtitle }}</p>
           </div>
-          <RouterLink :to="`/${locale}/roadmap`" class="bio-btn">
+          <RouterLink :to="`/${locale}/suites`" class="bio-btn">
             {{ msg.home.statusLinkText }}
           </RouterLink>
         </div>
@@ -310,17 +310,6 @@ function suiteIcon(id: string) {
             <tbody>
               <tr v-for="row in msg.home.capabilities" :key="row.area">
                 <td class="cap-area">{{ row.area }}</td>
-                <td class="cap-status">
-                  <span
-                    class="bio-badge"
-                    :class="{
-                      'bio-badge--ok': row.status === 'delivered',
-                      'bio-badge--warn': row.status === 'partial',
-                    }"
-                  >
-                    {{ row.statusLabel }}
-                  </span>
-                </td>
                 <td class="cap-details">{{ row.details }}</td>
               </tr>
             </tbody>
@@ -742,11 +731,7 @@ function suiteIcon(id: string) {
 .cap-area {
   font-weight: 600;
   color: var(--bio-text);
-  min-width: 220px;
-}
-
-.cap-status {
-  white-space: nowrap;
+  min-width: 240px;
 }
 
 .cap-details {

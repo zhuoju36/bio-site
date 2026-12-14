@@ -18,13 +18,13 @@ const switchHref = computed(() => switchLocalePath(route.fullPath, otherLocale.v
 
 const navItems = computed(() => [
   { to: `/${props.locale}/suites`, label: msg.value.nav.suites, match: '/suites' },
+  { to: `/${props.locale}/plugins`, label: msg.value.nav.plugins, match: '/plugins' },
   { to: `/${props.locale}/guide/getting-started`, label: msg.value.nav.guide, match: '/guide' },
   {
     to: `/${props.locale}/developers/architecture`,
     label: msg.value.nav.developers,
     match: '/developers',
   },
-  { to: `/${props.locale}/roadmap`, label: msg.value.nav.roadmap, match: '/roadmap' },
   { to: `/${props.locale}/about`, label: msg.value.nav.about, match: '/about' },
 ])
 

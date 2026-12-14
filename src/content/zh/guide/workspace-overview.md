@@ -1,8 +1,8 @@
 ---
 title: 界面与工作台导览
-description: 了解 BiO 三栏工作台布局、统一三维视口与 CommandDock、Ribbon 选项卡、紧凑设置页与插件目录
+description: 了解 BiO 三栏工作台布局、统一三维视口与 CommandDock、Ribbon 选项卡、紧凑设置页与插件管理
 order: 2
-updated: "2026-12-08"
+updated: "2026-12-14"
 ---
 
 # 界面与工作台导览
@@ -11,30 +11,31 @@ BiO 摒弃了传统工程软件杂乱的弹窗堆叠，采用统一的高信息�
 
 ## 整体五区布局
 
-1. **顶部 Ribbon 功能区**：按当前 Profile 装配对应专业页签（例如 `struct` 下的 **文件 / 建模 / 定义 / 荷载 / 分析 / 结果 / 视图 / 工具**，`cad-only` 下的 **绘图 / 管理**，`bim` 下的 **BIM 查看**）。插件按契约向槽位注册命令，禁用命令会通过 `disabledReason` tooltip 明确告知原因与解锁条件。
-2. **左栏（模型树与文件，默认 248px）**：展示工程模型树、楼层/分组、多文件 IFC 链接树（`bim`）与工作区只读文件列表。支持 `F9` 快速折叠。
+1. **顶部 Ribbon 功能区**：按当前 Profile 与已安装扩展插件自动装配页签（例如 `struct` 下的 **文件 / 建模 / 定义 / 荷载 / 分析 / 结果 / 视图 / 钢结构 / 混凝土 / 工具**，`cad-only` 下的 **绘图 / 管理**，`arch-scheme` 下按需挂载 **日照 / 场地 / 指标 / 体块** 页签，`bim` 下的 **BIM 查看**）。所有禁用按钮均通过 `disabledReason` tooltip 明确告知原因与前置条件。
+2. **左栏（模型树与文件，默认 248px）**：展示支持键盘 `Enter`/`Space` 焦点导航与 `Delete` 快捷操作的工程模型树、楼层/分组、多文件 IFC 链接树（`bim`）与工作区只读文件列表。支持 `F9` 快速折叠。
 3. **中列（视口 + CommandDock + 底栏）**：
-   - **统一三维视口（`@building-in-one/bio-viewport`，`main` 分支工作区包，尚未发布至 npm）**：统一的 `three.js` 视口宿主，通过 `SceneProvider` 契约服务于 `struct`、`modeling`、`arch-scheme` 与 `bim`。支持线框/填充/实体截面显示模式、左上角三维坐标轴 Gizmo、左→右窗口框选与右→左交叉框选、Gumball/Osnap，以及 `Delete`/`Backspace` 快捷删除。
-   - **统一命令坞（`@building-in-one/bio-command`，`main` 分支工作区包，尚未发布至 npm）**：纯 TypeScript 命令注册表、解析器、自动补全、历史记录与会话状态机，驱动可停靠命令行（如 `cad-only` 下的二维 CAD 命令）。
+   - **统一三维视口（`@building-in-one/bio-viewport`）**：统一的 `three.js` 视口宿主，通过 `SceneProvider` 契约服务于 `struct`、`modeling`、`arch-scheme` 与 `bim`。支持线框/填充/实体截面显示模式、左上角三维坐标轴 Gizmo、左→右窗口框选与右→左交叉框选、工作平面（CPlane）、Gumball/Osnap 捕捉，以及 `Delete`/`Backspace` 快捷删除。
+   - **统一命令坞（`@building-in-one/bio-command`）**：支持自动补全、历史回溯与多步交互状态机的命令行输入停靠栏，在 `modeling` / `arch-scheme` 中提供 Rhino 风格逐步命令行提示，在 `cad-only` 中提供 AutoCAD 风格命令行引导。
    - **底栏（默认 148px）**：展示 **结果表 / 校验问题 / 消息**（在 `bim` 下可查看碰撞检查结果），支持 `F11` 折叠。
 4. **右栏（堆叠属性/结果面板，默认 312px）**：
    - **属性面板**：采用 **几何 / 物理 / 荷载** 三标签视图，多选时属性取交集、不同值显示「多种」；修改动作经由 Ribbon「指定」命令或受控编辑入口提交，确保一次确认 = 一条命令 = 一步 `Ctrl+Z` 撤销。
    - **结果面板**：仅当唯一选中单个构件或节点时展示其局部内力六分量或对应结点位移/反力。支持 `F10` 折叠右栏。
 5. **底端 AI 条与状态栏**：
-   - **AI 条（38px）**：常驻入口，显示选中数量、`m·kN` 单位制以及 AI 助手与 Python 沙箱面板入口。
-   - **状态栏（26px）**：显示单位制（`单位：m · kN`）、模型锁定状态、求解后端状态与持久任务进度。
+   - **AI 条（38px）**：常驻入口，显示选中数量、当前单位制以及 AI 助手与 Python 沙箱面板入口。
+   - **状态栏（26px）**：显示单位制（可在设置中按 SAP2000 风格切换预设单位组合）、模型锁定状态、求解后端状态与持久任务进度。
 
-## 特色工作台能力（`cad-only` 与 `bim`）
+## 特色工作台能力（`cad-only`、`arch-scheme` 与 `bim`）
 
-- **二维制图（`cad-only`）**：由 `@building-in-one/draft-wasm`（npm 已发布 `0.1.0`，上游 `draft-rs` `main` 分支包含 `0.1.1` 演进；提供 `draft-io` / `draft-geom`）驱动，提供十字光标/拾取框与点击-点击框选、行内图层/块/文字样式/标注样式管理器、真实对齐文字与多行 **MTEXT**，以及面向大体积 DWG 文件的可选 `draft-sidecar` 流式打开。
-- **BIM / IFC 查看（`bim`）**：由 `bio-plugin-ifc`（Node 侧 `web-ifc`）与 `bio-plugin-bim`（`SceneProvider`）配合，支持多文件 IFC 链接、属性集检查与碰撞检查 MVP，严格遵循「IFC 作为只读交换视图，不做可编辑真相源」。
+- **二维制图（`cad-only`）**：由 `@building-in-one/draft-wasm` 驱动，提供十字光标/拾取框与点击-点击框选、AutoCAD 风格逐步命令行输入与 `@dx,dy`/极坐标输入、行内图层/块/文字样式/标注样式管理器、真实对齐文字与多行 **MTEXT**，以及面向大体积 DWG 文件的可选 `draft-sidecar` 流式打开。
+- **建筑方案与扩展插件（`arch-scheme`）**：以三维体块与表皮造型为核心，可按需叠加 **日照分析（GB 50180）**、**场地规划**、**经济技术指标** 与 **建筑体块切片** 插件，形成从用地退距、控高包络到日照仿真和容积率比选的前期方案闭环。
+- **BIM / IFC 查看（`bim`）**：支持多文件 IFC 链接挂载、坐标对齐变换、空间模型树与属性集检查，以及跨链接构件碰撞/净距检查，严格遵循「IFC 作为只读交换视图，不做可编辑真相源」。
 
 ## 紧凑设置、插件目录与在线自更新
 
-打开 **设置** 对话框可集中配置界面显示、大模型 API、Python 沙箱运行时（`Pyodide 0.27.5`）及插件生命周期：
+打开 **设置** 对话框可集中配置显示样式、结果显示单位制、大模型 API、Python 沙箱运行时（`Pyodide 0.27.5`）及插件生命周期：
 
 - **插件管理**：查看当前 Profile 下插件名称、ID、可信级别与 `requires` 依赖；禁用前置依赖时会弹出确认并级联禁用，禁用集合按 Profile ID 独立持久化。
-- **插件目录与外部插件**：在设置页浏览与检索插件目录，或通过 `bio plugin` CLI（`list` / `install` / `update` / `remove`，已在 `main` 分支实现）管理 `~/.bio/plugins` 中的外部插件包。
+- **插件目录与外部插件**：在设置页浏览与检索官方插件目录，或通过 `bio plugin` CLI（`list` / `install` / `update` / `remove`）管理 `~/.bio/plugins` 中的扩展与第三方插件。
 - **在线自更新**：通过 `@building-in-one/bio-updater` 执行版本检查、在线更新与快照回滚。
 
 > [!TIP]

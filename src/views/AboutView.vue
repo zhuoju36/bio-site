@@ -22,39 +22,39 @@ const coreRepos = computed(() => [
     name: 'zhuoju36/bio',
     desc:
       props.locale === 'zh'
-        ? 'BiO 平台主仓库（v0.1.1 · 48 个核心包 + @building-in-one/bio-server、5 套工作台 Profile、270+2 AI 工具）'
-        : 'Main BiO platform monorepo (v0.1.1 · 48 packages + @building-in-one/bio-server, 5 profiles, 270+2 AI tools)',
+        ? 'BiO 平台主仓库（组合式多专业工作台架构、统一三维视口、五大基础套件、建筑扩展包与 AI 协作者）'
+        : 'Main BiO platform repository (composable multi-discipline architecture, unified 3D viewport, five base suites, architectural add-ons, and AI copilot)',
     url: 'https://github.com/zhuoju36/bio',
   },
   {
     name: 'zhuoju36/geom-rs',
     desc:
       props.locale === 'zh'
-        ? '净室 Rust NURBS/B-Rep/网格几何内核（v0.1.0 · 6 个已实现 + 3 个壳 crate、1,097 项测试、198/200 算例通过）'
-        : 'Clean-room Rust NURBS/B-Rep/Mesh kernel (v0.1.0 · 6 implemented + 3 shell crates, 1,097 tests, 198/200 corpus)',
+        ? '净室 Rust NURBS / B-Rep / 网格几何内核（面向多 format/sidecar 几何算子与曲面求交）'
+        : 'Clean-room Rust NURBS / B-Rep / Mesh geometry kernel for curve, surface, and solid operators',
     url: 'https://github.com/zhuoju36/geom-rs',
   },
   {
     name: 'zhuoju36/fem-rs',
     desc:
       props.locale === 'zh'
-        ? 'Rust 结构有限元求解内核（v0.1.1 · @building-in-one/fem-wasm 与多线程 femrs --sidecar，674 项测试通过）'
-        : 'Deterministic Rust FEA kernel (v0.1.1 · @building-in-one/fem-wasm & multi-threaded femrs --sidecar, 674 passing tests)',
+        ? '确定性 Rust 结构有限元求解内核（同时提供 WASM 与原生多线程 Sidecar 双后端）'
+        : 'Deterministic Rust finite element solver kernel (WASM and multi-threaded native sidecar backends)',
     url: 'https://github.com/zhuoju36/fem-rs',
   },
   {
     name: 'zhuoju36/draft-rs',
     desc:
       props.locale === 'zh'
-        ? 'Rust 二维 DXF/DWG I/O 与平面几何内核（v0.1.1 · @building-in-one/draft-wasm，66 项测试、89.5% 覆盖率）'
-        : 'Rust 2D DXF/DWG I/O & planar geometry kernel (v0.1.1 · @building-in-one/draft-wasm, 66 tests, 89.5% coverage)',
+        ? 'Rust 二维 DXF / DWG I/O 与平面几何内核（驱动二维制图工作台与平面几何处理）'
+        : 'Rust 2D DXF / DWG I/O and planar geometry kernel powering the 2D drafting workbench',
     url: 'https://github.com/zhuoju36/draft-rs',
   },
   {
     name: '@building-in-one/*',
     desc:
       props.locale === 'zh'
-        ? 'BiO 官方 npm 公开包作用域（含 @building-in-one/bio 免安装 CLI、WASM 内核与官方插件包）'
+        ? 'BiO 官方 npm 公开包作用域（含 @building-in-one/bio CLI、WASM 内核与官方插件包）'
         : 'Official public npm scope for BiO (@building-in-one/bio CLI, WASM kernels, and official plugins)',
     url: 'https://www.npmjs.com/org/building-in-one',
   },
