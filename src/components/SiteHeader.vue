@@ -42,12 +42,30 @@ function handleSwitchLang(): void {
   <header class="site-header">
     <div class="bio-container header-inner">
       <RouterLink :to="`/${locale}/`" class="brand" @click="ui.closeDrawers()">
-        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <rect width="32" height="32" rx="6" fill="#10151c" />
-          <rect x="1.5" y="1.5" width="29" height="29" rx="5" stroke="#26313d" stroke-width="1.5" />
-          <path d="M8 9h7.5a4 4 0 0 1 0 8H8V9Z" stroke="#4cc2ff" stroke-width="2.2" stroke-linejoin="round" />
-          <path d="M8 17h8.5a4 4 0 0 1 0 8H8v-8Z" stroke="#d8e2ec" stroke-width="2.2" stroke-linejoin="round" />
-          <circle cx="24" cy="9" r="2.2" fill="#4cc2ff" />
+        <svg class="brand-mark" viewBox="-38 -38 76 76" fill="none" aria-hidden="true">
+          <path
+            d="M 3.03 -28.84 A 29 29 0 0 1 28.37 6.03 L 13.47 0.94"
+            stroke="var(--bio-accent)"
+            stroke-width="9.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M 3.03 -28.84 A 29 29 0 0 1 28.37 6.03 L 13.47 0.94"
+            transform="rotate(120)"
+            stroke="var(--bio-text)"
+            stroke-width="9.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M 3.03 -28.84 A 29 29 0 0 1 28.37 6.03 L 13.47 0.94"
+            transform="rotate(240)"
+            stroke="var(--bio-text)"
+            stroke-width="9.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
         </svg>
         <span class="brand-name">BiO</span>
         <span class="brand-tag">Building in One</span>
