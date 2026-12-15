@@ -92,7 +92,7 @@ export const en: Messages = {
     suitesMoreLink: 'Explore all 5 base suites →',
     suitesCardAction: 'View features →',
     tracksEyebrow: 'Choose Your Path',
-    tracksTitle: 'Documentation built for both engineers and plugin authors',
+    tracksTitle: 'Use it right out of the box, or customize freely on demand',
     userTrack: {
       badge: 'For End Users',
       title: 'Start running architecture, CAD, FEA & BIM workflows locally',

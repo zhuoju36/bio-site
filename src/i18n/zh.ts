@@ -92,7 +92,7 @@ export const zh: Messages = {
     suitesMoreLink: '浏览全部 5 个基础套件 →',
     suitesCardAction: '查看功能特点 →',
     tracksEyebrow: '双轨入口',
-    tracksTitle: '既给工程师提供上手手册，也为插件作者铺平道路',
+    tracksTitle: '既可直接上手使用，也可自由按需定制',
     userTrack: {
       badge: '最终用户 · 使用手册',
       title: '在本地跑通建筑方案、CAD、结构分析与 BIM 协同',

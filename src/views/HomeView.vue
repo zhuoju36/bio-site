@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import {
   ArrowRight,
@@ -33,34 +33,11 @@ usePageHead({
   jsonLd: () => buildSiteJsonLd(props.locale, msg.value.meta.defaultDescription),
 })
 
-type ShotId = 'struct' | 'members' | 'cad' | 'plugins'
-
-const activeShot = ref<ShotId>('struct')
-
-const shots = computed<Record<ShotId, { label: string; src: string; profile: string }>>(() => ({
-  struct: {
-    label: msg.value.home.shotTabs.struct,
-    src: '/images/shell-portal-frame.png',
-    profile: 'BIO_PROFILE=struct',
-  },
-  members: {
-    label: msg.value.home.shotTabs.members,
-    src: '/images/shell-members.png',
-    profile: 'BIO_PROFILE=struct',
-  },
-  cad: {
-    label: msg.value.home.shotTabs.cad,
-    src: '/images/draft-extract.png',
-    profile: 'BIO_PROFILE=cad-only',
-  },
-  plugins: {
-    label: msg.value.home.shotTabs.plugins,
-    src: '/images/settings-plugin.png',
-    profile: 'Settings → Plugin Management',
-  },
+const currentShot = computed(() => ({
+  label: msg.value.home.shotTabs.struct,
+  src: '/images/shell-portal-frame.png',
+  profile: 'BIO_PROFILE=struct',
 }))
-
-const currentShot = computed(() => shots.value[activeShot.value])
 
 const sdkSnippet = `import { Service } from '@building-in-one/bio-sdk'
 import type { ChangePayload, PluginContext } from '@building-in-one/bio-sdk'
@@ -124,20 +101,6 @@ function suiteIcon(id: string) {
         </div>
 
         <div class="hero-media">
-          <div class="shot-tabs" role="tablist">
-            <button
-              v-for="(shot, key) in shots"
-              :key="key"
-              type="button"
-              role="tab"
-              :aria-selected="activeShot === key"
-              class="shot-tab"
-              :class="{ 'is-active': activeShot === key }"
-              @click="activeShot = key"
-            >
-              {{ shot.label }}
-            </button>
-          </div>
           <div class="shot-frame">
             <div class="shot-chrome">
               <span class="shot-dots"><i /><i /><i /></span>
@@ -219,16 +182,6 @@ function suiteIcon(id: string) {
                   <h3 class="card-title">{{ suite.name }}</h3>
                 </div>
               </div>
-              <span
-                class="bio-badge"
-                :class="{
-                  'bio-badge--ok': suite.badgeTone === 'ok',
-                  'bio-badge--accent': suite.badgeTone === 'accent',
-                  'bio-badge--warn': suite.badgeTone === 'warn',
-                }"
-              >
-                {{ suite.badge }}
-              </span>
             </div>
 
             <p class="card-desc">{{ suite.tagline }}</p>
@@ -292,33 +245,6 @@ function suiteIcon(id: string) {
         </div>
       </div>
     </section>
-
-    <!-- Transparent Capability Status -->
-    <section class="page-section section-alt">
-      <div class="bio-container">
-        <div class="status-head">
-          <div>
-            <div class="section-eyebrow">{{ msg.home.statusEyebrow }}</div>
-            <h2 class="section-title">{{ msg.home.statusTitle }}</h2>
-            <p class="section-subtitle">{{ msg.home.statusSubtitle }}</p>
-          </div>
-          <RouterLink :to="`/${locale}/suites`" class="bio-btn">
-            {{ msg.home.statusLinkText }}
-          </RouterLink>
-        </div>
-
-        <div class="cap-table-wrap">
-          <table class="cap-table">
-            <tbody>
-              <tr v-for="row in msg.home.capabilities" :key="row.area">
-                <td class="cap-area">{{ row.area }}</td>
-                <td class="cap-details">{{ row.details }}</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
   </SiteLayout>
 </template>
 
@@ -374,31 +300,6 @@ function suiteIcon(id: string) {
 
 .hero-media {
   min-width: 0;
-}
-
-.shot-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 10px;
-}
-
-.shot-tab {
-  padding: 5px 10px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--bio-line);
-  background-color: var(--bio-panel);
-  color: var(--bio-text-dim);
-  font-size: var(--text-xs);
-  font-weight: 600;
-  cursor: pointer;
-  transition: border-color var(--dur-fast) ease-out, color var(--dur-fast) ease-out;
-}
-
-.shot-tab.is-active {
-  border-color: var(--bio-accent);
-  background-color: var(--bio-accent-dim);
-  color: var(--bio-accent);
 }
 
 .shot-frame {
@@ -705,39 +606,6 @@ function suiteIcon(id: string) {
 
 .status-head .section-subtitle {
   margin-bottom: 0;
-}
-
-.cap-table-wrap {
-  border: 1px solid var(--bio-line);
-  border-radius: var(--radius-lg);
-  overflow-x: auto;
-  background-color: var(--bio-panel);
-}
-
-.cap-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: var(--text-sm);
-}
-
-.cap-table td {
-  padding: 14px 16px;
-  border-bottom: 1px solid var(--bio-line);
-  vertical-align: top;
-}
-
-.cap-table tr:last-child td {
-  border-bottom: none;
-}
-
-.cap-area {
-  font-weight: 600;
-  color: var(--bio-text);
-  min-width: 240px;
-}
-
-.cap-details {
-  color: var(--bio-text-dim);
 }
 
 @media (max-width: 1024px) {
