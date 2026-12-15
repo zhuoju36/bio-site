@@ -214,6 +214,12 @@ export interface Messages {
     detailsButton: string
     closeDetails: string
     compatibleProfilesLabel: string
+    requiresSuiteLabel: string
+    anySuiteLabel: string
+    dependencyNotice: string
+    universalNotice: string
+    suiteRoleSectionLabel: string
+    recommendedLabel: string
     highlightsLabel: string
     tagsLabel: string
     authorLabel: string
@@ -222,6 +228,8 @@ export interface Messages {
     publishTitle: string
     publishBody: string
     publishCta: string
+    suiteRoleLabels: Record<'builtin' | 'addon' | 'universal', string>
+    suiteNames: Record<string, string>
     categories: Record<string, string>
   }
 }

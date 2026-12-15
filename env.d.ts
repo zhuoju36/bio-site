@@ -20,6 +20,9 @@ declare module 'virtual:bio-plugins' {
     descriptionEn?: string
     category: string
     profiles?: string[]
+    suiteRole?: 'builtin' | 'addon' | 'universal'
+    requiredSuites?: string[]
+    recommendedPlugins?: string[]
     trustLevel?: string
     tags?: string[]
     highlights?: string[]

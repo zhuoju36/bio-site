@@ -405,7 +405,14 @@ export const en: Messages = {
     copiedInstall: 'Copied',
     detailsButton: 'Details',
     closeDetails: 'Close details',
-    compatibleProfilesLabel: 'Compatible Workbench Profiles',
+    compatibleProfilesLabel: 'Required Base Suites',
+    requiresSuiteLabel: 'Requires:',
+    anySuiteLabel: 'Any base suite',
+    dependencyNotice:
+      'Requires the base suite(s) above. Under other discipline suites alone (e.g. modeling or arch-scheme), required upstream workbench services will be unavailable.',
+    universalNotice: 'No specific discipline suite required; works alongside any installed base suite.',
+    suiteRoleSectionLabel: 'Packaging',
+    recommendedLabel: 'Recommended Companions',
     highlightsLabel: 'Key Capabilities',
     tagsLabel: 'Tags',
     authorLabel: 'Maintainer',
@@ -415,6 +422,18 @@ export const en: Messages = {
     publishBody:
       'Build on top of @building-in-one/bio-sdk, publish an ESM package to npm, and submit a pull request on GitHub to list your plugin in the open registry.',
     publishCta: 'Read Developer Quickstart →',
+    suiteRoleLabels: {
+      builtin: 'Built-in',
+      addon: 'Add-on',
+      universal: 'Universal',
+    },
+    suiteNames: {
+      modeling: '3D Modeling Suite',
+      'arch-scheme': 'Arch Scheme Suite',
+      struct: 'Structural Suite',
+      'cad-only': '2D Drafting Suite',
+      bim: 'BIM View Suite',
+    },
     categories: {
       struct: 'Structural FEA',
       design: 'Code Design',

@@ -397,7 +397,14 @@ export const zh: Messages = {
     copiedInstall: '已复制',
     detailsButton: '查看详情',
     closeDetails: '关闭详情',
-    compatibleProfilesLabel: '适用工作台 Profile',
+    compatibleProfilesLabel: '前置基础套件要求',
+    requiresSuiteLabel: '依赖基础套件：',
+    anySuiteLabel: '任意基础套件通用',
+    dependencyNotice:
+      '需先安装并启用上述基础套件，仅安装其他专业套件（如三维建模或建筑方案）时缺少对应上游服务，无法独立运行。',
+    universalNotice: '不依赖特定专业基础套件，可在任意已安装的工作台中按需启用。',
+    suiteRoleSectionLabel: '集成方式',
+    recommendedLabel: '推荐搭配插件',
     highlightsLabel: '核心能力',
     tagsLabel: '能力标签',
     authorLabel: '维护者',
@@ -407,6 +414,18 @@ export const zh: Messages = {
     publishBody:
       '基于零层契约包 @building-in-one/bio-sdk 构建插件并发布至 npm 后，即可在 GitHub 提交插件清单加入开放目录。',
     publishCta: '阅读插件开发入门 →',
+    suiteRoleLabels: {
+      builtin: '套件内置',
+      addon: '按需扩展',
+      universal: '跨套件通用',
+    },
+    suiteNames: {
+      modeling: '三维建模套件',
+      'arch-scheme': '建筑方案套件',
+      struct: '结构设计套件',
+      'cad-only': '二维绘图套件',
+      bim: 'BIM 查看套件',
+    },
     categories: {
       struct: '结构工程',
       design: '规范验算',

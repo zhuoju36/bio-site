@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-14T00:00:00Z",
+  "updatedAt": "2026-12-15T00:00:00Z",
   "plugins": [
     {
       "id": "bio-plugin-ai",
@@ -11,6 +11,8 @@
       "descriptionEn": "Conversational AI copilot for AEC workflows with 305 registered tools across 20 topics, KV-Cache freezing, /compact, /plan, and turn-level undo.",
       "category": "ai",
       "profiles": ["modeling", "arch-scheme", "struct", "cad-only", "bim"],
+      "suiteRole": "builtin",
+      "requiredSuites": [],
       "trustLevel": "official",
       "tags": ["ai", "copilot", "tools", "kv-cache"],
       "highlights": [
@@ -38,6 +40,8 @@
       "descriptionEn": "Isolated Pyodide 0.27.5 WASM runtime with SHA-256 verified SSE download, read-only analysis (python.run_analysis), and atomic-undo batch ops via bio.emit() (python.run_batch_ops).",
       "category": "ai",
       "profiles": ["modeling", "arch-scheme", "struct", "cad-only"],
+      "suiteRole": "universal",
+      "requiredSuites": [],
       "trustLevel": "official",
       "tags": ["python", "pyodide", "wasm", "scripting", "ai"],
       "highlights": [
@@ -65,6 +69,8 @@
       "descriptionEn": "2D CAD drafting powered by @building-in-one/draft-wasm (draft-rs) with AutoCAD-style guided command prompts, DXF/DWG (including DWG sidecar), MTEXT, and block/style managers.",
       "category": "cad",
       "profiles": ["cad-only"],
+      "suiteRole": "builtin",
+      "requiredSuites": ["cad-only"],
       "trustLevel": "official",
       "tags": ["cad", "2d", "dxf", "dwg", "drafting"],
       "highlights": [
@@ -92,6 +98,8 @@
       "descriptionEn": "3D modeling plugin with unified viewport and OCCT (WASM/optional native sidecar), featuring Rhino-style command prompts, workplanes, 3D measure & dimensions, typed curves, NURBS/B-Rep, blocks/groups/fields, and glTF/.3dm/STEP exchange.",
       "category": "cad",
       "profiles": ["modeling", "arch-scheme"],
+      "suiteRole": "builtin",
+      "requiredSuites": ["modeling", "arch-scheme"],
       "trustLevel": "official",
       "tags": ["cad", "3d", "nurbs", "brep", "occt", "3dm"],
       "highlights": [
@@ -119,6 +127,9 @@
       "descriptionEn": "GB 50180-2018 sunlight duration analysis plugin for architectural schemes using 3D mesh BVH shadow rays, solar contours, and Markdown / CSV report export.",
       "category": "arch",
       "profiles": ["arch-scheme"],
+      "suiteRole": "addon",
+      "requiredSuites": ["arch-scheme"],
+      "recommendedPlugins": ["@building-in-one/bio-plugin-site", "@building-in-one/bio-plugin-arch-mass"],
       "trustLevel": "official",
       "tags": ["arch", "sunlight", "gb50180", "solar", "analysis"],
       "highlights": [
@@ -146,6 +157,9 @@
       "descriptionEn": "Site planning plugin for architectural schemes managing location latitude/longitude, true north, boundary setbacks, height envelopes, and terrain context.",
       "category": "arch",
       "profiles": ["arch-scheme"],
+      "suiteRole": "addon",
+      "requiredSuites": ["arch-scheme"],
+      "recommendedPlugins": ["@building-in-one/bio-plugin-sunlight", "@building-in-one/bio-plugin-metrics"],
       "trustLevel": "official",
       "tags": ["arch", "site", "setback", "envelope"],
       "highlights": [
@@ -173,6 +187,9 @@
       "descriptionEn": "Real-time architectural metrics and scheme comparison plugin computing gross floor area, FAR, coverage, height checks, and design snapshots.",
       "category": "arch",
       "profiles": ["arch-scheme"],
+      "suiteRole": "addon",
+      "requiredSuites": ["arch-scheme"],
+      "recommendedPlugins": ["@building-in-one/bio-plugin-arch-mass", "@building-in-one/bio-plugin-site"],
       "trustLevel": "official",
       "tags": ["arch", "metrics", "far", "gfa", "density"],
       "highlights": [
@@ -200,6 +217,9 @@
       "descriptionEn": "Architectural massing plugin for building program metadata, storey schedules, grids, and horizontal mesh slicing for per-floor area and shape factor.",
       "category": "arch",
       "profiles": ["arch-scheme"],
+      "suiteRole": "addon",
+      "requiredSuites": ["arch-scheme"],
+      "recommendedPlugins": ["@building-in-one/bio-plugin-metrics", "@building-in-one/bio-plugin-sunlight"],
       "trustLevel": "official",
       "tags": ["arch", "massing", "storey", "slicing"],
       "highlights": [
@@ -227,6 +247,9 @@
       "descriptionEn": "Structural modeling & 3D viewport plugin supporting persistent joints/supports, SRC/CFST composite sections, dual-alpha thermal, cables/membranes, and load combinations.",
       "category": "struct",
       "profiles": ["struct"],
+      "suiteRole": "builtin",
+      "requiredSuites": ["struct"],
+      "recommendedPlugins": ["@building-in-one/bio-plugin-struct-workbench"],
       "trustLevel": "official",
       "tags": ["struct", "fem", "modeling"],
       "highlights": [
@@ -254,6 +277,9 @@
       "descriptionEn": "FEM derivation and fem-rs orchestration (WASM + native femrs --sidecar NDJSON with transparent fallback), staged construction, shell/membrane initial strain, and result caching.",
       "category": "struct",
       "profiles": ["struct"],
+      "suiteRole": "builtin",
+      "requiredSuites": ["struct"],
+      "recommendedPlugins": ["@building-in-one/bio-plugin-struct"],
       "trustLevel": "official",
       "tags": ["struct", "solver", "fem-rs", "workbench"],
       "highlights": [
@@ -281,6 +307,9 @@
       "descriptionEn": "Storey grouping types and floor-level performance metrics for multistory building structures.",
       "category": "struct",
       "profiles": ["struct"],
+      "suiteRole": "builtin",
+      "requiredSuites": ["struct"],
+      "recommendedPlugins": ["@building-in-one/bio-plugin-struct-workbench", "@building-in-one/bio-plugin-norm-cn"],
       "trustLevel": "official",
       "tags": ["struct", "multistory", "storey", "drift"],
       "highlights": [
@@ -306,6 +335,9 @@
       "descriptionEn": "Steel member design checks per GB 50017-2017 / JGJ 99 with design groups, overrides, and unified 0–1 D/C design clouds.",
       "category": "design",
       "profiles": ["struct"],
+      "suiteRole": "builtin",
+      "requiredSuites": ["struct"],
+      "recommendedPlugins": ["@building-in-one/bio-plugin-struct-workbench", "@building-in-one/bio-plugin-library-cn"],
       "trustLevel": "official",
       "tags": ["steel", "gb50017", "design", "code-check"],
       "highlights": [
@@ -333,6 +365,9 @@
       "descriptionEn": "Reinforced concrete and seismic design per GB 50010 / GB 55008 / GB/T 50011 / JGJ 3 with design groups, overrides, and unified 0–1 D/C clouds.",
       "category": "design",
       "profiles": ["struct"],
+      "suiteRole": "builtin",
+      "requiredSuites": ["struct"],
+      "recommendedPlugins": ["@building-in-one/bio-plugin-struct-workbench", "@building-in-one/bio-plugin-library-cn"],
       "trustLevel": "official",
       "tags": ["concrete", "gb50010", "seismic", "design", "code-check"],
       "highlights": [
@@ -360,6 +395,9 @@
       "descriptionEn": "GB 50011-2010 inter-story drift limits and plastic hinge capacity checks.",
       "category": "design",
       "profiles": ["struct"],
+      "suiteRole": "addon",
+      "requiredSuites": ["struct"],
+      "recommendedPlugins": ["@building-in-one/bio-plugin-struct-workbench", "@building-in-one/bio-plugin-struct-multistory"],
       "trustLevel": "official",
       "tags": ["seismic", "gb50011", "norm"],
       "highlights": [
@@ -385,6 +423,9 @@
       "descriptionEn": "Built-in Chinese steel, concrete materials, and standard rolled section profiles.",
       "category": "library",
       "profiles": ["struct"],
+      "suiteRole": "addon",
+      "requiredSuites": ["struct"],
+      "recommendedPlugins": ["@building-in-one/bio-plugin-struct", "@building-in-one/bio-plugin-steel-design"],
       "trustLevel": "official",
       "tags": ["library", "materials", "sections", "gb"],
       "highlights": [
@@ -410,6 +451,8 @@
       "descriptionEn": "Read-only workspace directory tree and project file explorer panel.",
       "category": "utility",
       "profiles": ["modeling", "arch-scheme", "struct", "cad-only", "bim"],
+      "suiteRole": "builtin",
+      "requiredSuites": [],
       "trustLevel": "official",
       "tags": ["files", "workspace", "explorer"],
       "highlights": [
@@ -435,6 +478,9 @@
       "descriptionEn": "Read-only BIM client plugin providing spatial model tree, property panel, unified 3D viewport (SceneProvider), and multi-file IFC link & clash inspection.",
       "category": "bim",
       "profiles": ["bim"],
+      "suiteRole": "builtin",
+      "requiredSuites": ["bim"],
+      "recommendedPlugins": ["@building-in-one/bio-plugin-ifc"],
       "trustLevel": "official",
       "tags": ["bim", "ifc", "viewer", "clash", "3d"],
       "highlights": [
@@ -460,6 +506,9 @@
       "descriptionEn": "Host IFC plugin providing /api/ifc/* session routes (via web-ifc), multi-file link registry, and cross-link clash/clearance detection.",
       "category": "bim",
       "profiles": ["bim"],
+      "suiteRole": "builtin",
+      "requiredSuites": ["bim"],
+      "recommendedPlugins": ["@building-in-one/bio-plugin-bim"],
       "trustLevel": "official",
       "tags": ["ifc", "bim", "web-ifc", "clash", "coordination"],
       "highlights": [

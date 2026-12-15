@@ -76,6 +76,23 @@ function categoryLabel(category: string): string {
   return msg.value.plugins.categories[category] ?? category
 }
 
+function suiteRoleLabel(entry: PluginCatalogEntry): string {
+  const role = entry.suiteRole ?? 'addon'
+  return msg.value.plugins.suiteRoleLabels[role] ?? role
+}
+
+function suiteName(suiteId: string): string {
+  return msg.value.plugins.suiteNames[suiteId] ?? `--profile ${suiteId}`
+}
+
+function requiredSuitesOf(entry: PluginCatalogEntry): string[] {
+  return entry.requiredSuites ?? []
+}
+
+function findByPackageName(packageName: string): PluginCatalogEntry | undefined {
+  return plugins.value.find((p) => p.packageName === packageName)
+}
+
 function installCommand(entry: PluginCatalogEntry): string {
   return `bio plugin install ${entry.packageName}`
 }
@@ -109,6 +126,9 @@ const filteredPlugins = computed(() => {
       entry.description,
       entry.descriptionEn ?? '',
       entry.author ?? '',
+      suiteRoleLabel(entry),
+      ...requiredSuitesOf(entry),
+      ...requiredSuitesOf(entry).map(suiteName),
       ...(entry.tags ?? []),
     ]
       .join(' ')
@@ -300,7 +320,15 @@ onBeforeUnmount(() => {
         <article v-for="entry in filteredPlugins" :key="entry.id" class="plugin-card">
           <div class="card-head">
             <div class="card-badges">
-              <span class="cat-badge">{{ categoryLabel(entry.category) }}</span>
+              <div class="card-badge-group">
+                <span class="cat-badge">{{ categoryLabel(entry.category) }}</span>
+                <span
+                  class="role-badge"
+                  :class="`role-badge--${entry.suiteRole ?? 'addon'}`"
+                >
+                  {{ suiteRoleLabel(entry) }}
+                </span>
+              </div>
               <span
                 class="bio-badge"
                 :class="entry.official ? 'bio-badge--ok' : 'bio-badge--accent'"
@@ -316,10 +344,20 @@ onBeforeUnmount(() => {
           <p class="card-desc">{{ pluginDescription(entry) }}</p>
 
           <div class="card-meta">
-            <div v-if="(entry.profiles ?? []).length > 0" class="profile-chips">
+            <div class="suite-req-row">
               <Layers :size="13" class="meta-icon" aria-hidden="true" />
-              <span v-for="prof in entry.profiles" :key="prof" class="profile-chip">
-                {{ prof }}
+              <span class="req-label">{{ msg.plugins.requiresSuiteLabel }}</span>
+              <template v-if="requiredSuitesOf(entry).length > 0">
+                <span
+                  v-for="suiteId in requiredSuitesOf(entry)"
+                  :key="suiteId"
+                  class="suite-chip"
+                >
+                  {{ suiteName(suiteId) }}
+                </span>
+              </template>
+              <span v-else class="suite-chip suite-chip--universal">
+                {{ msg.plugins.anySuiteLabel }}
               </span>
             </div>
             <div v-if="(entry.tags ?? []).length > 0" class="tag-chips">
@@ -373,7 +411,15 @@ onBeforeUnmount(() => {
         <div class="drawer-head">
           <div>
             <div class="card-badges">
-              <span class="cat-badge">{{ categoryLabel(activePlugin.category) }}</span>
+              <div class="card-badge-group">
+                <span class="cat-badge">{{ categoryLabel(activePlugin.category) }}</span>
+                <span
+                  class="role-badge"
+                  :class="`role-badge--${activePlugin.suiteRole ?? 'addon'}`"
+                >
+                  {{ suiteRoleLabel(activePlugin) }}
+                </span>
+              </div>
               <span
                 class="bio-badge"
                 :class="activePlugin.official ? 'bio-badge--ok' : 'bio-badge--accent'"
@@ -430,12 +476,50 @@ onBeforeUnmount(() => {
             </ul>
           </div>
 
-          <div v-if="(activePlugin.profiles ?? []).length > 0" class="drawer-block">
+          <div class="drawer-block">
             <h3>{{ msg.plugins.compatibleProfilesLabel }}</h3>
-            <div class="profile-chips">
-              <span v-for="prof in activePlugin.profiles" :key="prof" class="profile-chip">
-                --profile {{ prof }}
+            <p class="dependency-notice">
+              {{
+                requiredSuitesOf(activePlugin).length > 0
+                  ? msg.plugins.dependencyNotice
+                  : msg.plugins.universalNotice
+              }}
+            </p>
+            <div v-if="requiredSuitesOf(activePlugin).length > 0" class="profile-chips">
+              <span
+                v-for="suiteId in requiredSuitesOf(activePlugin)"
+                :key="suiteId"
+                class="suite-chip suite-chip--lg"
+              >
+                <span>{{ suiteName(suiteId) }}</span>
+                <code>--profile {{ suiteId }}</code>
               </span>
+            </div>
+            <div v-else class="profile-chips">
+              <span class="suite-chip suite-chip--universal suite-chip--lg">
+                {{ msg.plugins.anySuiteLabel }}
+              </span>
+            </div>
+          </div>
+
+          <div
+            v-if="(activePlugin.recommendedPlugins ?? []).length > 0"
+            class="drawer-block"
+          >
+            <h3>{{ msg.plugins.recommendedLabel }}</h3>
+            <div class="profile-chips">
+              <template v-for="pkg in activePlugin.recommendedPlugins" :key="pkg">
+                <button
+                  v-if="findByPackageName(pkg)"
+                  type="button"
+                  class="recommended-btn"
+                  @click="openDetails(findByPackageName(pkg)!.id)"
+                >
+                  <Package :size="12" aria-hidden="true" />
+                  <span>{{ pluginName(findByPackageName(pkg)!) }}</span>
+                </button>
+                <span v-else class="profile-chip">{{ pkg }}</span>
+              </template>
             </div>
           </div>
 
@@ -449,6 +533,10 @@ onBeforeUnmount(() => {
           </div>
 
           <dl class="detail-meta-grid">
+            <div>
+              <dt>{{ msg.plugins.suiteRoleSectionLabel }}</dt>
+              <dd>{{ suiteRoleLabel(activePlugin) }}</dd>
+            </div>
             <div v-if="activePlugin.author">
               <dt>{{ msg.plugins.authorLabel }}</dt>
               <dd>{{ activePlugin.author }}</dd>
@@ -691,6 +779,43 @@ onBeforeUnmount(() => {
   margin-bottom: 8px;
 }
 
+.card-badge-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.role-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-weight: 500;
+  border: 1px solid var(--bio-line);
+  background-color: var(--bio-surface);
+  color: var(--bio-text-dim);
+}
+
+.role-badge--builtin {
+  color: var(--bio-text-dim);
+  border-color: var(--bio-line);
+  background-color: var(--bio-surface);
+}
+
+.role-badge--addon {
+  color: var(--bio-warn);
+  border-color: var(--bio-warn);
+  background-color: var(--bio-warn-bg);
+}
+
+.role-badge--universal {
+  color: var(--bio-ok);
+  border-color: var(--bio-ok);
+  background-color: var(--bio-ok-bg);
+}
+
 .cat-badge {
   font-size: var(--text-xs);
   font-weight: 600;
@@ -734,6 +859,47 @@ onBeforeUnmount(() => {
 
 .meta-icon {
   color: var(--bio-muted);
+}
+
+.suite-req-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.req-label {
+  font-size: var(--text-xs);
+  color: var(--bio-muted);
+}
+
+.suite-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bio-accent-dim);
+  border: 1px solid var(--bio-accent-border);
+  font-size: var(--text-xs);
+  color: var(--bio-accent);
+  font-weight: 500;
+}
+
+.suite-chip code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--bio-text-dim);
+}
+
+.suite-chip--lg {
+  padding: 4px 10px;
+}
+
+.suite-chip--universal {
+  background-color: var(--bio-ok-bg);
+  border-color: var(--bio-ok);
+  color: var(--bio-ok);
 }
 
 .profile-chip {
@@ -918,6 +1084,32 @@ onBeforeUnmount(() => {
   font-size: var(--text-sm);
   font-weight: 600;
   color: var(--bio-text);
+}
+
+.dependency-notice {
+  margin: 0 0 10px;
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  color: var(--bio-text-dim);
+}
+
+.recommended-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--bio-line);
+  background-color: var(--bio-surface);
+  color: var(--bio-text);
+  font-size: var(--text-xs);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.recommended-btn:hover {
+  border-color: var(--bio-accent);
+  color: var(--bio-accent);
 }
 
 .highlights-list {
