@@ -36,7 +36,6 @@ export const en: Messages = {
     ctaUserGuide: 'User Guide',
     ctaDevDocs: 'Developer Docs',
     ctaGithub: 'GitHub',
-    shotCaptionPrefix: 'Live capture · bio-demo-web',
     shotTabs: {
       struct: '3D Structural Workbench',
       members: 'Deformed Shape & Results',

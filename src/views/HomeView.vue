@@ -37,7 +37,6 @@ usePageHead({
 const currentShot = computed(() => ({
   label: msg.value.home.shotTabs.struct,
   src: '/images/shell-portal-frame.png',
-  profile: 'BIO_PROFILE=struct',
 }))
 
 const sdkSnippet = `import { Service } from '@building-in-one/bio-sdk'
@@ -109,9 +108,6 @@ function suiteIcon(id: string) {
           <div class="shot-frame">
             <div class="shot-chrome">
               <span class="shot-dots"><i /><i /><i /></span>
-              <span class="shot-caption">
-                {{ msg.home.shotCaptionPrefix }} · {{ currentShot.profile }}
-              </span>
             </div>
             <img :src="currentShot.src" :alt="currentShot.label" class="shot-img" />
           </div>
@@ -334,12 +330,6 @@ function suiteIcon(id: string) {
   height: 8px;
   border-radius: 50%;
   background-color: var(--bio-line-hover);
-}
-
-.shot-caption {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  color: var(--bio-muted);
 }
 
 .shot-img {

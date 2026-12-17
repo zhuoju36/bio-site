@@ -36,7 +36,6 @@ export const zh: Messages = {
     ctaUserGuide: '阅读使用手册',
     ctaDevDocs: '开发者入门',
     ctaGithub: 'GitHub',
-    shotCaptionPrefix: '真机运行截图 · bio-demo-web',
     shotTabs: {
       struct: '3D 结构建模与视口',
       members: '位移变形与结果表',

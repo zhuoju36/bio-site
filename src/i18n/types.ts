@@ -74,7 +74,6 @@ export interface Messages {
     ctaUserGuide: string
     ctaDevDocs: string
     ctaGithub: string
-    shotCaptionPrefix: string
     shotTabs: {
       struct: string
       members: string
