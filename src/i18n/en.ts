@@ -465,14 +465,10 @@ export const en: Messages = {
       'Automated nightly desktop build (nightly-desktop) tracking main with the newest solver, CAD, and workbench improvements.',
     primaryButtonPrefix: 'Download for',
     githubFallbackButton: 'Download from GitHub Releases',
-    viewOnGithub: 'View release assets on GitHub',
+    viewOnGithub: 'All platforms on GitHub',
     allReleasesLink: 'All Releases',
     fetchFallbackNotice:
       'Could not load live release assets from the GitHub API right now (rate limit or offline). Use the primary button above to open GitHub Releases directly.',
-    allPlatformsTitle: 'All Desktop Platforms',
-    currentOsBadge: 'Your OS',
-    recommendedBadge: 'Recommended',
-    assetsUnavailableHint: 'Release assets unavailable offline — open GitHub Releases directly:',
     installNotesTitle: 'Installation & Structural Workbench Tips',
     installNotes: [
       'Unsigned binary notice: open-source builds do not yet carry commercial code-signing certificates. On Windows click "More info -> Run anyway"; on macOS allow the app under System Settings -> Privacy & Security.',
@@ -489,11 +485,6 @@ export const en: Messages = {
       windows: 'Windows (x64)',
       macos: 'macOS (Universal)',
       linux: 'Linux (x64)',
-    },
-    platformHints: {
-      windows: 'Windows 10 / 11 desktop installer (.exe) with high-DPI support, plus portable .zip.',
-      macos: 'Apple Silicon (arm64) & Intel (x64) builds — choose the .dmg matching your Mac chip.',
-      linux: 'Portable .AppImage (chmod +x) or .tar.gz archive for x86_64 Linux.',
     },
   },
 }

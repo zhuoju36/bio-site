@@ -7,7 +7,6 @@ import {
   Copy,
   Download,
   ExternalLink,
-  HardDrive,
   Laptop,
   RefreshCw,
   ShieldCheck,
@@ -21,7 +20,8 @@ interface GitHubAsset {
   name: string
   browser_download_url: string
   size: number
-  download_count?: number
+  created_at?: string
+  updated_at?: string
 }
 
 interface GitHubRelease {
@@ -30,6 +30,7 @@ interface GitHubRelease {
   prerelease: boolean
   draft: boolean
   published_at: string
+  updated_at?: string
   html_url: string
   assets: GitHubAsset[]
 }
@@ -45,6 +46,9 @@ interface ParsedAsset {
   archLabel: string
   packageKind: string
   recommended: boolean
+  dateStamp: number
+  updatedAt: string
+  updatedAtMs: number
 }
 
 const props = defineProps<{
@@ -94,6 +98,11 @@ function detectClientPlatform(): PlatformKey {
   return 'windows'
 }
 
+function extractAssetDateStamp(name: string): number {
+  const match = name.match(/(?:nightly\.|[-_.])(20\d{6})(?:[-_.]|$)/i)
+  return match ? Number(match[1]) : 0
+}
+
 function classifyAsset(asset: GitHubAsset, locale: Locale): ParsedAsset | null {
   const lower = asset.name.toLowerCase()
   if (lower.endsWith('.yml') || lower.endsWith('.yaml') || lower.endsWith('.blockmap')) {
@@ -140,6 +149,9 @@ function classifyAsset(asset: GitHubAsset, locale: Locale): ParsedAsset | null {
     archLabel = 'Intel (x64)'
   }
 
+  const updatedAt = asset.updated_at ?? asset.created_at ?? ''
+  const parsedTime = updatedAt ? Date.parse(updatedAt) : NaN
+
   return {
     name: asset.name,
     url: asset.browser_download_url,
@@ -148,7 +160,35 @@ function classifyAsset(asset: GitHubAsset, locale: Locale): ParsedAsset | null {
     archLabel,
     packageKind,
     recommended,
+    dateStamp: extractAssetDateStamp(asset.name),
+    updatedAt,
+    updatedAtMs: Number.isFinite(parsedTime) ? parsedTime : 0,
   }
+}
+
+function compareAssetsNewestFirst(a: ParsedAsset, b: ParsedAsset): number {
+  if (a.dateStamp !== b.dateStamp) {
+    return b.dateStamp - a.dateStamp
+  }
+  if (Math.abs(b.updatedAtMs - a.updatedAtMs) > 3600_000) {
+    return b.updatedAtMs - a.updatedAtMs
+  }
+  if (a.recommended !== b.recommended) {
+    return Number(b.recommended) - Number(a.recommended)
+  }
+  if (a.platform === 'macos' && b.platform === 'macos') {
+    const aArm = a.archLabel.includes('arm64')
+    const bArm = b.archLabel.includes('arm64')
+    if (aArm !== bArm) {
+      return Number(bArm) - Number(aArm)
+    }
+  }
+  return b.updatedAtMs - a.updatedAtMs
+}
+
+function releaseTimestamp(rel: GitHubRelease): number {
+  const ts = Date.parse(rel.updated_at || rel.published_at || '')
+  return Number.isFinite(ts) ? ts : 0
 }
 
 async function fetchReleases(): Promise<void> {
@@ -165,13 +205,15 @@ async function fetchReleases(): Promise<void> {
     if (!Array.isArray(data)) {
       throw new Error('Unexpected response')
     }
-    const valid = data.filter(
-      (item): item is GitHubRelease =>
-        typeof item === 'object' &&
-        item !== null &&
-        typeof (item as GitHubRelease).tag_name === 'string' &&
-        !(item as GitHubRelease).draft,
-    )
+    const valid = data
+      .filter(
+        (item): item is GitHubRelease =>
+          typeof item === 'object' &&
+          item !== null &&
+          typeof (item as GitHubRelease).tag_name === 'string' &&
+          !(item as GitHubRelease).draft,
+      )
+      .sort((a, b) => releaseTimestamp(b) - releaseTimestamp(a))
 
     const foundStable = valid.find((r) => !r.prerelease) ?? null
     const foundNightly =
@@ -202,18 +244,13 @@ const parsedAssets = computed<ParsedAsset[]>(() => {
   return rel.assets
     .map((a) => classifyAsset(a, props.locale))
     .filter((item): item is ParsedAsset => item !== null)
+    .sort(compareAssetsNewestFirst)
 })
 
 const primaryRecommendedAsset = computed<ParsedAsset | null>(() => {
   const forOs = parsedAssets.value.filter((a) => a.platform === detectedPlatform.value)
-  return forOs.find((a) => a.recommended) ?? forOs[0] ?? null
+  return forOs[0] ?? null
 })
-
-function assetsForPlatform(platform: PlatformKey): ParsedAsset[] {
-  return parsedAssets.value
-    .filter((a) => a.platform === platform)
-    .sort((a, b) => Number(b.recommended) - Number(a.recommended))
-}
 
 const releaseVersionLabel = computed(() => {
   const rel = currentRelease.value
@@ -222,8 +259,10 @@ const releaseVersionLabel = computed(() => {
 })
 
 const releaseDateLabel = computed(() => {
+  const assetTime = primaryRecommendedAsset.value?.updatedAt
   const rel = currentRelease.value
-  return rel?.published_at ? formatDate(rel.published_at) : ''
+  const raw = assetTime || rel?.updated_at || rel?.published_at || ''
+  return raw ? formatDate(raw) : ''
 })
 
 const cliCommand = 'npx @building-in-one/bio --profile struct'
@@ -318,6 +357,9 @@ onMounted(() => {
                   : msg.download.stableNote
               }}
             </p>
+            <div v-if="primaryRecommendedAsset" class="selected-asset-name">
+              {{ primaryRecommendedAsset.name }}
+            </div>
           </div>
 
           <div class="hero-download-actions">
@@ -369,66 +411,6 @@ onMounted(() => {
         <div v-if="fetchError" class="fetch-notice" role="status">
           <AlertTriangle :size="15" />
           <span>{{ msg.download.fetchFallbackNotice }}</span>
-        </div>
-      </section>
-
-      <!-- Per-platform download cards -->
-      <section class="section-block">
-        <h2 class="section-title">{{ msg.download.allPlatformsTitle }}</h2>
-
-        <div class="platforms-grid">
-          <article
-            v-for="plat in (['windows', 'macos', 'linux'] as const)"
-            :key="plat"
-            class="platform-card"
-            :class="{ 'is-detected': detectedPlatform === plat }"
-          >
-            <div class="platform-head">
-              <div class="platform-title-wrap">
-                <HardDrive :size="17" class="platform-icon" />
-                <h3 class="platform-name">{{ msg.download.platformNames[plat] }}</h3>
-              </div>
-              <span v-if="detectedPlatform === plat" class="bio-badge bio-badge--ok">
-                {{ msg.download.currentOsBadge }}
-              </span>
-            </div>
-
-            <p class="platform-desc">{{ msg.download.platformHints[plat] }}</p>
-
-            <div v-if="assetsForPlatform(plat).length > 0" class="asset-list">
-              <a
-                v-for="asset in assetsForPlatform(plat)"
-                :key="asset.name"
-                :href="asset.url"
-                class="asset-row"
-              >
-                <div class="asset-main">
-                  <div class="asset-kind">
-                    <span>{{ asset.packageKind }}</span>
-                    <span v-if="asset.recommended" class="bio-badge bio-badge--accent">
-                      {{ msg.download.recommendedBadge }}
-                    </span>
-                  </div>
-                  <div class="asset-file">{{ asset.name }}</div>
-                </div>
-                <div class="asset-right">
-                  <span class="asset-arch">{{ asset.archLabel }}</span>
-                  <span v-if="asset.sizeLabel" class="asset-size tabular-nums">
-                    {{ asset.sizeLabel }}
-                  </span>
-                  <Download :size="15" class="asset-dl-icon" />
-                </div>
-              </a>
-            </div>
-
-            <div v-else class="asset-empty">
-              <span>{{ msg.download.assetsUnavailableHint }}</span>
-              <a :href="NIGHTLY_PAGE" target="_blank" rel="noreferrer" class="meta-link">
-                {{ msg.download.viewOnGithub }}
-                <ExternalLink :size="13" />
-              </a>
-            </div>
-          </article>
         </div>
       </section>
 
@@ -589,6 +571,14 @@ onMounted(() => {
   max-width: 620px;
 }
 
+.selected-asset-name {
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--bio-muted);
+  word-break: break-all;
+}
+
 .hero-download-actions {
   display: flex;
   flex-direction: column;
@@ -638,136 +628,6 @@ onMounted(() => {
 
 .section-block {
   margin-bottom: var(--space-7);
-}
-
-.section-title {
-  margin: 0 0 var(--space-4);
-  font-size: var(--text-h2);
-}
-
-.platforms-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-4);
-}
-
-.platform-card {
-  border: 1px solid var(--bio-line);
-  border-radius: var(--radius-lg);
-  background-color: var(--bio-panel);
-  padding: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.platform-card.is-detected {
-  border-color: var(--bio-accent-border);
-}
-
-.platform-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.platform-title-wrap {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.platform-icon {
-  color: var(--bio-accent);
-  flex-shrink: 0;
-}
-
-.platform-name {
-  margin: 0;
-  font-size: var(--text-h3);
-}
-
-.platform-desc {
-  margin: 0;
-  font-size: var(--text-xs);
-  color: var(--bio-text-dim);
-  line-height: 1.55;
-}
-
-.asset-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.asset-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 10px 12px;
-  border: 1px solid var(--bio-line);
-  border-radius: var(--radius-md);
-  background-color: var(--bio-surface);
-  color: var(--bio-text);
-  text-decoration: none;
-  transition: border-color var(--dur-fast) ease-out, background-color var(--dur-fast) ease-out;
-}
-
-.asset-row:hover {
-  border-color: var(--bio-accent);
-  background-color: var(--bio-panel);
-  text-decoration: none;
-}
-
-.asset-main {
-  min-width: 0;
-}
-
-.asset-kind {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-  font-size: var(--text-xs);
-  font-weight: 600;
-}
-
-.asset-file {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--bio-muted);
-  word-break: break-all;
-  margin-top: 2px;
-}
-
-.asset-right {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-shrink: 0;
-}
-
-.asset-arch,
-.asset-size {
-  font-size: var(--text-xs);
-  color: var(--bio-text-dim);
-}
-
-.asset-dl-icon {
-  color: var(--bio-accent);
-}
-
-.asset-empty {
-  padding: 12px;
-  border: 1px dashed var(--bio-line);
-  border-radius: var(--radius-md);
-  font-size: var(--text-xs);
-  color: var(--bio-text-dim);
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
 }
 
 .two-col-grid {
@@ -860,7 +720,6 @@ onMounted(() => {
 }
 
 @media (max-width: 980px) {
-  .platforms-grid,
   .two-col-grid {
     grid-template-columns: 1fr;
   }

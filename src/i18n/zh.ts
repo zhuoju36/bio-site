@@ -457,14 +457,10 @@ export const zh: Messages = {
       '每晚自动构建的预览版本（nightly-desktop），包含最新结构正交材料、建模工具与界面更新，适合抢先体验。',
     primaryButtonPrefix: '立即下载',
     githubFallbackButton: '前往 GitHub Releases 下载安装包',
-    viewOnGithub: '查看该版本全部资产',
+    viewOnGithub: '查看全部平台资产',
     allReleasesLink: '浏览历史版本 (GitHub)',
     fetchFallbackNotice:
       '未能实时拉取 GitHub Release 资产详情（可能受网络或 API 限流影响），请点击上方主按钮直接前往 GitHub 下载页面。',
-    allPlatformsTitle: '全部桌面平台安装包',
-    currentOsBadge: '当前系统',
-    recommendedBadge: '推荐',
-    assetsUnavailableHint: '资产列表尚未加载或当前页面离线，可直达 GitHub Release 页面查看与下载：',
     installNotesTitle: '首次安装与结构专业启动说明',
     installNotes: [
       'Windows / macOS 提示未签名：独立开源包暂未购买商业签名证书，Windows SmartScreen 可点击「更多信息 → 仍要运行」，macOS 可在「系统设置 → 隐私与安全性」中允许打开。',
@@ -481,11 +477,6 @@ export const zh: Messages = {
       windows: 'Windows (x64)',
       macos: 'macOS (Universal)',
       linux: 'Linux (x64)',
-    },
-    platformHints: {
-      windows: 'Windows 10 / 11 桌面端，推荐下载 .exe 安装程序（已适配 4K 高分屏缩放）。',
-      macos: 'Apple Silicon (arm64) 与 Intel (x64) Mac，推荐下载对应架构的 .dmg 镜像。',
-      linux: '支持免安装直接运行的 .AppImage（chmod +x 后启动）或 .tar.gz 压缩包。',
     },
   },
 }

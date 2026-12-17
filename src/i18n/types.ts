@@ -253,10 +253,6 @@ export interface Messages {
     viewOnGithub: string
     allReleasesLink: string
     fetchFallbackNotice: string
-    allPlatformsTitle: string
-    currentOsBadge: string
-    recommendedBadge: string
-    assetsUnavailableHint: string
     installNotesTitle: string
     installNotes: string[]
     structuralGuideLink: string
@@ -264,6 +260,5 @@ export interface Messages {
     cliDescription: string
     cliNote: string
     platformNames: Record<'windows' | 'macos' | 'linux', string>
-    platformHints: Record<'windows' | 'macos' | 'linux', string>
   }
 }
