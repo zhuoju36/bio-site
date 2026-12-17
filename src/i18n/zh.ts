@@ -8,6 +8,7 @@ export const zh: Messages = {
       '开源、原生 AI 驱动的组合式工程设计平台。核心只提供运行时、共享契约与协调层，各专业模型与求解器通过插件即插即用。',
   },
   nav: {
+    download: '下载',
     suites: '基础套件',
     plugins: '插件市场',
     guide: '使用手册',
@@ -31,6 +32,7 @@ export const zh: Messages = {
     heroTitle: 'AI 驱动、人机协作的组合式工程设计平台。',
     heroSubtitle:
       '核心只提供运行时、共享契约与协调层；各专业模型与确定性 Rust/WASM 内核通过插件即插即用，兼顾统一三维视口/命令坞的直接操作与只读 IFC 交换视图。',
+    ctaDownload: '下载桌面版',
     ctaUserGuide: '阅读使用手册',
     ctaDevDocs: '开发者入门',
     ctaGithub: 'GitHub',
@@ -435,6 +437,55 @@ export const zh: Messages = {
       ai: 'AI 与脚本',
       library: '材料与截面库',
       utility: '工具与文件',
+    },
+  },
+  download: {
+    eyebrow: '桌面端与命令行下载',
+    title: '下载 BiO 桌面应用与最新 Release',
+    subtitle:
+      '为结构、CAD、三维建模与建筑工程用户提供开箱即用的桌面安装包（Windows / macOS / Linux），无需手动配置 Node.js 或命令行环境。',
+    channelLabel: '发布通道选择',
+    stableTab: '正式发行版',
+    nightlyTab: '每日构建 (Nightly)',
+    refreshButton: '刷新版本列表',
+    loadingText: '正在获取版本…',
+    detectedOsPrefix: '检测到你的系统',
+    updatedPrefix: '构建日期',
+    fallbackTagLabel: 'zhuoju36/bio Releases',
+    stableNote: '最新稳定发行版，包含打包好的全部桌面安装包与内置原生/WASM 求解引擎。',
+    nightlyNote:
+      '每晚自动构建的预览版本（nightly-desktop），包含最新结构正交材料、建模工具与界面更新，适合抢先体验。',
+    primaryButtonPrefix: '立即下载',
+    githubFallbackButton: '前往 GitHub Releases 下载安装包',
+    viewOnGithub: '查看该版本全部资产',
+    allReleasesLink: '浏览历史版本 (GitHub)',
+    fetchFallbackNotice:
+      '未能实时拉取 GitHub Release 资产详情（可能受网络或 API 限流影响），请点击上方主按钮直接前往 GitHub 下载页面。',
+    allPlatformsTitle: '全部桌面平台安装包',
+    currentOsBadge: '当前系统',
+    recommendedBadge: '推荐',
+    assetsUnavailableHint: '资产列表尚未加载或当前页面离线，可直达 GitHub Release 页面查看与下载：',
+    installNotesTitle: '首次安装与结构专业启动说明',
+    installNotes: [
+      'Windows / macOS 提示未签名：独立开源包暂未购买商业签名证书，Windows SmartScreen 可点击「更多信息 → 仍要运行」，macOS 可在「系统设置 → 隐私与安全性」中允许打开。',
+      '微信内置浏览器若无法拉起文件下载，请点击右上角选择「在默认浏览器中打开」。',
+      '启动后可在工作台顶部或新建设置中按需切换「结构设计（struct）」等专业套件。',
+      '工程免责：本软件为辅助设计工具，计算与 AI 输出均须由注册工程师独立复核，不用于施工审图与执业签字。',
+    ],
+    structuralGuideLink: '阅读结构分析与有限元入门手册 →',
+    cliTitle: '命令行 / npm 极客启动方式',
+    cliDescription:
+      '如果你本地已经安装 Node.js ≥ 24 LTS，也可以跳过桌面安装包，用一行命令直接拉起本地工作台（示例默认启用结构设计套件）：',
+    cliNote: '同样支持 --profile modeling / cad-only / arch-scheme / bim，及 bio plugin CLI 管理扩展插件。',
+    platformNames: {
+      windows: 'Windows (x64)',
+      macos: 'macOS (Universal)',
+      linux: 'Linux (x64)',
+    },
+    platformHints: {
+      windows: 'Windows 10 / 11 桌面端，推荐下载 .exe 安装程序（已适配 4K 高分屏缩放）。',
+      macos: 'Apple Silicon (arm64) 与 Intel (x64) Mac，推荐下载对应架构的 .dmg 镜像。',
+      linux: '支持免安装直接运行的 .AppImage（chmod +x 后启动）或 .tar.gz 压缩包。',
     },
   },
 }

@@ -9,6 +9,7 @@ import {
   Code2,
   Compass,
   Cpu,
+  Download,
   DraftingCompass,
   Github,
   Layers,
@@ -80,7 +81,11 @@ function suiteIcon(id: string) {
           <p class="hero-subtitle">{{ msg.home.heroSubtitle }}</p>
 
           <div class="hero-actions">
-            <RouterLink :to="`/${locale}/guide/getting-started`" class="bio-btn bio-btn--primary">
+            <RouterLink :to="`/${locale}/download`" class="bio-btn bio-btn--primary">
+              <Download :size="16" />
+              {{ msg.home.ctaDownload }}
+            </RouterLink>
+            <RouterLink :to="`/${locale}/guide/getting-started`" class="bio-btn">
               <BookOpen :size="16" />
               {{ msg.home.ctaUserGuide }}
             </RouterLink>

@@ -7,6 +7,7 @@ import {
 } from 'vue-router'
 import { detectPreferredLocale, isLocale, type Locale } from '@/i18n'
 import HomeView from '@/views/HomeView.vue'
+import DownloadView from '@/views/DownloadView.vue'
 import SuitesView from '@/views/SuitesView.vue'
 import PluginsView from '@/views/PluginsView.vue'
 import DocPageView from '@/views/DocPageView.vue'
@@ -37,6 +38,12 @@ export function createBioRouter(ssr = false): Router {
         path: '/:lang(en|zh)',
         name: 'home',
         component: HomeView,
+        props: (route) => ({ locale: extractLocale(route) }),
+      },
+      {
+        path: '/:lang(en|zh)/download',
+        name: 'download',
+        component: DownloadView,
         props: (route) => ({ locale: extractLocale(route) }),
       },
       {

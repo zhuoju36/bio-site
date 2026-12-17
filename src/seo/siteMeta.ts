@@ -97,7 +97,7 @@ export function buildSiteJsonLd(locale: Locale, description: string): Record<str
         operatingSystem: 'Windows, macOS, Linux, Web',
         license: 'https://opensource.org/licenses/MIT',
         url: `${SITE_ORIGIN}/${locale}/`,
-        downloadUrl: 'https://www.npmjs.com/package/@building-in-one/bio',
+        downloadUrl: `${SITE_ORIGIN}/${locale}/download`,
         codeRepository: 'https://github.com/zhuoju36/bio',
         description,
       },

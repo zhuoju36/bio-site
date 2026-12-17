@@ -8,6 +8,7 @@ export const en: Messages = {
       'Open-source, AI-native, composable plugin platform for engineering design. Core provides runtime and shared contracts; discipline models live in hot-pluggable plugins.',
   },
   nav: {
+    download: 'Download',
     suites: 'Base Suites',
     plugins: 'Marketplace',
     guide: 'User Guide',
@@ -31,6 +32,7 @@ export const en: Messages = {
     heroTitle: 'AI-driven, composable plugin workbench for engineering design.',
     heroSubtitle:
       'Core provides only runtime, shared contracts, and coordination. Discipline models and deterministic Rust/WASM solvers plug in cleanly — with human-in-the-loop 3D modeling, unified viewport/command dock, and read-only IFC exchange views.',
+    ctaDownload: 'Download Desktop',
     ctaUserGuide: 'User Guide',
     ctaDevDocs: 'Developer Docs',
     ctaGithub: 'GitHub',
@@ -443,6 +445,55 @@ export const en: Messages = {
       ai: 'AI & Scripting',
       library: 'Libraries',
       utility: 'Utilities',
+    },
+  },
+  download: {
+    eyebrow: 'Desktop Installers & Releases',
+    title: 'Download BiO Desktop & Latest Releases',
+    subtitle:
+      'Pre-built desktop packages for Windows, macOS, and Linux — ready for structural engineers, CAD drafters, and 3D modelers without manual Node.js setup.',
+    channelLabel: 'Release Channel',
+    stableTab: 'Latest Stable',
+    nightlyTab: 'Nightly Build',
+    refreshButton: 'Refresh Releases',
+    loadingText: 'Loading releases…',
+    detectedOsPrefix: 'Detected OS',
+    updatedPrefix: 'Published',
+    fallbackTagLabel: 'zhuoju36/bio Releases',
+    stableNote: 'Latest tagged stable desktop release with bundled runtime and native/WASM solvers.',
+    nightlyNote:
+      'Automated nightly desktop build (nightly-desktop) tracking main with the newest solver, CAD, and workbench improvements.',
+    primaryButtonPrefix: 'Download for',
+    githubFallbackButton: 'Download from GitHub Releases',
+    viewOnGithub: 'View release assets on GitHub',
+    allReleasesLink: 'All Releases',
+    fetchFallbackNotice:
+      'Could not load live release assets from the GitHub API right now (rate limit or offline). Use the primary button above to open GitHub Releases directly.',
+    allPlatformsTitle: 'All Desktop Platforms',
+    currentOsBadge: 'Your OS',
+    recommendedBadge: 'Recommended',
+    assetsUnavailableHint: 'Release assets unavailable offline — open GitHub Releases directly:',
+    installNotesTitle: 'Installation & Structural Workbench Tips',
+    installNotes: [
+      'Unsigned binary notice: open-source builds do not yet carry commercial code-signing certificates. On Windows click "More info -> Run anyway"; on macOS allow the app under System Settings -> Privacy & Security.',
+      'In-app browser note: if clicking inside WeChat or another embedded webview blocks downloads, choose "Open in default browser".',
+      'After launching, switch to the Structural (--profile struct) or other discipline suites directly from the workbench settings/launcher.',
+      'Disclaimer: BiO is a design assistance tool only — all calculations and AI outputs must be verified by a licensed engineer.',
+    ],
+    structuralGuideLink: 'Read the Structural FEA Workflow Guide →',
+    cliTitle: 'CLI / npm Quick Launch (Node.js ≥ 24)',
+    cliDescription:
+      'If you already run Node.js 24 LTS locally, launch any workbench directly from your terminal (example opens the Structural suite):',
+    cliNote: 'Supports --profile modeling / cad-only / arch-scheme / bim and bio plugin CLI.',
+    platformNames: {
+      windows: 'Windows (x64)',
+      macos: 'macOS (Universal)',
+      linux: 'Linux (x64)',
+    },
+    platformHints: {
+      windows: 'Windows 10 / 11 desktop installer (.exe) with high-DPI support, plus portable .zip.',
+      macos: 'Apple Silicon (arm64) & Intel (x64) builds — choose the .dmg matching your Mac chip.',
+      linux: 'Portable .AppImage (chmod +x) or .tar.gz archive for x86_64 Linux.',
     },
   },
 }

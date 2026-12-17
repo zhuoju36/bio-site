@@ -17,6 +17,7 @@ const otherLocale = computed<Locale>(() => (props.locale === 'zh' ? 'en' : 'zh')
 const switchHref = computed(() => switchLocalePath(route.fullPath, otherLocale.value))
 
 const navItems = computed(() => [
+  { to: `/${props.locale}/download`, label: msg.value.nav.download, match: '/download' },
   { to: `/${props.locale}/suites`, label: msg.value.nav.suites, match: '/suites' },
   { to: `/${props.locale}/plugins`, label: msg.value.nav.plugins, match: '/plugins' },
   { to: `/${props.locale}/guide/getting-started`, label: msg.value.nav.guide, match: '/guide' },
@@ -42,7 +43,14 @@ function handleSwitchLang(): void {
   <header class="site-header">
     <div class="bio-container header-inner">
       <RouterLink :to="`/${locale}/`" class="brand" @click="ui.closeDrawers()">
-        <svg class="brand-mark" viewBox="-38 -38 76 76" fill="none" aria-hidden="true">
+        <svg
+          class="brand-mark"
+          width="28"
+          height="28"
+          viewBox="-40 -40 80 80"
+          fill="none"
+          aria-hidden="true"
+        >
           <path
             d="M 3.03 -28.84 A 29 29 0 0 1 28.37 6.03 L 13.47 0.94"
             stroke="var(--bio-accent)"
@@ -187,13 +195,17 @@ function handleSwitchLang(): void {
 }
 
 .brand-mark {
+  display: block;
   width: 28px;
   height: 28px;
+  flex-shrink: 0;
+  overflow: visible;
 }
 
 .brand-name {
   font-size: 1.05rem;
   letter-spacing: -0.01em;
+  white-space: nowrap;
 }
 
 .brand-tag {
@@ -202,21 +214,25 @@ function handleSwitchLang(): void {
   font-weight: 400;
   padding-left: 8px;
   border-left: 1px solid var(--bio-line);
+  white-space: nowrap;
 }
 
 .desktop-nav {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
+  min-width: 0;
 }
 
 .nav-link {
-  padding: 6px 12px;
+  padding: 6px 10px;
   border-radius: var(--radius-md);
   font-size: var(--text-sm);
   font-weight: 600;
   color: var(--bio-text-dim);
   text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: color var(--dur-fast) ease-out, background-color var(--dur-fast) ease-out;
 }
 
@@ -235,6 +251,7 @@ function handleSwitchLang(): void {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-shrink: 0;
 }
 
 .icon-btn {
@@ -250,6 +267,8 @@ function handleSwitchLang(): void {
   color: var(--bio-text-dim);
   font-size: var(--text-xs);
   font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
   cursor: pointer;
   text-decoration: none;
   transition: border-color var(--dur-fast) ease-out, color var(--dur-fast) ease-out;
@@ -292,8 +311,13 @@ function handleSwitchLang(): void {
   background-color: var(--bio-accent-dim);
 }
 
-@media (max-width: 767px) {
-  .brand-tag,
+@media (max-width: 1080px) {
+  .brand-tag {
+    display: none;
+  }
+}
+
+@media (max-width: 880px) {
   .desktop-nav,
   .github-link {
     display: none;

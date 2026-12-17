@@ -47,6 +47,7 @@ export interface Messages {
     defaultDescription: string
   }
   nav: {
+    download: string
     suites: string
     plugins: string
     guide: string
@@ -69,6 +70,7 @@ export interface Messages {
     eyebrow: string
     heroTitle: string
     heroSubtitle: string
+    ctaDownload: string
     ctaUserGuide: string
     ctaDevDocs: string
     ctaGithub: string
@@ -231,5 +233,37 @@ export interface Messages {
     suiteRoleLabels: Record<'builtin' | 'addon' | 'universal', string>
     suiteNames: Record<string, string>
     categories: Record<string, string>
+  }
+  download: {
+    eyebrow: string
+    title: string
+    subtitle: string
+    channelLabel: string
+    stableTab: string
+    nightlyTab: string
+    refreshButton: string
+    loadingText: string
+    detectedOsPrefix: string
+    updatedPrefix: string
+    fallbackTagLabel: string
+    stableNote: string
+    nightlyNote: string
+    primaryButtonPrefix: string
+    githubFallbackButton: string
+    viewOnGithub: string
+    allReleasesLink: string
+    fetchFallbackNotice: string
+    allPlatformsTitle: string
+    currentOsBadge: string
+    recommendedBadge: string
+    assetsUnavailableHint: string
+    installNotesTitle: string
+    installNotes: string[]
+    structuralGuideLink: string
+    cliTitle: string
+    cliDescription: string
+    cliNote: string
+    platformNames: Record<'windows' | 'macos' | 'linux', string>
+    platformHints: Record<'windows' | 'macos' | 'linux', string>
   }
 }

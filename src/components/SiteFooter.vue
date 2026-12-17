@@ -30,6 +30,7 @@ const msg = computed(() => getMessages(props.locale))
 
       <div class="footer-col">
         <div class="col-head">{{ msg.footer.colResources }}</div>
+        <RouterLink :to="`/${locale}/download`">{{ msg.nav.download }}</RouterLink>
         <RouterLink :to="`/${locale}/suites`">{{ msg.nav.suites }}</RouterLink>
         <RouterLink :to="`/${locale}/plugins`">{{ msg.nav.plugins }}</RouterLink>
         <a href="https://www.npmjs.com/org/building-in-one" target="_blank" rel="noreferrer">npm</a>

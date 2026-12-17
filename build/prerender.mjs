@@ -29,7 +29,7 @@ function readFrontmatterUpdated(mdPath) {
 function collectRoutes() {
   const routes = []
   const locales = ['en', 'zh']
-  const staticPaths = ['/', '/suites', '/plugins', '/about']
+  const staticPaths = ['/', '/download', '/suites', '/plugins', '/about']
 
   for (const locale of locales) {
     for (const sub of staticPaths) {
